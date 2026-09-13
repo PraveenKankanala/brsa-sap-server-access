@@ -1,483 +1,873 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./SAPAriba.css";
 
 const SAPAriba = () => {
+  useEffect(() => {
+    document.title =
+      "SAP Ariba Server Access | Procurement & Sourcing Practice System";
+
+    const metaDescription =
+      "SAP Ariba server access for hands-on practice and training. Learn SAP Ariba procurement, sourcing, supplier management, contracts, buying, invoicing, catalogs, purchase orders and SAP S/4HANA integration.";
+
+    let meta = document.querySelector('meta[name="description"]');
+
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+
+    meta.setAttribute("content", metaDescription);
+
+    let robots = document.querySelector('meta[name="robots"]');
+
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.name = "robots";
+      document.head.appendChild(robots);
+    }
+
+    robots.setAttribute("content", "index, follow");
+
+    const canonicalUrl = "https://www.sapserveraccess.site/SAPAriba";
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = canonicalUrl;
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.sapserveraccess.site/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "SAP Ariba",
+          item: canonicalUrl,
+        },
+      ],
+    };
+
+    const webpageSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "SAP Ariba Server Access",
+      description: metaDescription,
+      url: canonicalUrl,
+    };
+
+    const addSchema = (id, data) => {
+      let script = document.getElementById(id);
+
+      if (!script) {
+        script = document.createElement("script");
+        script.id = id;
+        script.type = "application/ld+json";
+        document.head.appendChild(script);
+      }
+
+      script.textContent = JSON.stringify(data);
+    };
+
+    addSchema("sapariba-breadcrumb-schema", breadcrumbSchema);
+    addSchema("sapariba-webpage-schema", webpageSchema);
+
+    return () => {
+      document.getElementById("sapariba-breadcrumb-schema")?.remove();
+      document.getElementById("sapariba-webpage-schema")?.remove();
+    };
+  }, []);
+
+  const whatsappLink =
+    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
+
   return (
-    <div className="sap-ariba-page">
+    <div className="ariba-page">
 
-      {/* HERO */}
+      {/* Breadcrumb */}
+      <div className="ariba-breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <span>SAP Ariba</span>
+      </div>
+
+      {/* Hero */}
       <section className="ariba-hero">
-        <div className="ariba-container">
 
-          <span className="ariba-badge">
-            SAP ARIBA
-          </span>
+        <div className="ariba-badge">
+          SAP ARIBA | PROCUREMENT | SOURCING | SERVER ACCESS
+        </div>
 
-          <h1>SAP Ariba – Procurement & Supplier Management</h1>
+        <h1>
+          SAP Ariba Server Access, Procurement & Sourcing Practice System
+        </h1>
 
-          <p className="ariba-hero-text">
-            SAP Ariba helps organizations manage sourcing, procurement,
-            supplier collaboration, purchasing, contracts, catalogs,
-            invoices, and spend management through digital procurement
-            processes.
-          </p>
+        <p>
+          Get SAP Ariba server access for hands-on practice and training.
+          Learn procurement, strategic sourcing, supplier management,
+          contracts, catalogs, purchasing, invoicing and SAP Ariba integration
+          with SAP S/4HANA.
+        </p>
 
-          <div className="ariba-buttons">
-            <a href="#ariba-services" className="ariba-primary-btn">
-              SAP Ariba Services
-            </a>
+        <div className="ariba-buttons">
 
-            <a href="#ariba-contact" className="ariba-secondary-btn">
-              Contact SAP Expert
-            </a>
-          </div>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ariba-primary-btn"
+          >
+            Get SAP Ariba Server Access
+          </a>
+
+          <a
+            href="#server-access"
+            className="ariba-secondary-btn"
+          >
+            View Practice Details
+          </a>
 
         </div>
+
       </section>
 
-      {/* INTRODUCTION */}
+      {/* Quick Navigation */}
+      <section className="ariba-quick-nav">
+
+        <h2>Explore SAP Ariba</h2>
+
+        <div className="ariba-nav-grid">
+          <a href="#what-is-ariba">What is SAP Ariba?</a>
+          <a href="#procurement">Procurement</a>
+          <a href="#sourcing">Strategic Sourcing</a>
+          <a href="#suppliers">Supplier Management</a>
+          <a href="#contracts">Contract Management</a>
+          <a href="#buying">Guided Buying</a>
+          <a href="#catalogs">Catalog Management</a>
+          <a href="#invoicing">Invoicing</a>
+          <a href="#integration">S/4HANA Integration</a>
+          <a href="#server-access">Server Access</a>
+          <a href="#learning-path">Learning Path</a>
+        </div>
+
+      </section>
+
+      {/* What is SAP Ariba */}
+      <section id="what-is-ariba" className="ariba-section">
+
+        <h2>What is SAP Ariba?</h2>
+
+        <p>
+          SAP Ariba is a cloud-based suite of procurement and supplier
+          management solutions from SAP. It supports organizations in managing
+          procurement processes, sourcing activities, supplier relationships
+          and business transactions.
+        </p>
+
+        <p>
+          SAP Ariba helps connect procurement organizations with suppliers and
+          supports processes ranging from sourcing and supplier management to
+          purchasing and invoicing.
+        </p>
+
+        <p>
+          Learning SAP Ariba can help students and professionals understand
+          modern source-to-pay and procurement processes used by enterprises.
+        </p>
+
+      </section>
+
+      {/* Why Practice */}
       <section className="ariba-section">
-        <div className="ariba-container">
 
-          <h2>What is SAP Ariba?</h2>
+        <h2>Why Practice SAP Ariba?</h2>
 
-          <p>
-            SAP Ariba is a cloud-based procurement and supplier management
-            solution that helps organizations digitize purchasing and
-            sourcing processes.
-          </p>
+        <div className="ariba-card-grid">
 
-          <p>
-            Organizations can use SAP Ariba to manage suppliers, sourcing
-            events, contracts, purchase requisitions, purchase orders,
-            catalogs, invoices, and procurement collaboration.
-          </p>
+          <div className="ariba-card">
+            <h3>Hands-On Procurement</h3>
+            <p>
+              Understand procurement workflows and purchasing activities
+              through practical exercises.
+            </p>
+          </div>
 
-          <p>
-            SAP Ariba can connect procurement activities with SAP S/4HANA
-            and other enterprise systems to provide an integrated
-            procure-to-pay and source-to-contract environment.
-          </p>
+          <div className="ariba-card">
+            <h3>Strategic Sourcing</h3>
+            <p>
+              Learn sourcing concepts including events, suppliers,
+              negotiations and award processes.
+            </p>
+          </div>
 
-        </div>
-      </section>
+          <div className="ariba-card">
+            <h3>Supplier Management</h3>
+            <p>
+              Understand supplier information, onboarding and supplier
+              relationship processes.
+            </p>
+          </div>
 
-      {/* COMPONENTS */}
-      <section className="ariba-section ariba-light">
-        <div className="ariba-container">
-
-          <h2>Major SAP Ariba Solutions</h2>
-
-          <div className="ariba-grid">
-
-            <div className="ariba-card">
-              <h3>Strategic Sourcing</h3>
-              <p>
-                Helps organizations manage sourcing events, supplier
-                competition, bids, negotiations, and award decisions.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Procurement</h3>
-              <p>
-                Supports purchasing processes including requisitions,
-                approvals, purchase orders, catalogs, and buying.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Supplier Management</h3>
-              <p>
-                Helps organizations manage supplier information,
-                qualification, onboarding, performance, and relationships.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Contracts</h3>
-              <p>
-                Supports contract creation, management, collaboration,
-                compliance, and monitoring.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Procurement Catalogs</h3>
-              <p>
-                Provides users with controlled catalogs and purchasing
-                content for approved products and services.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Invoice Management</h3>
-              <p>
-                Supports electronic invoicing, invoice processing,
-                matching, approvals, and exception handling.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Spend Management</h3>
-              <p>
-                Helps organizations analyze and control procurement
-                spending across categories and suppliers.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>Supplier Collaboration</h3>
-              <p>
-                Enables buyers and suppliers to collaborate on orders,
-                invoices, confirmations, and procurement activities.
-              </p>
-            </div>
-
-            <div className="ariba-card">
-              <h3>SAP Business Network</h3>
-              <p>
-                Helps connect organizations and trading partners for
-                digital business collaboration.
-              </p>
-            </div>
-
+          <div className="ariba-card">
+            <h3>Enterprise Integration</h3>
+            <p>
+              Learn how SAP Ariba can integrate with enterprise ERP and SAP
+              S/4HANA environments.
+            </p>
           </div>
 
         </div>
+
       </section>
 
-      {/* BUSINESS PROCESSES */}
+      {/* Procurement */}
+      <section id="procurement" className="ariba-section">
+
+        <h2>SAP Ariba Procurement</h2>
+
+        <p>
+          SAP Ariba procurement capabilities support purchasing organizations
+          in managing business buying activities and procurement workflows.
+        </p>
+
+        <ul>
+          <li>Purchase requisition concepts</li>
+          <li>Catalog-based purchasing</li>
+          <li>Non-catalog purchasing</li>
+          <li>Purchase orders</li>
+          <li>Approvals</li>
+          <li>Goods and service procurement</li>
+          <li>Supplier collaboration</li>
+          <li>Invoice-related processes</li>
+        </ul>
+
+      </section>
+
+      {/* Source to Pay */}
       <section className="ariba-section">
-        <div className="ariba-container">
 
-          <h2>Important SAP Ariba Business Processes</h2>
+        <h2>SAP Ariba Source-to-Pay Process</h2>
 
-          <div className="ariba-process-grid">
+        <p>
+          Source-to-pay describes the broader procurement lifecycle from
+          sourcing and supplier selection through purchasing and payment.
+        </p>
 
-            <div className="ariba-process">
-              <h3>Source-to-Contract</h3>
-              <p>
-                Covers sourcing, supplier selection, negotiation, contract
-                creation, and contract management.
-              </p>
-            </div>
+        <ol>
+          <li>Identify a business requirement.</li>
+          <li>Source suitable suppliers.</li>
+          <li>Evaluate supplier responses.</li>
+          <li>Select or award business to suppliers.</li>
+          <li>Create or manage procurement contracts.</li>
+          <li>Purchase goods or services.</li>
+          <li>Receive goods or confirm services.</li>
+          <li>Process invoices according to the configured process.</li>
+        </ol>
 
-            <div className="ariba-process">
-              <h3>Procure-to-Pay</h3>
-              <p>
-                Covers purchasing activities from requisition and order
-                creation through receipt, invoice, and payment processes.
-              </p>
-            </div>
+        <p className="ariba-note">
+          Actual procurement workflows vary according to the SAP Ariba
+          solutions deployed and the organization's business configuration.
+        </p>
 
-            <div className="ariba-process">
-              <h3>Supplier Onboarding</h3>
-              <p>
-                Supports collection of supplier information, registration,
-                qualification, and onboarding activities.
-              </p>
-            </div>
-
-            <div className="ariba-process">
-              <h3>Sourcing Event</h3>
-              <p>
-                Supports RFIs, RFPs, auctions, supplier bids, negotiations,
-                and sourcing awards.
-              </p>
-            </div>
-
-            <div className="ariba-process">
-              <h3>Purchase Requisition</h3>
-              <p>
-                Employees can request products or services through
-                controlled procurement processes and approval workflows.
-              </p>
-            </div>
-
-            <div className="ariba-process">
-              <h3>Invoice Processing</h3>
-              <p>
-                Supports electronic invoices, matching, approvals,
-                exceptions, and invoice collaboration.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
       </section>
 
-      {/* INTEGRATION */}
-      <section className="ariba-section ariba-light">
-        <div className="ariba-container">
+      {/* Sourcing */}
+      <section id="sourcing" className="ariba-section">
 
-          <h2>SAP Ariba Integration With Other SAP Solutions</h2>
+        <h2>SAP Ariba Strategic Sourcing</h2>
 
-          <div className="ariba-integration-grid">
+        <p>
+          Strategic sourcing helps procurement teams evaluate suppliers and
+          commercial proposals before making purchasing decisions.
+        </p>
 
-            <div className="ariba-integration-card">
-              <h3>Ariba + SAP S/4HANA</h3>
-              <p>
-                Connects cloud procurement processes with core ERP
-                purchasing, financial, and supplier processes.
-              </p>
-            </div>
+        <ul>
+          <li>Sourcing projects</li>
+          <li>Supplier participation</li>
+          <li>RFx events</li>
+          <li>Supplier bids and responses</li>
+          <li>Bid evaluation</li>
+          <li>Negotiation concepts</li>
+          <li>Award decisions</li>
+          <li>Sourcing-to-contract processes</li>
+        </ul>
 
-            <div className="ariba-integration-card">
-              <h3>Ariba + SAP MM</h3>
-              <p>
-                Procurement processes can integrate with purchasing,
-                material management, vendors, and inventory processes.
-              </p>
-            </div>
-
-            <div className="ariba-integration-card">
-              <h3>Ariba + SAP FI</h3>
-              <p>
-                Procurement and invoice processes can connect with
-                financial accounting and payment processes.
-              </p>
-            </div>
-
-            <div className="ariba-integration-card">
-              <h3>Ariba + SAP Business Network</h3>
-              <p>
-                Buyers and suppliers can collaborate digitally across
-                procurement and supply-chain processes.
-              </p>
-            </div>
-
-            <div className="ariba-integration-card">
-              <h3>Ariba + Supplier Management</h3>
-              <p>
-                Supplier information and qualification processes can
-                support strategic procurement operations.
-              </p>
-            </div>
-
-            <div className="ariba-integration-card">
-              <h3>Ariba + External Systems</h3>
-              <p>
-                SAP Ariba can integrate with enterprise applications
-                depending on the organization's system landscape.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
       </section>
 
-      {/* DARK */}
-      <section className="ariba-dark">
-        <div className="ariba-container">
+      {/* Supplier Management */}
+      <section id="suppliers" className="ariba-section">
 
-          <h2>Digital Procurement With SAP Ariba</h2>
+        <h2>SAP Ariba Supplier Management</h2>
+
+        <p>
+          Supplier management provides processes for maintaining supplier
+          information and managing supplier-related activities throughout the
+          procurement lifecycle.
+        </p>
+
+        <ul>
+          <li>Supplier registration</li>
+          <li>Supplier onboarding concepts</li>
+          <li>Supplier information management</li>
+          <li>Supplier qualification</li>
+          <li>Supplier evaluation</li>
+          <li>Supplier relationship processes</li>
+          <li>Supplier lifecycle management</li>
+        </ul>
+
+      </section>
+
+      {/* Contracts */}
+      <section id="contracts" className="ariba-section">
+
+        <h2>SAP Ariba Contract Management</h2>
+
+        <p>
+          Contract management helps procurement organizations manage
+          agreements with suppliers and connect negotiated commercial terms
+          with purchasing activities.
+        </p>
+
+        <ul>
+          <li>Contract creation concepts</li>
+          <li>Contract authoring</li>
+          <li>Contract approval</li>
+          <li>Contract terms</li>
+          <li>Contract compliance</li>
+          <li>Contract expiry and renewal</li>
+          <li>Purchasing against contracts</li>
+        </ul>
+
+      </section>
+
+      {/* Buying */}
+      <section id="buying" className="ariba-section">
+
+        <h2>SAP Ariba Buying & Guided Buying</h2>
+
+        <p>
+          Guided buying capabilities can help employees find approved products
+          and services while following organizational procurement policies.
+        </p>
+
+        <ul>
+          <li>Requisition creation</li>
+          <li>Catalog shopping</li>
+          <li>Non-catalog requests</li>
+          <li>Approval workflows</li>
+          <li>Preferred suppliers</li>
+          <li>Procurement policies</li>
+          <li>Purchase order processes</li>
+        </ul>
+
+      </section>
+
+      {/* Catalog */}
+      <section id="catalogs" className="ariba-section">
+
+        <h2>SAP Ariba Catalog Management</h2>
+
+        <p>
+          Catalogs provide structured product and service information that
+          buyers can use when creating procurement requests.
+        </p>
+
+        <ul>
+          <li>Supplier catalogs</li>
+          <li>Product and service information</li>
+          <li>Catalog content</li>
+          <li>Catalog validation concepts</li>
+          <li>Buyer access to catalogs</li>
+          <li>Catalog-based requisitions</li>
+        </ul>
+
+      </section>
+
+      {/* Invoicing */}
+      <section id="invoicing" className="ariba-section">
+
+        <h2>SAP Ariba Invoicing</h2>
+
+        <p>
+          SAP Ariba can support electronic invoice and invoice-management
+          processes as part of the broader procurement lifecycle.
+        </p>
+
+        <ul>
+          <li>Invoice submission concepts</li>
+          <li>Purchase-order-based invoices</li>
+          <li>Invoice validation</li>
+          <li>Approval workflows</li>
+          <li>Invoice exceptions</li>
+          <li>Invoice status tracking</li>
+          <li>Integration with ERP systems</li>
+        </ul>
+
+      </section>
+
+      {/* Supplier Network */}
+      <section className="ariba-section">
+
+        <h2>SAP Business Network & Supplier Collaboration</h2>
+
+        <p>
+          SAP's business network capabilities can facilitate digital
+          collaboration between buyers and suppliers. Understanding supplier
+          collaboration is useful when learning SAP Ariba procurement
+          processes.
+        </p>
+
+        <ul>
+          <li>Buyer-supplier collaboration</li>
+          <li>Purchase order collaboration</li>
+          <li>Order confirmations</li>
+          <li>Shipping and delivery information</li>
+          <li>Invoice collaboration</li>
+          <li>Transaction visibility</li>
+        </ul>
+
+      </section>
+
+      {/* Integration */}
+      <section id="integration" className="ariba-section">
+
+        <h2>SAP Ariba Integration with SAP S/4HANA</h2>
+
+        <p>
+          SAP Ariba solutions can integrate with SAP ERP and SAP S/4HANA
+          landscapes to support procurement and supplier-related processes.
+        </p>
+
+        <p>
+          Integration can involve master data, purchasing documents, supplier
+          information and transactional data depending on the solutions and
+          architecture being used.
+        </p>
+
+        <ul>
+          <li>Supplier and business partner data</li>
+          <li>Material and product information</li>
+          <li>Purchase requisitions</li>
+          <li>Purchase orders</li>
+          <li>Goods receipts</li>
+          <li>Invoices</li>
+          <li>Procurement status information</li>
+        </ul>
+
+        <p className="ariba-note">
+          Exact integration scenarios depend on the SAP Ariba solution,
+          SAP S/4HANA release, integration architecture and customer
+          configuration.
+        </p>
+
+      </section>
+
+      {/* Procurement Example */}
+      <section className="ariba-section">
+
+        <h2>SAP Ariba Procurement Example</h2>
+
+        <div className="ariba-example">
+
+          <h3>Example: Buying a Business Requirement</h3>
 
           <p>
-            SAP Ariba helps organizations move procurement processes from
-            manual and fragmented activities toward connected digital
-            procurement workflows.
+            An employee needs a business product or service. The employee
+            searches an approved catalog or creates a non-catalog request.
+            The request follows the configured approval process and can result
+            in a purchase order sent to the supplier.
           </p>
 
           <p>
-            Organizations can improve supplier collaboration, purchasing
-            visibility, sourcing efficiency, contract compliance, and
-            control over procurement spending.
+            After fulfillment, receiving and invoice processing can continue
+            according to the organization's configured source-to-pay process.
           </p>
 
-          <div className="ariba-feature-grid">
+        </div>
 
-            <div>Strategic Sourcing</div>
-            <div>Supplier Management</div>
-            <div>Procurement</div>
-            <div>Contract Management</div>
-            <div>Catalog Management</div>
-            <div>Invoice Management</div>
-            <div>Spend Analysis</div>
-            <div>Supplier Collaboration</div>
+      </section>
 
+      {/* Server Access */}
+      <section id="server-access" className="ariba-section ariba-highlight">
+
+        <h2>SAP Ariba Server Access for Hands-On Practice</h2>
+
+        <p>
+          Looking for SAP Ariba server access for practical learning? A
+          suitable training environment can help students and professionals
+          understand procurement, sourcing and supplier-management processes
+          through hands-on exercises.
+        </p>
+
+        <ul>
+          <li>SAP Ariba procurement practice</li>
+          <li>Sourcing process concepts</li>
+          <li>Supplier management concepts</li>
+          <li>Contract management</li>
+          <li>Buying and requisition processes</li>
+          <li>Catalog concepts</li>
+          <li>Invoice processes</li>
+          <li>SAP S/4HANA integration concepts</li>
+        </ul>
+
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ariba-primary-btn"
+        >
+          Contact for SAP Ariba Access
+        </a>
+
+        <p className="ariba-note">
+          Available functionality depends on the SAP Ariba solutions,
+          subscriptions, release, configuration and connected systems in the
+          practice environment.
+        </p>
+
+      </section>
+
+      {/* Connection */}
+      <section className="ariba-section">
+
+        <h2>How to Connect to SAP Ariba Practice Environment</h2>
+
+        <p>
+          SAP Ariba is primarily a cloud-based solution, so the exact access
+          method depends on the specific training environment and services
+          being provided.
+        </p>
+
+        <ol>
+          <li>Request SAP Ariba practice access.</li>
+          <li>Receive the available environment or login information.</li>
+          <li>Open the required SAP Ariba application or portal.</li>
+          <li>Sign in using the assigned credentials.</li>
+          <li>Navigate to the available procurement or sourcing functions.</li>
+          <li>Start practicing the available SAP Ariba processes.</li>
+        </ol>
+
+      </section>
+
+      {/* Learning Path */}
+      <section id="learning-path" className="ariba-section">
+
+        <h2>SAP Ariba Learning Path</h2>
+
+        <div className="ariba-learning-path">
+
+          <div>
+            <span>1</span>
+            <h3>SAP Procurement Fundamentals</h3>
+            <p>
+              Learn purchasing, suppliers, requisitions, purchase orders and
+              procurement terminology.
+            </p>
+          </div>
+
+          <div>
+            <span>2</span>
+            <h3>SAP Ariba Overview</h3>
+            <p>
+              Understand the major SAP Ariba solutions and their roles in
+              procurement.
+            </p>
+          </div>
+
+          <div>
+            <span>3</span>
+            <h3>Strategic Sourcing</h3>
+            <p>
+              Learn sourcing events, supplier responses, evaluation and award
+              concepts.
+            </p>
+          </div>
+
+          <div>
+            <span>4</span>
+            <h3>Supplier Management</h3>
+            <p>
+              Study supplier onboarding, qualification and supplier
+              information processes.
+            </p>
+          </div>
+
+          <div>
+            <span>5</span>
+            <h3>Procurement & Buying</h3>
+            <p>
+              Practice catalogs, requisitions, approvals and purchasing
+              processes.
+            </p>
+          </div>
+
+          <div>
+            <span>6</span>
+            <h3>Integration & Practice</h3>
+            <p>
+              Understand integration concepts and apply your knowledge in a
+              suitable practice environment.
+            </p>
           </div>
 
         </div>
+
       </section>
 
-      {/* SERVICES */}
-      <section className="ariba-section" id="ariba-services">
-        <div className="ariba-container">
+      {/* Who Can Learn */}
+      <section className="ariba-section">
 
-          <h2>SAP Ariba Services</h2>
+        <h2>Who Can Learn SAP Ariba?</h2>
 
-          <div className="ariba-service-grid">
+        <ul>
+          <li>SAP Ariba beginners</li>
+          <li>SAP Procurement consultants</li>
+          <li>SAP MM consultants</li>
+          <li>Procurement professionals</li>
+          <li>Supply-chain professionals</li>
+          <li>Sourcing professionals</li>
+          <li>Supplier-management professionals</li>
+          <li>SAP S/4HANA professionals</li>
+          <li>Students preparing for SAP consulting careers</li>
+        </ul>
 
-            <div className="ariba-service-card">
-              <h3>SAP Ariba Implementation</h3>
-              <p>
-                SAP Ariba implementation covering procurement, sourcing,
-                supplier management, contracts, catalogs, workflows,
-                testing, and deployment.
-              </p>
-            </div>
+      </section>
 
-            <div className="ariba-service-card">
-              <h3>SAP Ariba Configuration</h3>
-              <p>
-                Configuration of procurement processes, approval flows,
-                supplier processes, catalogs, sourcing events, and
-                purchasing rules.
-              </p>
-            </div>
+      {/* Career */}
+      <section className="ariba-section">
 
-            <div className="ariba-service-card">
-              <h3>SAP Ariba Support</h3>
-              <p>
-                Production support, troubleshooting, monitoring,
-                issue resolution, and ongoing procurement system support.
-              </p>
-            </div>
+        <h2>SAP Ariba Career Opportunities</h2>
 
-            <div className="ariba-service-card">
-              <h3>SAP Ariba Integration</h3>
-              <p>
-                Integration with SAP S/4HANA, SAP MM, SAP FI,
-                supplier systems, and other enterprise applications.
-              </p>
-            </div>
+        <p>
+          SAP Ariba skills can be useful for professionals working in
+          procurement transformation, strategic sourcing, supplier
+          management, SAP consulting and enterprise purchasing.
+        </p>
 
-            <div className="ariba-service-card">
-              <h3>SAP Ariba Migration</h3>
-              <p>
-                Assistance with procurement transformation and migration
-                to modern SAP cloud procurement solutions.
-              </p>
-            </div>
+        <div className="ariba-card-grid">
 
-            <div className="ariba-service-card">
-              <h3>SAP Ariba Consulting</h3>
-              <p>
-                Procurement process analysis, solution design,
-                optimization, configuration, and SAP Ariba consulting.
-              </p>
-            </div>
+          <div className="ariba-card">
+            <h3>SAP Ariba Consultant</h3>
+            <p>
+              Work with SAP Ariba procurement and sourcing solutions.
+            </p>
+          </div>
 
+          <div className="ariba-card">
+            <h3>SAP Procurement Consultant</h3>
+            <p>
+              Support procurement processes and enterprise purchasing
+              transformation.
+            </p>
+          </div>
+
+          <div className="ariba-card">
+            <h3>Sourcing Consultant</h3>
+            <p>
+              Work with sourcing events, supplier participation and sourcing
+              processes.
+            </p>
+          </div>
+
+          <div className="ariba-card">
+            <h3>Supplier Management Consultant</h3>
+            <p>
+              Work with supplier lifecycle and supplier-related processes.
+            </p>
           </div>
 
         </div>
+
       </section>
 
-      {/* BENEFITS */}
-      <section className="ariba-section ariba-light">
-        <div className="ariba-container">
+      {/* Skills */}
+      <section className="ariba-section">
 
-          <h2>Benefits of SAP Ariba</h2>
+        <h2>Important SAP Ariba Skills to Learn</h2>
 
-          <ul className="ariba-benefits">
+        <div className="ariba-skills">
 
-            <li>Improved procurement visibility</li>
-            <li>Better supplier collaboration</li>
-            <li>Improved sourcing efficiency</li>
-            <li>Better contract compliance</li>
-            <li>Improved purchasing control</li>
-            <li>Reduced manual procurement activities</li>
-            <li>Better spend visibility</li>
-            <li>Improved supplier management</li>
-            <li>Faster procurement processes</li>
-            <li>Improved digital procurement experience</li>
-
-          </ul>
+          <div>SAP Ariba Procurement</div>
+          <div>SAP Ariba Sourcing</div>
+          <div>Supplier Management</div>
+          <div>Contract Management</div>
+          <div>Guided Buying</div>
+          <div>Catalog Management</div>
+          <div>Invoice Management</div>
+          <div>Source-to-Pay</div>
+          <div>Supplier Collaboration</div>
+          <div>SAP S/4HANA Integration</div>
 
         </div>
+
+      </section>
+
+      {/* Other SAP Modules */}
+      <section className="ariba-section">
+
+        <h2>Practice Other SAP Modules</h2>
+
+        <div className="ariba-module-links">
+
+          <a href="/SAPABAP">SAP ABAP</a>
+          <a href="/SAPBASIS">SAP BASIS</a>
+          <a href="/SAPBTP">SAP BTP</a>
+          <a href="/SAPBW4HANA">SAP BW/4HANA</a>
+          <a href="/SAPCO">SAP CO</a>
+          <a href="/SAPEWM">SAP EWM</a>
+          <a href="/SAPFI">SAP FI</a>
+          <a href="/SAPGRC">SAP GRC</a>
+          <a href="/SAPGTS">SAP GTS</a>
+          <a href="/SAPHCM">SAP HCM</a>
+          <a href="/SAPMM">SAP MM</a>
+          <a href="/SAPSD">SAP SD</a>
+          <a href="/SAPSUCCESSFACTORS">
+            SAP SuccessFactors
+          </a>
+
+        </div>
+
       </section>
 
       {/* FAQ */}
       <section className="ariba-section">
-        <div className="ariba-container">
 
-          <h2>Frequently Asked Questions About SAP Ariba</h2>
+        <h2>Frequently Asked Questions About SAP Ariba</h2>
 
-          <div className="ariba-faq">
+        <div className="ariba-faq">
 
-            <details>
-              <summary>What is SAP Ariba?</summary>
-              <p>
-                SAP Ariba is a cloud procurement and supplier management
-                solution used for sourcing, purchasing, supplier
-                collaboration, contracts, and spend management.
-              </p>
-            </details>
+          <details>
+            <summary>What is SAP Ariba?</summary>
+            <p>
+              SAP Ariba is a suite of cloud-based procurement and supplier
+              management solutions that supports sourcing, purchasing,
+              supplier collaboration and related procurement processes.
+            </p>
+          </details>
 
-            <details>
-              <summary>What is Source-to-Contract?</summary>
-              <p>
-                Source-to-Contract covers sourcing, supplier selection,
-                negotiation, contract creation, and contract management.
-              </p>
-            </details>
+          <details>
+            <summary>What can I learn with SAP Ariba server access?</summary>
+            <p>
+              Depending on the available environment, you can practice
+              procurement, sourcing, supplier management, contracts, buying,
+              catalogs, invoicing and integration concepts.
+            </p>
+          </details>
 
-            <details>
-              <summary>What is Procure-to-Pay?</summary>
-              <p>
-                Procure-to-Pay covers purchasing activities from
-                requisition and ordering through receipt, invoicing,
-                and payment.
-              </p>
-            </details>
+          <details>
+            <summary>Is SAP Ariba used for procurement?</summary>
+            <p>
+              Yes. SAP Ariba supports a range of procurement and sourcing
+              activities, including buying, supplier collaboration and
+              strategic sourcing.
+            </p>
+          </details>
 
-            <details>
-              <summary>Can SAP Ariba integrate with S/4HANA?</summary>
-              <p>
-                Yes. SAP Ariba can integrate with SAP S/4HANA to connect
-                cloud procurement processes with core ERP processes.
-              </p>
-            </details>
+          <details>
+            <summary>What is SAP Ariba Sourcing?</summary>
+            <p>
+              SAP Ariba Sourcing supports sourcing activities such as sourcing
+              events, supplier participation, bid evaluation and award
+              processes.
+            </p>
+          </details>
 
-            <details>
-              <summary>Who uses SAP Ariba?</summary>
-              <p>
-                SAP Ariba is used by organizations that want to digitize
-                procurement, sourcing, supplier management, and
-                purchasing processes.
-              </p>
-            </details>
+          <details>
+            <summary>What is SAP Ariba Supplier Management?</summary>
+            <p>
+              Supplier Management supports processes related to supplier
+              information, onboarding, qualification and supplier lifecycle
+              activities.
+            </p>
+          </details>
 
-          </div>
+          <details>
+            <summary>What is Guided Buying in SAP Ariba?</summary>
+            <p>
+              Guided buying helps users find approved products and services
+              and follow configured procurement policies when creating
+              purchasing requests.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can SAP Ariba integrate with SAP S/4HANA?</summary>
+            <p>
+              SAP Ariba solutions can integrate with SAP S/4HANA and other
+              enterprise systems. The exact integration scenario depends on
+              the products, architecture, release and configuration.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is SAP Ariba related to SAP MM?</summary>
+            <p>
+              SAP Ariba and SAP MM can be closely related from a procurement
+              perspective. SAP Ariba provides cloud procurement and sourcing
+              capabilities, while SAP MM supports materials-management and
+              procurement processes within SAP ERP and S/4HANA.
+            </p>
+          </details>
+
+          <details>
+            <summary>Who should learn SAP Ariba?</summary>
+            <p>
+              SAP consultants, procurement professionals, sourcing specialists,
+              supply-chain professionals and students interested in SAP
+              procurement can learn SAP Ariba.
+            </p>
+          </details>
+
+          <details>
+            <summary>How can I request SAP Ariba server access?</summary>
+            <p>
+              Contact us through WhatsApp to ask about available SAP Ariba
+              practice environments and access options.
+            </p>
+          </details>
 
         </div>
+
       </section>
 
-      {/* CONTACT */}
-      <section className="ariba-contact" id="ariba-contact">
-        <div className="ariba-container">
+      {/* Contact */}
+      <section className="ariba-contact">
 
-          <h2>Need SAP Ariba Implementation or Support?</h2>
+        <h2>Get SAP Ariba Server Access</h2>
 
-          <p>
-            Contact us for SAP Ariba implementation, configuration,
-            integration, migration, support, and consulting requirements.
-          </p>
+        <p>
+          Looking for SAP Ariba practice access? Contact us to check available
+          training environments, access options and connection details.
+        </p>
 
-          <div className="ariba-contact-buttons">
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ariba-primary-btn"
+        >
+          WhatsApp for SAP Ariba Access
+        </a>
 
-            <a
-              href="https://wa.me/918309820381"
-              className="ariba-whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp: 8309820381
-            </a>
+        <p>
+          Email:{" "}
+          <a href="mailto:erpserveraccess@gmail.com">
+            erpserveraccess@gmail.com
+          </a>
+        </p>
 
-            <a
-              href="mailto:erpserveraccess@gmail.com"
-              className="ariba-email"
-            >
-              erpserveraccess@gmail.com
-            </a>
-
-          </div>
-
-        </div>
       </section>
 
     </div>

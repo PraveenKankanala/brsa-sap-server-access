@@ -1,115 +1,458 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./SAPSD.css";
 
 const SAPSD = () => {
-  return (
-    <div className="sap-sd-page">
+  useEffect(() => {
+    document.title =
+      "SAP SD Server Access | SAP Sales and Distribution Practice System";
 
-      {/* HERO */}
+    const description =
+      "SAP SD server access for practice and training. Learn SAP Sales and Distribution, sales orders, quotations, deliveries, billing, pricing, shipping, availability checks and S/4HANA SD processes.";
+
+    // Meta Description
+    let meta = document.querySelector('meta[name="description"]');
+
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "description");
+      document.head.appendChild(meta);
+    }
+
+    meta.setAttribute("content", description);
+
+    // Robots
+    let robots = document.querySelector('meta[name="robots"]');
+
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+
+    robots.setAttribute(
+      "content",
+      "index, follow, max-image-preview:large"
+    );
+
+    // Canonical
+    const canonicalUrl =
+      "https://www.sapserveraccess.site/SAPSD";
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+
+    canonical.setAttribute("href", canonicalUrl);
+
+    // Breadcrumb Schema
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.sapserveraccess.site/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "SAP SD",
+          item: canonicalUrl,
+        },
+      ],
+    };
+
+    // WebPage Schema
+    const webpageSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "SAP SD Server Access",
+      description: description,
+      url: canonicalUrl,
+      inLanguage: "en",
+      isPartOf: {
+        "@type": "WebSite",
+        name: "SAP Server Access",
+        url: "https://www.sapserveraccess.site/",
+      },
+    };
+
+    const breadcrumbScript = document.createElement("script");
+    breadcrumbScript.type = "application/ld+json";
+    breadcrumbScript.textContent =
+      JSON.stringify(breadcrumbSchema);
+
+    const webpageScript = document.createElement("script");
+    webpageScript.type = "application/ld+json";
+    webpageScript.textContent =
+      JSON.stringify(webpageSchema);
+
+    document.head.appendChild(breadcrumbScript);
+    document.head.appendChild(webpageScript);
+
+    return () => {
+      if (breadcrumbScript.parentNode) {
+        breadcrumbScript.parentNode.removeChild(
+          breadcrumbScript
+        );
+      }
+
+      if (webpageScript.parentNode) {
+        webpageScript.parentNode.removeChild(
+          webpageScript
+        );
+      }
+    };
+  }, []);
+
+  return (
+    <main className="sd-page">
+
+      {/* Breadcrumb */}
+      <div className="sd-breadcrumb">
+        <div className="sd-container">
+          <a href="/">Home</a>
+          <span>›</span>
+          <span>SAP SD</span>
+        </div>
+      </div>
+
+      {/* Hero */}
       <section className="sd-hero">
         <div className="sd-container">
-          <span className="sd-badge">SAP SALES & DISTRIBUTION</span>
 
-          <h1>SAP SD – Sales & Distribution</h1>
+          <span className="sd-badge">
+            SAP SD | SALES & DISTRIBUTION | SERVER ACCESS
+          </span>
 
-          <p className="sd-hero-text">
-            SAP SD helps organizations manage sales, customer orders,
-            deliveries, shipping, billing, pricing, and customer-related
-            distribution processes in an integrated SAP environment.
+          <h1>
+            SAP SD Server Access, Training & Practice System
+          </h1>
+
+          <p className="sd-lead">
+            Practice SAP Sales and Distribution processes with
+            practical SAP SD system access. Learn sales orders,
+            quotations, pricing, deliveries, shipping, billing,
+            availability checks and S/4HANA sales processes.
           </p>
 
           <div className="sd-buttons">
-            <a href="#sd-services" className="sd-primary-btn">
-              SAP SD Services
+
+            <a
+              className="sd-primary-btn"
+              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20SD%20Server%20Access"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get SAP SD Access
             </a>
 
-            <a href="#sd-contact" className="sd-secondary-btn">
-              Contact SAP Expert
+            <a
+              className="sd-secondary-btn"
+              href="#contact"
+            >
+              Contact Support
             </a>
+
           </div>
+
+          <div className="sd-hero-points">
+            <span>✓ SAP SD Practice</span>
+            <span>✓ Sales Processes</span>
+            <span>✓ Delivery & Billing</span>
+            <span>✓ S/4HANA Concepts</span>
+          </div>
+
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="sd-section">
+      {/* Quick Navigation */}
+      <section className="sd-section sd-toc">
         <div className="sd-container">
 
-          <h2>What is SAP SD?</h2>
+          <h2>
+            SAP SD Server Access – Quick Navigation
+          </h2>
+
+          <div className="sd-toc-grid">
+
+            <a href="#what-is-sd">
+              What is SAP SD?
+            </a>
+
+            <a href="#why-practice">
+              Why Practice SAP SD?
+            </a>
+
+            <a href="#sales-process">
+              Sales Process
+            </a>
+
+            <a href="#master-data">
+              SD Master Data
+            </a>
+
+            <a href="#pricing">
+              Pricing
+            </a>
+
+            <a href="#delivery">
+              Delivery & Shipping
+            </a>
+
+            <a href="#billing">
+              Billing
+            </a>
+
+            <a href="#integration">
+              SD Integration
+            </a>
+
+            <a href="#server-access">
+              Server Access
+            </a>
+
+            <a href="#learning-path">
+              Learning Path
+            </a>
+
+            <a href="#faq">
+              FAQ
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* What is SAP SD */}
+      <section
+        className="sd-section"
+        id="what-is-sd"
+      >
+        <div className="sd-container">
+
+          <h2>
+            What is SAP SD?
+          </h2>
 
           <p>
-            SAP SD stands for Sales and Distribution. It is a core SAP
-            business module used to manage sales and distribution processes
-            from customer inquiry through sales order, delivery, shipment,
+            SAP Sales and Distribution (SD) is an important SAP
+            business area used to manage sales and distribution
+            processes.
+          </p>
+
+          <p>
+            SAP SD covers processes from customer and material
+            information through sales orders, delivery, shipping
             and billing.
           </p>
 
           <p>
-            SAP SD helps organizations manage customers, products, pricing,
-            sales orders, deliveries, shipping, invoices, and related
-            business processes.
+            Practical SAP SD access allows learners to understand
+            how these business processes work inside an SAP
+            environment.
           </p>
-
-          <p>
-            SAP SD integrates closely with SAP FI, MM, PP, WM/EWM, CO, and
-            other SAP modules to provide an end-to-end business process.
-          </p>
-
-        </div>
-      </section>
-
-      {/* COMPONENTS */}
-      <section className="sd-section sd-light">
-        <div className="sd-container">
-
-          <h2>Major SAP SD Components</h2>
 
           <div className="sd-grid">
 
-            <div className="sd-card">
+            <article className="sd-card">
               <h3>Sales</h3>
-              <p>
-                Manages inquiries, quotations, sales orders, contracts,
-                scheduling agreements, and other sales documents.
-              </p>
-            </div>
 
-            <div className="sd-card">
+              <p>
+                Learn quotations, inquiries, sales orders and
+                other sales processes.
+              </p>
+            </article>
+
+            <article className="sd-card">
               <h3>Shipping</h3>
-              <p>
-                Supports outbound deliveries, picking, packing, shipment,
-                and goods issue processes.
-              </p>
-            </div>
 
-            <div className="sd-card">
+              <p>
+                Understand outbound deliveries, picking and
+                goods movement concepts.
+              </p>
+            </article>
+
+            <article className="sd-card">
               <h3>Billing</h3>
+
               <p>
-                Manages customer billing documents, invoices, credit memos,
-                debit memos, and related billing processes.
+                Practice billing documents and understand the
+                connection between sales and financial processes.
+              </p>
+            </article>
+
+            <article className="sd-card">
+              <h3>Integration</h3>
+
+              <p>
+                Learn how SD interacts with other SAP business
+                areas.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* Why Practice */}
+      <section
+        className="sd-section sd-light"
+        id="why-practice"
+      >
+        <div className="sd-container">
+
+          <h2>
+            Why Practice SAP SD?
+          </h2>
+
+          <p>
+            SAP SD is highly process-oriented. Practical system
+            exposure helps learners connect configuration and
+            business concepts with actual transactions.
+          </p>
+
+          <ul className="sd-feature-list">
+
+            <li>
+              Understand the complete order-to-cash process.
+            </li>
+
+            <li>
+              Practice SAP SD sales transactions.
+            </li>
+
+            <li>
+              Understand customer and material master concepts.
+            </li>
+
+            <li>
+              Learn pricing and condition techniques.
+            </li>
+
+            <li>
+              Practice delivery and shipping processes.
+            </li>
+
+            <li>
+              Understand billing and document flow.
+            </li>
+
+            <li>
+              Learn integration between SD and FI.
+            </li>
+
+            <li>
+              Improve practical confidence for SAP interviews.
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      {/* Sales Process */}
+      <section
+        className="sd-section"
+        id="sales-process"
+      >
+        <div className="sd-container">
+
+          <h2>
+            SAP SD Sales Process
+          </h2>
+
+          <p>
+            One of the most important SAP SD scenarios is the
+            order-to-cash process. Learners can study how a sales
+            requirement progresses through different business
+            documents.
+          </p>
+
+          <div className="sd-steps">
+
+            <div>
+              <span>1</span>
+
+              <h3>
+                Inquiry
+              </h3>
+
+              <p>
+                Understand how a customer inquiry can be recorded
+                in the sales process.
               </p>
             </div>
 
-            <div className="sd-card">
-              <h3>Pricing</h3>
+            <div>
+              <span>2</span>
+
+              <h3>
+                Quotation
+              </h3>
+
               <p>
-                Supports pricing conditions, discounts, surcharges, taxes,
-                and customer-specific pricing requirements.
+                Learn how a quotation can be created for a
+                customer requirement.
               </p>
             </div>
 
-            <div className="sd-card">
-              <h3>Customer Master Data</h3>
+            <div>
+              <span>3</span>
+
+              <h3>
+                Sales Order
+              </h3>
+
               <p>
-                Maintains important customer information used across sales
-                and distribution processes.
+                Practice creating and processing customer sales
+                orders.
               </p>
             </div>
 
-            <div className="sd-card">
-              <h3>Sales Output</h3>
+            <div>
+              <span>4</span>
+
+              <h3>
+                Delivery
+              </h3>
+
               <p>
-                Supports communication of sales documents and business
-                information to customers and business partners.
+                Understand outbound delivery processing.
+              </p>
+            </div>
+
+            <div>
+              <span>5</span>
+
+              <h3>
+                Goods Issue
+              </h3>
+
+              <p>
+                Learn the business concept behind goods issue
+                during shipping.
+              </p>
+            </div>
+
+            <div>
+              <span>6</span>
+
+              <h3>
+                Billing
+              </h3>
+
+              <p>
+                Understand how billing completes an important
+                part of the sales process.
               </p>
             </div>
 
@@ -118,320 +461,525 @@ const SAPSD = () => {
         </div>
       </section>
 
-      {/* BUSINESS PROCESS */}
-      <section className="sd-section">
+      {/* Master Data */}
+      <section
+        className="sd-section sd-light"
+        id="master-data"
+      >
         <div className="sd-container">
 
-          <h2>Important SAP SD Business Processes</h2>
+          <h2>
+            SAP SD Master Data
+          </h2>
 
-          <div className="sd-process-grid">
+          <p>
+            Master data is fundamental to SAP SD processes.
+            Understanding the relationship between customers,
+            materials and sales information is important for
+            practical SD work.
+          </p>
 
-            <div className="sd-process">
-              <h3>Order to Cash (O2C)</h3>
+          <div className="sd-grid">
+
+            <article className="sd-card">
+              <h3>Customer Data</h3>
+
               <p>
-                The complete sales cycle from customer order through delivery,
-                goods issue, billing, and financial processing.
+                Learn the basic concepts of customer-related
+                information used in sales processes.
               </p>
-            </div>
+            </article>
 
-            <div className="sd-process">
-              <h3>Inquiry</h3>
+            <article className="sd-card">
+              <h3>Material Data</h3>
+
               <p>
-                Captures a customer's request for information about products,
-                services, prices, or availability.
+                Understand how material information is used in
+                sales and delivery processes.
               </p>
-            </div>
+            </article>
 
-            <div className="sd-process">
-              <h3>Quotation</h3>
+            <article className="sd-card">
+              <h3>Customer-Material Information</h3>
+
               <p>
-                Provides customers with proposed pricing and sales
-                conditions before an order is placed.
+                Study customer-specific material information
+                concepts used in sales processing.
               </p>
-            </div>
+            </article>
 
-            <div className="sd-process">
-              <h3>Sales Order</h3>
+            <article className="sd-card">
+              <h3>Partner Functions</h3>
+
               <p>
-                Records the customer's confirmed requirement for products or
-                services.
+                Understand common partner roles involved in
+                SAP SD business processes.
               </p>
-            </div>
+            </article>
 
-            <div className="sd-process">
+          </div>
+
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section
+        className="sd-section"
+        id="pricing"
+      >
+        <div className="sd-container">
+
+          <h2>
+            SAP SD Pricing
+          </h2>
+
+          <p>
+            Pricing is a key part of SAP SD. Learners can study
+            how pricing conditions influence sales documents.
+          </p>
+
+          <ul className="sd-feature-list">
+
+            <li>
+              Pricing procedure concepts
+            </li>
+
+            <li>
+              Condition types
+            </li>
+
+            <li>
+              Access sequences
+            </li>
+
+            <li>
+              Condition records
+            </li>
+
+            <li>
+              Discounts and surcharges
+            </li>
+
+            <li>
+              Taxes and other pricing elements
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      {/* Delivery */}
+      <section
+        className="sd-section sd-light"
+        id="delivery"
+      >
+        <div className="sd-container">
+
+          <h2>
+            SAP SD Delivery & Shipping
+          </h2>
+
+          <p>
+            Delivery and shipping processes connect sales
+            requirements with logistics execution.
+          </p>
+
+          <div className="sd-grid">
+
+            <article className="sd-card">
               <h3>Outbound Delivery</h3>
-              <p>
-                Manages preparation and delivery of products to customers.
-              </p>
-            </div>
 
-            <div className="sd-process">
-              <h3>Billing</h3>
               <p>
-                Creates billing documents for delivered products or services
-                and integrates with financial accounting.
+                Understand how outbound deliveries are created
+                and processed.
               </p>
-            </div>
+            </article>
+
+            <article className="sd-card">
+              <h3>Picking</h3>
+
+              <p>
+                Learn the basic concept of picking materials
+                for customer deliveries.
+              </p>
+            </article>
+
+            <article className="sd-card">
+              <h3>Packing</h3>
+
+              <p>
+                Understand packing concepts associated with
+                outbound deliveries.
+              </p>
+            </article>
+
+            <article className="sd-card">
+              <h3>Goods Issue</h3>
+
+              <p>
+                Learn how goods issue affects the delivery
+                process and inventory.
+              </p>
+            </article>
 
           </div>
 
         </div>
       </section>
 
-      {/* TRANSACTIONS */}
-      <section className="sd-section sd-light">
+      {/* Billing */}
+      <section
+        className="sd-section"
+        id="billing"
+      >
         <div className="sd-container">
 
-          <h2>Important SAP SD Transactions</h2>
+          <h2>
+            SAP SD Billing
+          </h2>
 
-          <div className="sd-transactions">
+          <p>
+            Billing is an important stage of the SAP SD
+            order-to-cash process and is closely connected with
+            financial accounting.
+          </p>
 
-            <div>
-              <span>VA01</span>
-              <p>Create Sales Order</p>
-            </div>
+          <div className="sd-grid">
 
-            <div>
-              <span>VA02</span>
-              <p>Change Sales Order</p>
-            </div>
+            <article className="sd-card">
+              <h3>Billing Documents</h3>
 
-            <div>
-              <span>VA03</span>
-              <p>Display Sales Order</p>
-            </div>
+              <p>
+                Understand the purpose of billing documents in
+                the sales process.
+              </p>
+            </article>
 
-            <div>
-              <span>VA11</span>
-              <p>Create Inquiry</p>
-            </div>
+            <article className="sd-card">
+              <h3>Invoice Processing</h3>
 
-            <div>
-              <span>VA21</span>
-              <p>Create Quotation</p>
-            </div>
+              <p>
+                Learn the basic concepts involved in customer
+                invoicing.
+              </p>
+            </article>
 
-            <div>
-              <span>VL01N</span>
-              <p>Create Outbound Delivery</p>
-            </div>
+            <article className="sd-card">
+              <h3>Document Flow</h3>
 
-            <div>
-              <span>VL02N</span>
-              <p>Change Outbound Delivery</p>
-            </div>
-
-            <div>
-              <span>VL03N</span>
-              <p>Display Outbound Delivery</p>
-            </div>
-
-            <div>
-              <span>VF01</span>
-              <p>Create Billing Document</p>
-            </div>
-
-            <div>
-              <span>VF02</span>
-              <p>Change Billing Document</p>
-            </div>
-
-            <div>
-              <span>VF03</span>
-              <p>Display Billing Document</p>
-            </div>
-
-            <div>
-              <span>VK11</span>
-              <p>Create Condition Record</p>
-            </div>
+              <p>
+                Practice following business documents through
+                the sales process.
+              </p>
+            </article>
 
           </div>
 
         </div>
       </section>
 
-      {/* INTEGRATION */}
-      <section className="sd-section">
-
+      {/* Integration */}
+      <section
+        className="sd-section sd-light"
+        id="integration"
+      >
         <div className="sd-container">
 
-          <h2>SAP SD Integration With Other Modules</h2>
+          <h2>
+            SAP SD Integration
+          </h2>
 
-          <div className="sd-integration-grid">
+          <p>
+            SAP SD interacts with several other SAP business
+            areas. Understanding these integrations is important
+            for consultants and support professionals.
+          </p>
 
-            <div className="sd-integration-card">
+          <div className="sd-grid">
+
+            <article className="sd-card">
               <h3>SD + FI</h3>
-              <p>
-                Billing and sales processes can generate accounting
-                information for financial accounting.
-              </p>
-            </div>
 
-            <div className="sd-integration-card">
+              <p>
+                Understand how billing-related information can
+                flow into financial accounting.
+              </p>
+            </article>
+
+            <article className="sd-card">
               <h3>SD + MM</h3>
-              <p>
-                Sales processes interact with material availability,
-                inventory, and goods movement processes.
-              </p>
-            </div>
 
-            <div className="sd-integration-card">
+              <p>
+                Learn how sales and materials management
+                processes interact.
+              </p>
+            </article>
+
+            <article className="sd-card">
               <h3>SD + PP</h3>
-              <p>
-                Customer demand and sales requirements can influence
-                production planning processes.
-              </p>
-            </div>
 
-            <div className="sd-integration-card">
-              <h3>SD + EWM</h3>
               <p>
-                Outbound deliveries and warehouse activities can integrate
-                with extended warehouse management.
+                Understand concepts connecting sales demand
+                with production processes.
               </p>
-            </div>
+            </article>
 
-            <div className="sd-integration-card">
-              <h3>SD + CO</h3>
-              <p>
-                Sales and revenue information can support profitability and
-                management accounting analysis.
-              </p>
-            </div>
+            <article className="sd-card">
+              <h3>SD + WM / EWM</h3>
 
-            <div className="sd-integration-card">
-              <h3>SD + CRM</h3>
               <p>
-                Customer and sales-related processes can connect with
-                customer experience and relationship processes.
+                Explore the relationship between delivery
+                processing and warehouse operations.
               </p>
-            </div>
+            </article>
 
           </div>
 
         </div>
-
       </section>
 
-      {/* S4HANA */}
-      <section className="sd-dark">
-
+      {/* Server Access */}
+      <section
+        className="sd-section"
+        id="server-access"
+      >
         <div className="sd-container">
 
-          <h2>SAP SD in S/4HANA</h2>
+          <h2>
+            SAP SD Server Access for Practice
+          </h2>
 
           <p>
-            SAP S/4HANA provides modern sales and distribution capabilities
-            for organizations managing customer orders, deliveries,
-            billing, pricing, and related business processes.
+            SAP SD practice access can help students and
+            professionals understand sales and distribution
+            processes through hands-on learning.
           </p>
 
-          <p>
-            Businesses can use integrated sales information and real-time
-            data to improve order management, customer service, fulfillment,
-            and financial visibility.
-          </p>
+          <div className="sd-access-grid">
 
-          <div className="sd-feature-grid">
+            <div>
 
-            <div>Sales Orders</div>
-            <div>Pricing</div>
-            <div>Customer Management</div>
-            <div>Delivery Management</div>
-            <div>Shipping</div>
-            <div>Billing</div>
-            <div>Order-to-Cash</div>
-            <div>Sales Analytics</div>
+              <h3>
+                Suitable For
+              </h3>
+
+              <ul className="sd-feature-list">
+
+                <li>SAP SD beginners</li>
+                <li>SAP SD students</li>
+                <li>Fresh graduates</li>
+                <li>SAP consultants</li>
+                <li>Support professionals</li>
+                <li>Interview preparation</li>
+                <li>Practical training</li>
+
+              </ul>
+
+            </div>
+
+            <div>
+
+              <h3>
+                Practice Environment
+              </h3>
+
+              <p>
+                Contact support to check the currently available
+                SAP SD environment, supported transactions,
+                access duration and practice options.
+              </p>
+
+              <div className="sd-note">
+                <strong>Important:</strong>{" "}
+                Available transactions, configuration access and
+                system functionality depend on the particular
+                SAP environment provided.
+              </div>
+
+            </div>
 
           </div>
 
         </div>
-
       </section>
 
-      {/* SERVICES */}
-      <section className="sd-section" id="sd-services">
-
+      {/* Connection Guide */}
+      <section
+        className="sd-section sd-light"
+        id="connection-guide"
+      >
         <div className="sd-container">
 
-          <h2>SAP SD Services</h2>
+          <h2>
+            How to Get SAP SD Practice Access
+          </h2>
 
-          <div className="sd-service-grid">
+          <div className="sd-steps">
 
-            <div className="sd-service-card">
-              <h3>SAP SD Implementation</h3>
+            <div>
+              <span>1</span>
+
+              <h3>
+                Request Access
+              </h3>
+
               <p>
-                SAP SD implementation covering sales processes, pricing,
-                delivery, billing, testing, configuration, and deployment.
+                Contact support and mention that you need SAP SD
+                server access for practice.
               </p>
             </div>
 
-            <div className="sd-service-card">
-              <h3>SAP SD Configuration</h3>
+            <div>
+              <span>2</span>
+
+              <h3>
+                Confirm Availability
+              </h3>
+
               <p>
-                Configuration of sales documents, pricing, shipping,
-                delivery, billing, and related SD processes.
+                Confirm the available SAP system, transactions
+                and access duration.
               </p>
             </div>
 
-            <div className="sd-service-card">
-              <h3>SAP SD Support</h3>
+            <div>
+              <span>3</span>
+
+              <h3>
+                Receive Details
+              </h3>
+
               <p>
-                Production support, troubleshooting, incident resolution,
-                monitoring, and ongoing SAP SD maintenance.
+                Receive the required login and connection
+                instructions.
               </p>
             </div>
 
-            <div className="sd-service-card">
-              <h3>SAP SD Migration</h3>
-              <p>
-                Assistance with sales and distribution process transformation
-                and migration to SAP S/4HANA.
-              </p>
-            </div>
+            <div>
+              <span>4</span>
 
-            <div className="sd-service-card">
-              <h3>SAP SD Integration</h3>
-              <p>
-                Integration of SAP SD with FI, MM, PP, EWM, CO, CRM, and
-                external business systems.
-              </p>
-            </div>
+              <h3>
+                Start Practicing
+              </h3>
 
-            <div className="sd-service-card">
-              <h3>SAP SD Consulting</h3>
               <p>
-                Sales process analysis, solution design, optimization,
-                configuration guidance, and SAP SD consulting.
+                Practice sales, delivery, billing and other
+                available SAP SD processes.
               </p>
             </div>
 
           </div>
 
         </div>
-
       </section>
 
-      {/* BENEFITS */}
+      {/* Learning Path */}
+      <section
+        className="sd-section"
+        id="learning-path"
+      >
+        <div className="sd-container">
+
+          <h2>
+            SAP SD Learning Path for Beginners
+          </h2>
+
+          <div className="sd-learning-path">
+
+            <div>
+              <strong>Step 1</strong>
+
+              <p>
+                Learn basic SAP ERP and S/4HANA concepts.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 2</strong>
+
+              <p>
+                Understand SAP SD organizational structures.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 3</strong>
+
+              <p>
+                Study customer and material master concepts.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 4</strong>
+
+              <p>
+                Learn inquiries, quotations and sales orders.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 5</strong>
+
+              <p>
+                Study pricing and condition techniques.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 6</strong>
+
+              <p>
+                Practice delivery and shipping processes.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 7</strong>
+
+              <p>
+                Learn billing and document flow.
+              </p>
+            </div>
+
+            <div>
+              <strong>Step 8</strong>
+
+              <p>
+                Practice the complete order-to-cash process.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* Who Can Use */}
       <section className="sd-section sd-light">
 
         <div className="sd-container">
 
-          <h2>Benefits of SAP SD</h2>
+          <h2>
+            Who Can Use SAP SD Server Access?
+          </h2>
 
-          <ul className="sd-benefits">
+          <p>
+            SAP SD practice access can be useful for students,
+            freshers, SAP consultants and professionals preparing
+            for SAP SD roles.
+          </p>
 
-            <li>Improved sales order management</li>
-            <li>Better customer order visibility</li>
-            <li>Integrated delivery and shipping processes</li>
-            <li>Efficient billing management</li>
-            <li>Centralized pricing processes</li>
-            <li>Better customer information management</li>
-            <li>Integration with finance and inventory</li>
-            <li>Improved order-to-cash visibility</li>
-            <li>Better sales reporting</li>
-            <li>Real-time business information in S/4HANA</li>
+          <ul className="sd-feature-list">
+
+            <li>SAP SD freshers</li>
+            <li>SAP SD consultants</li>
+            <li>SAP functional consultants</li>
+            <li>ERP students</li>
+            <li>Fresh graduates</li>
+            <li>SAP interview candidates</li>
+            <li>Professionals improving practical skills</li>
 
           </ul>
 
@@ -439,100 +987,193 @@ const SAPSD = () => {
 
       </section>
 
-      {/* FAQ */}
-      <section className="sd-section">
-
+      {/* Internal Links */}
+      <section
+        className="sd-section"
+        id="other-modules"
+      >
         <div className="sd-container">
 
-          <h2>Frequently Asked Questions About SAP SD</h2>
+          <h2>
+            Explore Other SAP Server Access Options
+          </h2>
+
+          <p>
+            Explore other SAP functional and technical modules
+            for learning, training and practical system access.
+          </p>
+
+          <div className="sd-links">
+
+            <a href="/SAPABAP">
+              SAP ABAP Server Access
+            </a>
+
+            <a href="/SAPFI">
+              SAP FICO Server Access
+            </a>
+
+            <a href="/SAPMM">
+              SAP MM Server Access
+            </a>
+
+            <a href="/SAPHCM">
+              SAP HCM Server Access
+            </a>
+
+            <a href="/SAPBASIS">
+              SAP BASIS Server Access
+            </a>
+
+            <a href="/SAPBW4HANA">
+              SAP BW/4HANA Server Access
+            </a>
+
+            <a href="/SAPSUCCESSFACTORS">
+              SAP SuccessFactors Server Access
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section
+        className="sd-section sd-light"
+        id="faq"
+      >
+        <div className="sd-container">
+
+          <h2>
+            SAP SD Server Access FAQ
+          </h2>
 
           <div className="sd-faq">
 
             <details>
-              <summary>What is SAP SD?</summary>
+              <summary>
+                What is SAP SD?
+              </summary>
+
               <p>
-                SAP SD is the Sales and Distribution module used to manage
-                sales orders, pricing, deliveries, shipping, billing, and
-                related customer sales processes.
+                SAP SD stands for Sales and Distribution. It
+                covers important sales, delivery, shipping and
+                billing processes.
               </p>
             </details>
 
             <details>
-              <summary>What is the SAP SD Order-to-Cash process?</summary>
+              <summary>
+                Can beginners learn SAP SD?
+              </summary>
+
               <p>
-                Order-to-Cash generally covers sales order creation,
-                delivery, picking and packing where applicable, goods issue,
-                billing, and financial processing.
+                Yes. Beginners can start with basic SAP concepts,
+                organizational structures and master data before
+                progressing to sales, delivery and billing.
               </p>
             </details>
 
             <details>
-              <summary>Does SAP SD integrate with SAP FI?</summary>
+              <summary>
+                What can I practice with SAP SD server access?
+              </summary>
+
               <p>
-                Yes. Billing and other sales-related processes can integrate
-                with SAP Financial Accounting.
+                Depending on the environment, you may practice
+                sales orders, quotations, deliveries, pricing,
+                billing, document flow and related SD processes.
               </p>
             </details>
 
             <details>
-              <summary>Does SAP SD integrate with SAP MM?</summary>
+              <summary>
+                What is the SAP SD order-to-cash process?
+              </summary>
+
               <p>
-                Yes. SAP SD interacts with material availability, inventory,
-                procurement, and goods movement processes.
+                Order-to-cash generally covers the flow from a
+                customer requirement and sales order through
+                delivery, goods issue and billing.
               </p>
             </details>
 
             <details>
-              <summary>Is SAP SD available in SAP S/4HANA?</summary>
+              <summary>
+                Is SAP SD useful for freshers?
+              </summary>
+
               <p>
-                Yes. Sales and distribution capabilities are an important
-                part of SAP S/4HANA.
+                SAP SD can be a useful specialization for
+                candidates interested in SAP functional consulting,
+                sales processes and ERP implementation or support.
+              </p>
+            </details>
+
+            <details>
+              <summary>
+                How can I request SAP SD access?
+              </summary>
+
+              <p>
+                Contact support through WhatsApp and mention that
+                you need SAP SD server access for practice.
+                Support can provide current availability and
+                access information.
               </p>
             </details>
 
           </div>
 
         </div>
-
       </section>
 
-      {/* CONTACT */}
-      <section className="sd-contact" id="sd-contact">
-
+      {/* Contact */}
+      <section
+        className="sd-section sd-contact"
+        id="contact"
+      >
         <div className="sd-container">
 
-          <h2>Need SAP SD Implementation or Support?</h2>
+          <h2>
+            Get SAP SD Server Access
+          </h2>
 
           <p>
-            Contact us for SAP SD implementation, configuration, integration,
-            migration, support, and consulting requirements.
+            Need SAP SD practice access? Contact our support
+            team for current availability, supported processes
+            and access information.
           </p>
 
           <div className="sd-contact-buttons">
 
             <a
-              href="https://wa.me/918309820381"
-              className="sd-whatsapp"
+              className="sd-primary-btn"
+              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20SD%20Server%20Access"
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp: 8309820381
+              WhatsApp Support
             </a>
 
             <a
+              className="sd-secondary-btn"
               href="mailto:erpserveraccess@gmail.com"
-              className="sd-email"
             >
-              erpserveraccess@gmail.com
+              Email Support
             </a>
 
           </div>
 
-        </div>
+          <p className="sd-email">
+            Email: erpserveraccess@gmail.com
+          </p>
 
+        </div>
       </section>
 
-    </div>
+    </main>
   );
 };
 
