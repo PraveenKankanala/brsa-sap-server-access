@@ -24,11 +24,11 @@ function Contact() {
             <h3> Contact Information</h3>
             <p>
               <strong>Phone</strong><br />
-              8309820381
+              9398898773
             </p>
             <p>
               <strong>Phone</strong><br />
-              9398898773
+              8309820381
             </p>
 
             <p>
@@ -67,8 +67,8 @@ function Contact() {
 
             <p>
               <strong>Support Hours</strong><br />
-              Monday - Sunday<br />
-              9:00 AM - 9:00 PM
+              24/7<br />
+          24/7 support for all sap server access related queries and issues.
             </p>
 
           </div>

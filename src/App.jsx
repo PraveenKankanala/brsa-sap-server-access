@@ -10,6 +10,7 @@ import Aboutus from "./components/Aboutus";
 import Products from "./components/Products";
 import Modules from "./components/Modules";
 import Features from "./components/Features";
+import SEO from "./components/SEO";
 import Whytochooseus from "./components/Whytochooseus";
 import Pricing from "./components/Pricing";
 import FAQ from "./components/FAQ";
