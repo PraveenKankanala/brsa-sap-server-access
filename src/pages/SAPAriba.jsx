@@ -91,7 +91,7 @@ const SAPAriba = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
 
   return (
     <div className="ariba-page">
@@ -843,34 +843,47 @@ const SAPAriba = () => {
       </section>
 
       {/* Contact */}
-      <section className="ariba-contact">
+      <section
+        className="Ariba-contact"
+        id="ariba-contact"
+      >
 
-        <h2>Get SAP Ariba Server Access</h2>
+        <div className="ariba-container">
 
-        <p>
-          Looking for SAP Ariba practice access? Contact us to check available
-          training environments, access options and connection details.
-        </p>
+          <span className="ariba-badge">
+            SAP Ariba PRACTICE ACCESS
+          </span>
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ariba-primary-btn"
-        >
-          WhatsApp for SAP Ariba Access
-        </a>
+          <h2>
+            Need SAP Ariba Server Access?
+          </h2>
 
-        <p>
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
+          <p>
+            Contact us for SAP Ariba practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
+
+          <div className="ariba-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
+        </div>
 
       </section>
-
-    </div>
+      </div>
   );
 };
 

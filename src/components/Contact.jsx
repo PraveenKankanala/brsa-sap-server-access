@@ -24,11 +24,11 @@ function Contact() {
             <h3> Contact Information</h3>
             <p>
               <strong>Phone</strong><br />
-              9398898773
+              9494673771
             </p>
             <p>
               <strong>Phone</strong><br />
-              8309820381
+              9398898773
             </p>
 
             <p>
@@ -46,11 +46,11 @@ function Contact() {
             <p>
               <strong>Instagram</strong><br />
               <a
-                href="https://www.instagram.com/sapserver_access_?igsh=MTlxdWtuZ2p2dnA1MQ=="
+                href="https://www.instagram.com/prtechnologieslimited?gwpx=MTlxdWtuZ2p2dnA1MQ=="
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                @sapserver_access_
+                @prtechnologieslimited
               </a>
             </p>
 

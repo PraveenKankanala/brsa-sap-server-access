@@ -2,7 +2,7 @@ import React from "react";
 import "./Whatsappbutton.css";
 
 const Whatsappbutton = () => {
-  const phoneNumber = "919398898773";
+  const phoneNumber = "919494673771";
 
   const message = encodeURIComponent(
     "Hello, I am interested in SAP Server Access. Please share the available plans and details."

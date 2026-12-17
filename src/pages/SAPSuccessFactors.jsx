@@ -147,7 +147,7 @@ const SAPSUCCESSFACTORS = () => {
 
             <a
               className="sf-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20SuccessFactors%20Server%20Access"
+              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20SuccessFactors%20Server%20Access"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -1055,50 +1055,48 @@ const SAPSUCCESSFACTORS = () => {
 
       {/* Contact */}
       <section
-        className="sf-section sf-contact"
-        id="contact"
+        className="successfactors-contact"
+        id="successfactors-contact"
       >
-        <div className="sf-container">
+
+        <div className="successfactors-container">
+
+          <span className="successfactors-badge">
+            SAP SuccessFactors PRACTICE ACCESS
+          </span>
 
           <h2>
-            Get SAP SuccessFactors Server Access
+            Need SAP SuccessFactors Server Access?
           </h2>
 
           <p>
-            Need SAP SuccessFactors or SAP HXM practice access?
-            Contact our support team for current availability,
-            supported modules and access information.
+            Contact us for SAP SuccessFactors practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
           </p>
 
-          <div className="sf-contact-buttons">
+          <div className="successfactors-contact-buttons">
 
             <a
-              className="sf-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20SuccessFactors%20Server%20Access"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp Support
+              WhatsApp US : 9494673771
             </a>
 
-            <a
-              className="sf-secondary-btn"
-              href="mailto:erpserveraccess@gmail.com"
-            >
-              Email Support
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
             </a>
 
           </div>
 
-          <p className="sf-email">
-            Email: erpserveraccess@gmail.com
-          </p>
-
         </div>
+
       </section>
 
     </main>
   );
 };
 
-export default SAPSUCCESSFACTORS;
+export default SAPSuccessFactors;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sapaccess.vercel.app/sitemap.xml
+Sitemap: https://www.sapserveraccess.site/sitemap.xml

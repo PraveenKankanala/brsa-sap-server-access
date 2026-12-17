@@ -91,7 +91,7 @@ const SAPGTS = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20GTS%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20GTS%20Server%20Access";
 
   return (
     <div className="gts-page">
@@ -739,30 +739,45 @@ const SAPGTS = () => {
       </section>
 
       {/* Contact */}
-      <section className="gts-contact">
-        <h2>Get SAP GTS Server Access</h2>
+      <section
+        className="gts-contact"
+        id="gts-contact"
+      >
 
-        <p>
-          Looking for SAP GTS server access for training and hands-on
-          practice? Contact us to check the available practice environment and
-          connection options.
-        </p>
+        <div className="gts-container">
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gts-primary-btn"
-        >
-          WhatsApp for SAP GTS Access
-        </a>
+          <span className="gts-badge">
+            SAP GTS PRACTICE ACCESS
+          </span>
 
-        <p>
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
+          <h2>
+            Need SAP GTS Server Access?
+          </h2>
+
+          <p>
+            Contact us for SAP GTS practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
+
+          <div className="gts-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
+        </div>
+
       </section>
 
     </div>

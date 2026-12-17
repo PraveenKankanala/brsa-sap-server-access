@@ -102,7 +102,7 @@ const SAPQM = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20QM%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20QM%20Server%20Access";
 
   return (
     <div className="qm-page">
@@ -1176,43 +1176,45 @@ const SAPQM = () => {
       </section>
 
       {/* Contact */}
-      <section className="qm-contact">
-        <h2>Get SAP QM Server Access</h2>
+      <section
+        className="qm-contact"
+        id="qm-contact"
+      >
 
-        <p>
-          Looking for an SAP Quality Management practice environment? Contact
-          us for SAP QM server access and practice quality planning, inspection
-          lots, results recording, usage decisions and quality processes.
-        </p>
+        <div className="qm-container">
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="qm-primary-btn"
-        >
-          Contact on WhatsApp
-        </a>
+          <span className="qm-badge">
+            SAP QM PRACTICE ACCESS
+          </span>
 
-        <p className="qm-email">
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
-      </section>
+          <h2>
+            Need SAP QM Server Access?
+          </h2>
 
-      {/* Important Note */}
-      <section className="qm-section qm-note">
-        <h2>Important SAP QM Practice Note</h2>
+          <p>
+            Contact us for SAP QM practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
 
-        <p>
-          SAP QM functionality, inspection types, screens, master data,
-          workflows and available applications can vary depending on the SAP
-          product version, S/4HANA release, deployment model, configuration,
-          authorizations and activated capabilities. The exact features
-          available in a practice system may therefore differ.
-        </p>
+          <div className="qm-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
+        </div>
+
       </section>
 
     </div>

@@ -113,7 +113,7 @@ const SAPTM = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20TM%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20TM%20Server%20Access";
 
   return (
     <div className="tm-page">
@@ -1975,54 +1975,44 @@ const SAPTM = () => {
       </section>
 
       {/* Contact */}
-      <section className="tm-contact">
+      <section
+        className="tm-contact"
+        id="tm-contact"
+      >
 
-        <h2>
-          Get SAP TM Server Access
-        </h2>
+        <div className="tm-container">
 
-        <p>
-          Looking for an SAP Transportation Management practice
-          environment? Contact us to ask about SAP TM server
-          access and practice transportation planning, freight
-          orders, carrier management, transportation execution,
-          charges and settlement.
-        </p>
+          <span className="tm-badge">
+            SAP TM PRACTICE ACCESS
+          </span>
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="tm-primary-btn"
-        >
-          Contact on WhatsApp
-        </a>
+          <h2>
+            Need SAP TM Server Access?
+          </h2>
 
-        <p className="tm-email">
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
+          <p>
+            Contact us for SAP TM practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
 
-      </section>
+          <div className="tm-contact-buttons">
 
-      {/* Important Note */}
-      <section className="tm-section tm-note">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
 
-        <h2>
-          Important SAP TM Practice Note
-        </h2>
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
 
-        <p>
-          SAP TM functionality, applications, screens,
-          transportation documents, planning capabilities,
-          integration scenarios and available features can vary
-          by SAP product version, S/4HANA release, deployment
-          model, configuration, authorizations, licensing and
-          connected systems. The exact capabilities available
-          in a practice system may therefore differ.
-        </p>
+          </div>
+
+        </div>
 
       </section>
 

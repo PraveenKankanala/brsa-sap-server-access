@@ -100,7 +100,7 @@ const SAPPM = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20PM%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20PM%20Server%20Access";
 
   return (
     <div className="pm-page">
@@ -875,47 +875,49 @@ const SAPPM = () => {
       </section>
 
       {/* Contact */}
-      <section className="pm-contact">
-        <h2>Get SAP PM Server Access</h2>
+      <section
+        className="PM-contact"
+        id="pm-contact"
+      >
 
-        <p>
-          Looking for an SAP Plant Maintenance practice environment? Contact
-          us for SAP PM server access and start practicing real SAP
-          maintenance processes.
-        </p>
+        <div className="pm-container">
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pm-primary-btn"
-        >
-          Contact on WhatsApp
-        </a>
+          <span className="pm-badge">
+            SAP PM PRACTICE ACCESS
+          </span>
 
-        <p className="pm-email">
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
-      </section>
+          <h2>
+            Need SAP PM Server Access?
+          </h2>
 
-      {/* SEO Note */}
-      <section className="pm-section pm-note">
-        <h2>Important SAP PM Practice Note</h2>
+          <p>
+            Contact us for SAP PM practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
 
-        <p>
-          SAP PM functionality can differ depending on the SAP product
-          version, S/4HANA release, deployment model, configuration,
-          authorizations, activated capabilities and available master data.
-          The exact transactions, applications and business processes
-          available in a practice system may therefore vary.
-        </p>
+          <div className="pm-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
+        </div>
+
       </section>
 
     </div>
   );
 };
 
-export default SAPPM;
+export default SAPABAP;

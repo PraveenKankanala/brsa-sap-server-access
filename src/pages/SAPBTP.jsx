@@ -91,7 +91,7 @@ const SAPBTP = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20BTP%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20BTP%20Server%20Access";
 
   return (
     <div className="btp-page">
@@ -944,30 +944,44 @@ const SAPBTP = () => {
       </section>
 
       {/* Contact */}
-      <section className="btp-contact">
+      <section
+        className="BTP-contact"
+        id="btp-contact"
+      >
 
-        <h2>Get SAP BTP Server Access</h2>
+        <div className="btp-container">
 
-        <p>
-          Looking for SAP BTP practice access? Contact us to check available
-          environments, enabled services and connection options.
-        </p>
+          <span className="btp-badge">
+            SAP BTP PRACTICE ACCESS
+          </span>
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btp-primary-btn"
-        >
-          WhatsApp for SAP BTP Access
-        </a>
+          <h2>
+            Need SAP BTP Server Access?
+          </h2>
 
-        <p>
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
+          <p>
+            Contact us for SAP BTP practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
+
+          <div className="btp-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
+        </div>
 
       </section>
 

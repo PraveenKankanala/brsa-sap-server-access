@@ -110,7 +110,7 @@ const SAPBW4HANA = () => {
 
         <div className="bw-buttons">
           <a
-            href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20BW%2F4HANA%20Server%20Access"
+            href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20BW%2F4HANA%20Server%20Access"
             target="_blank"
             rel="noopener noreferrer"
             className="bw-whatsapp"
@@ -856,28 +856,47 @@ const SAPBW4HANA = () => {
       </section>
 
       {/* Contact */}
-      <section id="support" className="bw-contact">
-        <h2>Need SAP BW/4HANA Server Access?</h2>
+      <section
+        className="SAP BW4HANA-contact"
+        id="bw4hana-contact"
+      >
 
-        <p>
-          Contact us for SAP BW/4HANA practice and server-access
-          requirements.
-        </p>
+        <div className="bw4hana-container">
 
-        <div className="bw-contact-buttons">
-          <a
-            href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20BW%2F4HANA%20Server%20Access"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
+          <span className="bw4hana-badge">
+            SAP BW/4HANA PRACTICE ACCESS
+          </span>
 
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
+          <h2>
+            Need SAP BW/4HANA Server Access?
+          </h2>
+
+          <p>
+            Contact us for SAP BW/4HANA practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
+
+          <div className="bw4hana-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
         </div>
+
       </section>
+
     </div>
   );
 };

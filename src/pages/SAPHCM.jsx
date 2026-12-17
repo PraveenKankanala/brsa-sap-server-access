@@ -147,7 +147,7 @@ const SAPHCM = () => {
 
             <a
               className="hcm-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20HCM%20Server%20Access"
+              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20HCM%20Server%20Access"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -985,47 +985,44 @@ const SAPHCM = () => {
 
       {/* Contact */}
       <section
-        className="hcm-section hcm-contact"
-        id="contact"
+        className="hcm-contact"
+        id="hcm-contact"
       >
+
         <div className="hcm-container">
 
+          <span className="hcm-badge">
+            SAP HCM PRACTICE ACCESS
+          </span>
+
           <h2>
-            Get SAP HCM Server Access
+            Need SAP HCM Server Access?
           </h2>
 
           <p>
-            Need SAP HCM or SAP HR practice access?
-            Contact our support team for current server
-            availability, connection information and
+            Contact us for SAP HCM practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
             access options.
           </p>
 
           <div className="hcm-contact-buttons">
 
             <a
-              className="hcm-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20HCM%20Server%20Access"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp Support
+              WhatsApp US : 9494673771
             </a>
 
-            <a
-              className="hcm-secondary-btn"
-              href="mailto:erpserveraccess@gmail.com"
-            >
-              Email Support
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
             </a>
 
           </div>
 
-          <p className="hcm-email">
-            Email: erpserveraccess@gmail.com
-          </p>
-
         </div>
+
       </section>
 
     </main>

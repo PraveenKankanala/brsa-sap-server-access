@@ -52,7 +52,7 @@ const SAPABAP = () => {
   const whatsappMessage =
     "Hi, I need SAP ABAP Server Access. Please share the available plans and access details.";
 
-  const whatsappUrl = `https://wa.me/918309820381?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919494673771?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 
@@ -1319,11 +1319,11 @@ const SAPABAP = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp: 8309820381
+              WhatsApp US : 9494673771
             </a>
 
             <a href="mailto:erpserveraccess@gmail.com">
-              erpserveraccess@gmail.com
+              Mail Us:erpserveraccess@gmail.com
             </a>
 
           </div>

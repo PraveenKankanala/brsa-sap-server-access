@@ -134,7 +134,7 @@ const SAPFI = () => {
           <div className="fi-buttons">
             <a
               className="fi-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20FICO%20Server%20Access"
+              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20FICO%20Server%20Access"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -735,39 +735,47 @@ const SAPFI = () => {
       </section>
 
       {/* Contact */}
-      <section className="fi-section fi-contact" id="contact">
+      <section
+        className="fi-contact"
+        id="fi-contact"
+      >
+
         <div className="fi-container">
-          <h2>Get SAP FICO Server Access</h2>
+
+          <span className="fi-badge">
+            SAP FI PRACTICE ACCESS
+          </span>
+
+          <h2>
+            Need SAP FI Server Access?
+          </h2>
 
           <p>
-            Need SAP FI, SAP CO or S/4HANA Finance practice access?
-            Contact our support team for current server availability
-            and connection information.
+            Contact us for SAP FI practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
           </p>
 
           <div className="fi-contact-buttons">
+
             <a
-              className="fi-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20FICO%20Server%20Access"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp Support
+              WhatsApp US : 9494673771
             </a>
 
-            <a
-              className="fi-secondary-btn"
-              href="mailto:erpserveraccess@gmail.com"
-            >
-              Email Support
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
             </a>
+
           </div>
 
-          <p className="fi-email">
-            Email: erpserveraccess@gmail.com
-          </p>
         </div>
+
       </section>
+
     </main>
   );
 };

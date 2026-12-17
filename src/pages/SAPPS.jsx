@@ -102,7 +102,7 @@ const SAPPS = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20PS%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20PS%20Server%20Access";
 
   return (
     <div className="ps-page">
@@ -1055,43 +1055,45 @@ const SAPPS = () => {
       </section>
 
       {/* Contact */}
-      <section className="ps-contact">
-        <h2>Get SAP PS Server Access</h2>
+      <section
+        className="ps-contact"
+        id="ps-contact"
+      >
 
-        <p>
-          Looking for an SAP Project System practice environment? Contact us
-          for SAP PS server access and start practicing project structures,
-          WBS, networks, scheduling and project execution.
-        </p>
+        <div className="ps-container">
 
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ps-primary-btn"
-        >
-          Contact on WhatsApp
-        </a>
+          <span className="ps-badge">
+            SAP PS PRACTICE ACCESS
+          </span>
 
-        <p className="ps-email">
-          Email:{" "}
-          <a href="mailto:erpserveraccess@gmail.com">
-            erpserveraccess@gmail.com
-          </a>
-        </p>
-      </section>
+          <h2>
+            Need SAP PS Server Access?
+          </h2>
 
-      {/* Important Note */}
-      <section className="ps-section ps-note">
-        <h2>Important SAP PS Practice Note</h2>
+          <p>
+            Contact us for SAP PS practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
+          </p>
 
-        <p>
-          SAP PS functionality and available applications can vary depending
-          on the SAP product version, S/4HANA release, deployment model,
-          configuration, activated capabilities, authorizations and available
-          master data. The exact screens, transactions and project processes
-          available in a practice system may therefore differ.
-        </p>
+          <div className="ps-contact-buttons">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp US : 9494673771
+            </a>
+
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
+            </a>
+
+          </div>
+
+        </div>
+
       </section>
 
     </div>

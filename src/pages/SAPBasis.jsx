@@ -146,7 +146,7 @@ const SAPBASIS = () => {
 
             <a
               className="basis-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20BASIS%20Server%20Access"
+              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20BASIS%20Server%20Access"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -1095,50 +1095,48 @@ const SAPBASIS = () => {
 
       {/* Contact */}
       <section
-        className="basis-section basis-contact"
-        id="contact"
+        className="Basis-contact"
+        id="basis-contact"
       >
+
         <div className="basis-container">
 
+          <span className="basis-badge">
+            SAP BASIS PRACTICE ACCESS
+          </span>
+
           <h2>
-            Get SAP BASIS Server Access
+            Need SAP BASIS Server Access?
           </h2>
 
           <p>
-            Need SAP BASIS practice access? Contact our support
-            team for current server availability, connection
-            information and access options.
+            Contact us for SAP BASIS practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
           </p>
 
           <div className="basis-contact-buttons">
 
             <a
-              className="basis-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20BASIS%20Server%20Access"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp Support
+              WhatsApp US : 9494673771
             </a>
 
-            <a
-              className="basis-secondary-btn"
-              href="mailto:erpserveraccess@gmail.com"
-            >
-              Email Support
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
             </a>
 
           </div>
 
-          <p className="basis-email">
-            Email: erpserveraccess@gmail.com
-          </p>
-
         </div>
+
       </section>
 
     </main>
   );
 };
 
-export default SAPBASIS;
+export default SAPBasis;

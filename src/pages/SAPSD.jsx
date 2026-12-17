@@ -146,7 +146,7 @@ const SAPSD = () => {
 
             <a
               className="sd-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20SD%20Server%20Access"
+              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20SD%20Server%20Access"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -1131,46 +1131,44 @@ const SAPSD = () => {
 
       {/* Contact */}
       <section
-        className="sd-section sd-contact"
-        id="contact"
+        className="sd-contact"
+        id="sd-contact"
       >
+
         <div className="sd-container">
 
+          <span className="sd-badge">
+            SAP SD PRACTICE ACCESS
+          </span>
+
           <h2>
-            Get SAP SD Server Access
+            Need SAP SD Server Access?
           </h2>
 
           <p>
-            Need SAP SD practice access? Contact our support
-            team for current availability, supported processes
-            and access information.
+            Contact us for SAP SD practice access, SAP S/4HANA development
+            environments, technical guidance and information about available
+            access options.
           </p>
 
           <div className="sd-contact-buttons">
 
             <a
-              className="sd-primary-btn"
-              href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20SD%20Server%20Access"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp Support
+              WhatsApp US : 9494673771
             </a>
 
-            <a
-              className="sd-secondary-btn"
-              href="mailto:erpserveraccess@gmail.com"
-            >
-              Email Support
+            <a href="mailto:erpserveraccess@gmail.com">
+              Mail Us:erpserveraccess@gmail.com
             </a>
 
           </div>
 
-          <p className="sd-email">
-            Email: erpserveraccess@gmail.com
-          </p>
-
         </div>
+
       </section>
 
     </main>

@@ -5,6 +5,7 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-container">
 
+        {/* HERO LEFT */}
         <div className="hero-left">
 
           <span className="hero-badge">
@@ -18,7 +19,7 @@ function Hero() {
           </h1>
 
           <p>
-             SAP Server Access provides affordable access to
+            SAP Server Access provides affordable access to
             SAP S/4HANA, SAP ECC, SAP BTP, SuccessFactors,
             Fiori and more. Learn with real enterprise systems,
             not simulations.
@@ -34,6 +35,7 @@ function Hero() {
             </a>
           </div>
 
+          {/* HERO STATS */}
           <div className="hero-stats">
 
             <div>
@@ -55,22 +57,18 @@ function Hero() {
 
         </div>
 
+        {/* HERO RIGHT - SINGLE IMAGE */}
         <div className="hero-right">
 
-          <div className="server-card">
-
-            <h2>Live SAP Servers</h2>
-
-            <ul>
-              <li>✅ SAP S/4HANA 2025</li>
-              <li>✅ SAP ECC 6.0 EHP8</li>
-              <li>✅ SAP SuccessFactors</li>
-              <li>✅ SAP Business Technology Platform</li>
-              <li>✅ SAP Fiori Launchpad</li>
-              <li>✅ SAP Analytics Cloud</li>
-            </ul>
-
-          </div>
+          <img
+            src="/images/sap-hero.png"
+            alt="SAP Server Access - Live SAP S/4HANA, ECC, BTP and enterprise practice systems"
+            className="hero-image"
+            loading="eager"
+            fetchPriority="high"
+            width="600"
+            height="500"
+          />
 
         </div>
 
