@@ -241,5 +241,10 @@ function App() {
     </BrowserRouter>
   );
 }
+<div className="sap-images">
+  <img src="/images/sap-hero.png.jpeg" alt="SAP Server Access" />
+  <img src="/images/sap-module.png.jpeg" alt="SAP SAP Modules" />
+  <img src="/images/sap-pricing.png.jpeg" alt="SAP Server Pricing" />
+</div>
 
 export default App;

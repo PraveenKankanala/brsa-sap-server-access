@@ -197,3 +197,19 @@ button:hover{
     font-size:15px;
   }
 }
+.sap-images {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.sap-images img {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}

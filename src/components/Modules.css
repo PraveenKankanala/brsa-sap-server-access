@@ -1,44 +1,15 @@
-/* Modules Page */
-.modules-page {
-  background: #080808;
-  color: #f5f5f5;
-}
-
-/* SAP Modules Banner */
-.modules-banner {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 25px 20px;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.modules-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 480px;
-  object-fit: cover;
-  border-radius: 18px;
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  box-shadow: 0 10px 35px rgba(212, 175, 55, 0.15);
-}
-
-/* Modules Section */
 .module-section {
   padding: 70px 20px;
   text-align: center;
-  background: #080808;
+  background: #ffffff;
 }
 
 .module-section h2 {
   font-size: 36px;
   margin-bottom: 40px;
-  color: #d4af37;
-  background: #151515;
+  color: #ffffff;
+  background: #4b0082;
   padding: 15px 30px;
-  border: 1px solid #d4af37;
   border-radius: 10px;
   display: inline-block;
 }
@@ -47,7 +18,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 25px;
-  max-width: 1100px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -57,35 +28,25 @@
   justify-content: center;
   min-height: 130px;
   padding: 25px;
-  background: linear-gradient(145deg, #171717, #080808);
+  background: #ffffff;
   border-radius: 14px;
   text-decoration: none;
-  color: #d4af37;
+  color: #172033;
   font-size: 20px;
   font-weight: 700;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid #e3e8ef;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
 }
 
 .module-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
-  color: #ffffff;
-  border-color: #d4af37;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  color: #4b0082;
+  border-color: #4b0082;
 }
 
-/* Mobile Responsive */
 @media (max-width: 600px) {
-  .modules-banner {
-    padding: 15px 12px;
-  }
-
-  .modules-banner img {
-    border-radius: 10px;
-    max-height: 250px;
-  }
-
   .module-section {
     padding: 50px 15px;
   }

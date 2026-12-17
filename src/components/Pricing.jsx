@@ -14,17 +14,6 @@ function Pricing() {
           Affordable SAP server access with instant activation and 24×7 cloud availability.
         </p>
 
-        {/* SINGLE PRICING IMAGE */}
-        <div className="pricing-image">
-          <img
-            src="/images/sap-pricing.jpg"
-            alt="Affordable SAP S/4HANA, SAP ECC and SuccessFactors server access pricing plans"
-            loading="lazy"
-            width="1000"
-            height="500"
-          />
-        </div>
-
         <div className="pricing-grid">
 
           {/* SAP S/4HANA 2025 */}
@@ -81,7 +70,7 @@ function Pricing() {
 
           </div>
 
-          {/* SAP SUCCESSFACTORS */}
+          {/* SAP SuccessFactors */}
 
           <div className="pricing-card">
 
