@@ -1200,7 +1200,7 @@ const SAPQM = () => {
           <div className="qm-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >

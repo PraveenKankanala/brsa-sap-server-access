@@ -90,7 +90,7 @@ const SAPBTP = () => {
     };
   }, []);
 
-  const whatsappLink =
+  const whatsappurl =
     "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20BTP%20Server%20Access";
 
   return (
@@ -968,7 +968,7 @@ const SAPBTP = () => {
           <div className="btp-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsappurl}
               target="_blank"
               rel="noopener noreferrer"
             >

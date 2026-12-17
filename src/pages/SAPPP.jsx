@@ -899,7 +899,7 @@ const SAPPM = () => {
           <div className="pm-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >

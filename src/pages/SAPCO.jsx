@@ -819,7 +819,7 @@ const SAPCO = () => {
           <div className="co-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsapplink}
               target="_blank"
               rel="noopener noreferrer"
             >

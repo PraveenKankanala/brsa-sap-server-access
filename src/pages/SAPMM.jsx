@@ -1197,7 +1197,7 @@ const SAPMM = () => {
           <div className="mm-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsapplink}
               target="_blank"
               rel="noopener noreferrer"
             >

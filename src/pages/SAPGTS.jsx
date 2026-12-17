@@ -763,7 +763,7 @@ const SAPGTS = () => {
           <div className="gts-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsapplink}
               target="_blank"
               rel="noopener noreferrer"
             >

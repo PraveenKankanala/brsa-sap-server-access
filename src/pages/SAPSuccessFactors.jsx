@@ -1078,7 +1078,7 @@ const SAPSUCCESSFACTORS = () => {
           <div className="successfactors-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >

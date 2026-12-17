@@ -1011,7 +1011,7 @@ const SAPEWM = () => {
           <div className="ewm-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsapplink}
               target="_blank"
               rel="noopener noreferrer"
             >
