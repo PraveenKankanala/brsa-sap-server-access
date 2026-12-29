@@ -7,7 +7,7 @@ const SAPBTP = () => {
       "SAP BTP Server Access | Business Technology Platform Practice System";
 
     const metaDescription =
-      "SAP BTP server access for hands-on practice and training. Learn SAP Business Technology Platform, Integration Suite, SAP HANA Cloud, APIs, destinations, CAP, application development, extensions, security and S/4HANA integration.";
+      "SAP BTP server access for hands-on practice and training. Learn SAP Business Technology Platform, Cloud Foundry, SAP HANA Cloud, Integration Suite, CAP, Fiori, BAS, extensions, APIs and application development.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -29,9 +29,12 @@ const SAPBTP = () => {
 
     robots.setAttribute("content", "index, follow");
 
-    const canonicalUrl = "https://www.sapserveraccess.site/SAPBTP";
+    const canonicalUrl =
+      "https://www.sapserveraccess.site/SAPBTP";
 
-    let canonical = document.querySelector('link[rel="canonical"]');
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
 
     if (!canonical) {
       canonical = document.createElement("link");
@@ -90,8 +93,8 @@ const SAPBTP = () => {
     };
   }, []);
 
-  const whatsappurl =
-    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20BTP%20Server%20Access";
+  const whatsappLink =
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
 
   return (
     <div className="btp-page">
@@ -107,18 +110,19 @@ const SAPBTP = () => {
       <section className="btp-hero">
 
         <div className="btp-badge">
-          SAP BTP | BUSINESS TECHNOLOGY PLATFORM | SERVER ACCESS
+          SAP BTP | CLOUD PLATFORM | DEVELOPMENT | SERVER ACCESS
         </div>
 
         <h1>
-          SAP BTP Server Access, Business Technology Platform Practice System
+          SAP BTP Server Access, Development, Training & Practice System
         </h1>
 
         <p>
-          Get SAP BTP server access for hands-on practice and training.
-          Learn application development, integration, SAP HANA Cloud, APIs,
-          destinations, security, extensions, SAP Integration Suite and
-          SAP S/4HANA integration.
+          Get SAP BTP server access for hands-on practice and
+          professional training. Learn SAP Business Technology
+          Platform, Cloud Foundry, SAP HANA Cloud, Integration
+          Suite, CAP development, SAP Fiori, Business Application
+          Studio, APIs and enterprise application extensions.
         </p>
 
         <div className="btp-buttons">
@@ -151,40 +155,43 @@ const SAPBTP = () => {
         <div className="btp-nav-grid">
           <a href="#what-is-btp">What is SAP BTP?</a>
           <a href="#architecture">BTP Architecture</a>
-          <a href="#integration">Integration Suite</a>
+          <a href="#cloud-foundry">Cloud Foundry</a>
           <a href="#hana-cloud">SAP HANA Cloud</a>
+          <a href="#integration">Integration Suite</a>
           <a href="#cap">CAP Development</a>
-          <a href="#apis">APIs & Destinations</a>
-          <a href="#extensions">Application Extensions</a>
+          <a href="#fiori">SAP Fiori</a>
+          <a href="#bas">Business Application Studio</a>
           <a href="#security">Security</a>
-          <a href="#s4hana">S/4HANA Integration</a>
+          <a href="#extensions">Application Extensions</a>
           <a href="#server-access">Server Access</a>
           <a href="#learning-path">Learning Path</a>
         </div>
 
       </section>
 
-      {/* What is BTP */}
+      {/* What is SAP BTP */}
       <section id="what-is-btp" className="btp-section">
 
         <h2>What is SAP BTP?</h2>
 
         <p>
-          SAP Business Technology Platform (SAP BTP) is a technology platform
-          from SAP that brings together capabilities for application
-          development, integration, data and analytics, automation and
-          extending SAP applications.
+          SAP Business Technology Platform (SAP BTP) is an
+          integrated technology platform from SAP that supports
+          application development, automation, integration,
+          data management and analytics.
         </p>
 
         <p>
-          SAP BTP can be used to build new applications, integrate SAP and
-          non-SAP systems, extend standard SAP solutions and work with
-          enterprise data.
+          Organizations use SAP BTP to extend existing SAP
+          applications, build cloud-based solutions, connect
+          enterprise systems and develop modern business
+          applications.
         </p>
 
         <p>
-          Learning SAP BTP provides a foundation for understanding modern SAP
-          cloud development, integration and extension scenarios.
+          Learning SAP BTP helps students, developers and
+          consultants understand cloud technologies and
+          enterprise application development in SAP environments.
         </p>
 
       </section>
@@ -197,34 +204,34 @@ const SAPBTP = () => {
         <div className="btp-card-grid">
 
           <div className="btp-card">
-            <h3>Cloud Development</h3>
+            <h3>Cloud Application Development</h3>
             <p>
-              Learn the fundamentals of developing and deploying applications
-              on SAP's cloud platform.
+              Learn to develop and deploy cloud-based
+              enterprise applications using SAP BTP services.
             </p>
           </div>
 
           <div className="btp-card">
-            <h3>System Integration</h3>
+            <h3>Enterprise Integration</h3>
             <p>
-              Understand how SAP and external systems can communicate through
-              integration technologies and APIs.
+              Understand how SAP and non-SAP applications
+              communicate through integration services.
             </p>
           </div>
 
           <div className="btp-card">
-            <h3>SAP Extensions</h3>
+            <h3>Database Development</h3>
             <p>
-              Learn how applications and business processes can be extended
-              without unnecessarily modifying standard SAP applications.
+              Understand SAP HANA Cloud and database-driven
+              application development.
             </p>
           </div>
 
           <div className="btp-card">
-            <h3>Modern SAP Skills</h3>
+            <h3>Modern SAP Development</h3>
             <p>
-              Build knowledge of cloud services, application development,
-              integration and SAP S/4HANA extension patterns.
+              Learn CAP, Fiori, APIs and cloud application
+              extension concepts.
             </p>
           </div>
 
@@ -238,144 +245,100 @@ const SAPBTP = () => {
         <h2>SAP BTP Architecture</h2>
 
         <p>
-          SAP BTP provides a collection of cloud services that can be used
-          according to an organization's application, integration, data and
-          automation requirements.
+          SAP BTP provides platform services and capabilities
+          that support enterprise application development,
+          integration, data management and automation.
         </p>
 
-        <h3>Important SAP BTP Concepts</h3>
+        <ul>
+          <li>SAP BTP Global Account</li>
+          <li>Directories and Subaccounts</li>
+          <li>Cloud Foundry Environment</li>
+          <li>Kyma Environment</li>
+          <li>ABAP Environment</li>
+          <li>SAP HANA Cloud</li>
+          <li>Application Development Services</li>
+          <li>Integration Services</li>
+          <li>Identity and Security Services</li>
+          <li>Monitoring and Administration</li>
+        </ul>
+
+      </section>
+
+      {/* Global Account */}
+      <section className="btp-section">
+
+        <h2>SAP BTP Global Account & Subaccount Management</h2>
+
+        <p>
+          SAP BTP account administration involves managing
+          global accounts, directories, subaccounts, users,
+          entitlements and service subscriptions.
+        </p>
 
         <ul>
-          <li>Global accounts</li>
-          <li>Subaccounts</li>
-          <li>Regions</li>
-          <li>Environments</li>
-          <li>Entitlements</li>
+          <li>Global account administration</li>
+          <li>Subaccount creation</li>
+          <li>Directory management</li>
+          <li>Entitlement configuration</li>
+          <li>Service assignment</li>
+          <li>Quota management</li>
+          <li>Cloud Foundry enablement</li>
+          <li>Subaccount region selection</li>
+          <li>User and role management</li>
+        </ul>
+
+      </section>
+
+      {/* Cloud Foundry */}
+      <section id="cloud-foundry" className="btp-section">
+
+        <h2>SAP BTP Cloud Foundry Environment</h2>
+
+        <p>
+          Cloud Foundry is an application runtime environment
+          available on SAP BTP. Developers can deploy and
+          manage cloud applications using supported buildpacks,
+          runtimes and services.
+        </p>
+
+        <ul>
+          <li>Cloud Foundry overview</li>
+          <li>Organization management</li>
+          <li>Space management</li>
+          <li>Cloud Foundry CLI</li>
+          <li>Application deployment</li>
           <li>Service instances</li>
-          <li>Service bindings</li>
-          <li>Destinations</li>
-          <li>Identity and access management</li>
+          <li>Application environment variables</li>
+          <li>Application scaling</li>
+          <li>Application logs</li>
+          <li>Deployment troubleshooting</li>
         </ul>
 
       </section>
 
-      {/* Account Structure */}
+      {/* Kyma */}
       <section className="btp-section">
 
-        <h2>SAP BTP Global Account and Subaccounts</h2>
+        <h2>SAP BTP Kyma Runtime</h2>
 
         <p>
-          Understanding the SAP BTP account hierarchy is important for
-          administrators and developers working with BTP environments.
+          Kyma is a Kubernetes-based runtime environment
+          available on SAP BTP. It supports cloud-native
+          applications, microservices and event-driven
+          application development.
         </p>
 
         <ul>
-          <li>Global account concepts</li>
-          <li>Subaccount management</li>
-          <li>Region selection</li>
-          <li>Entitlements</li>
-          <li>Service activation</li>
-          <li>Environment configuration</li>
-          <li>Role and access management</li>
-        </ul>
-
-      </section>
-
-      {/* Integration Suite */}
-      <section id="integration" className="btp-section">
-
-        <h2>SAP Integration Suite</h2>
-
-        <p>
-          SAP Integration Suite provides cloud-based capabilities for
-          integrating applications, data and business processes across SAP and
-          non-SAP landscapes.
-        </p>
-
-        <p>
-          Integration learning can help you understand how APIs, integration
-          flows and connectivity technologies are used in enterprise
-          application landscapes.
-        </p>
-
-        <ul>
-          <li>Cloud Integration</li>
-          <li>API Management</li>
-          <li>Integration Advisor</li>
-          <li>Event-driven integration concepts</li>
-          <li>Open Connectors concepts</li>
-          <li>Integration monitoring</li>
-          <li>Message processing</li>
-        </ul>
-
-      </section>
-
-      {/* Cloud Integration */}
-      <section className="btp-section">
-
-        <h2>SAP Cloud Integration</h2>
-
-        <p>
-          SAP Cloud Integration supports integration flows between applications
-          and systems.
-        </p>
-
-        <ul>
-          <li>Integration flow concepts</li>
-          <li>Sender and receiver systems</li>
-          <li>Adapters</li>
-          <li>Message mapping</li>
-          <li>Transformations</li>
-          <li>Content modifiers</li>
-          <li>Routing</li>
-          <li>Exception handling</li>
-          <li>Monitoring</li>
-        </ul>
-
-      </section>
-
-      {/* API Management */}
-      <section id="apis" className="btp-section">
-
-        <h2>SAP BTP APIs & API Management</h2>
-
-        <p>
-          APIs allow applications and services to communicate with each other.
-          SAP BTP provides capabilities for exposing, managing and consuming
-          APIs according to the selected services and architecture.
-        </p>
-
-        <ul>
-          <li>REST API concepts</li>
-          <li>API providers</li>
-          <li>API proxies</li>
-          <li>API policies</li>
-          <li>Authentication concepts</li>
-          <li>API security</li>
-          <li>API monitoring</li>
-          <li>Application-to-application communication</li>
-        </ul>
-
-      </section>
-
-      {/* Destinations */}
-      <section className="btp-section">
-
-        <h2>SAP BTP Destinations</h2>
-
-        <p>
-          Destinations provide a standardized way for applications running on
-          SAP BTP to define connection information for remote systems and
-          services.
-        </p>
-
-        <ul>
-          <li>Destination configuration</li>
-          <li>Target URLs</li>
-          <li>Authentication methods</li>
-          <li>Connectivity concepts</li>
-          <li>Destination services</li>
-          <li>Connecting BTP applications to SAP systems</li>
+          <li>Kubernetes fundamentals</li>
+          <li>Kyma architecture</li>
+          <li>Namespaces</li>
+          <li>Workloads and deployments</li>
+          <li>Services and networking</li>
+          <li>Event-driven architecture</li>
+          <li>Serverless functions</li>
+          <li>Application connectivity</li>
+          <li>Monitoring and troubleshooting</li>
         </ul>
 
       </section>
@@ -386,18 +349,48 @@ const SAPBTP = () => {
         <h2>SAP HANA Cloud</h2>
 
         <p>
-          SAP HANA Cloud is a cloud database service that can be used for
-          application development, data management and analytics scenarios.
+          SAP HANA Cloud is a cloud-based database service
+          that provides data management capabilities for
+          enterprise applications and analytical workloads.
         </p>
 
         <ul>
-          <li>HANA Cloud fundamentals</li>
-          <li>Database instances</li>
+          <li>SAP HANA Cloud architecture</li>
+          <li>Database instance management</li>
+          <li>Database Explorer</li>
           <li>SQL development</li>
-          <li>Database users</li>
+          <li>Database users and privileges</li>
           <li>Tables and views</li>
-          <li>Data modeling concepts</li>
-          <li>Application connectivity</li>
+          <li>Calculation views</li>
+          <li>Data modeling</li>
+          <li>Database connectivity</li>
+          <li>Database monitoring</li>
+        </ul>
+
+      </section>
+
+      {/* Integration */}
+      <section id="integration" className="btp-section">
+
+        <h2>SAP Integration Suite</h2>
+
+        <p>
+          SAP Integration Suite provides integration capabilities
+          to connect SAP and non-SAP applications, cloud services
+          and enterprise systems.
+        </p>
+
+        <ul>
+          <li>Integration Suite overview</li>
+          <li>Cloud Integration</li>
+          <li>Integration flows (iFlows)</li>
+          <li>Message mapping</li>
+          <li>Value mapping</li>
+          <li>API Management</li>
+          <li>Connectivity services</li>
+          <li>Integration adapters</li>
+          <li>Monitoring message processing</li>
+          <li>Integration troubleshooting</li>
         </ul>
 
       </section>
@@ -405,48 +398,156 @@ const SAPBTP = () => {
       {/* CAP */}
       <section id="cap" className="btp-section">
 
-        <h2>SAP CAP Development</h2>
+        <h2>SAP Cloud Application Programming Model (CAP)</h2>
 
         <p>
-          The SAP Cloud Application Programming Model (CAP) is a framework for
-          building enterprise applications and services, particularly in
-          cloud-based SAP environments.
+          SAP CAP is a framework for building enterprise-grade
+          applications and services. It supports development
+          using Node.js and Java.
         </p>
 
         <ul>
-          <li>CAP fundamentals</li>
-          <li>Node.js-based CAP development</li>
-          <li>Java-based CAP development</li>
-          <li>Domain modeling</li>
-          <li>Services and entities</li>
+          <li>CAP framework introduction</li>
+          <li>Node.js development</li>
+          <li>Java development concepts</li>
+          <li>Core Data Services (CDS)</li>
+          <li>Data modeling</li>
+          <li>Service definitions</li>
+          <li>Service implementations</li>
           <li>OData services</li>
-          <li>Service implementation</li>
-          <li>Database persistence</li>
+          <li>REST API concepts</li>
+          <li>Application deployment</li>
+          <li>Database integration</li>
+          <li>Authentication and authorization</li>
+        </ul>
+
+      </section>
+
+      {/* Fiori */}
+      <section id="fiori" className="btp-section">
+
+        <h2>SAP Fiori Development on SAP BTP</h2>
+
+        <p>
+          SAP Fiori provides a modern user experience for
+          enterprise applications. SAP BTP supports development
+          and deployment of applications using supported
+          SAP Fiori technologies.
+        </p>
+
+        <ul>
+          <li>SAP Fiori overview</li>
+          <li>Fiori design principles</li>
+          <li>SAPUI5 fundamentals</li>
+          <li>XML views</li>
+          <li>JavaScript controllers</li>
+          <li>OData integration</li>
+          <li>Fiori Elements</li>
+          <li>Application routing</li>
+          <li>Fiori application deployment</li>
+          <li>Application troubleshooting</li>
+        </ul>
+
+      </section>
+
+      {/* BAS */}
+      <section id="bas" className="btp-section">
+
+        <h2>SAP Business Application Studio (BAS)</h2>
+
+        <p>
+          SAP Business Application Studio is a cloud-based
+          development environment for building and extending
+          SAP applications.
+        </p>
+
+        <ul>
+          <li>Business Application Studio overview</li>
+          <li>Dev Space creation</li>
+          <li>Development tools</li>
+          <li>Project creation</li>
+          <li>CAP application development</li>
+          <li>Fiori application development</li>
+          <li>Application debugging</li>
+          <li>Terminal and command-line tools</li>
+          <li>Git integration</li>
           <li>Application deployment</li>
         </ul>
 
       </section>
 
-      {/* Application Development */}
+      {/* ABAP Environment */}
       <section className="btp-section">
 
-        <h2>SAP BTP Application Development</h2>
+        <h2>SAP BTP ABAP Environment</h2>
 
         <p>
-          SAP BTP can provide services for building and deploying cloud
-          applications. Developers can combine application runtimes, databases
-          and platform services according to the required architecture.
+          SAP BTP ABAP Environment provides an ABAP-based
+          development environment for building cloud-ready
+          applications and extensions.
         </p>
 
         <ul>
-          <li>Application development</li>
-          <li>Cloud application architecture</li>
-          <li>Backend services</li>
-          <li>Frontend application concepts</li>
-          <li>OData services</li>
-          <li>REST APIs</li>
-          <li>Database connectivity</li>
-          <li>Application deployment</li>
+          <li>ABAP Environment overview</li>
+          <li>ABAP Development Tools</li>
+          <li>ABAP Cloud concepts</li>
+          <li>Core Data Services</li>
+          <li>RAP development</li>
+          <li>Business object modeling</li>
+          <li>OData service development</li>
+          <li>Service binding</li>
+          <li>Cloud application extensions</li>
+        </ul>
+
+      </section>
+
+      {/* API */}
+      <section className="btp-section">
+
+        <h2>SAP BTP API Management</h2>
+
+        <p>
+          API Management helps organizations publish, secure,
+          manage and monitor APIs used by applications
+          and enterprise systems.
+        </p>
+
+        <ul>
+          <li>API Management overview</li>
+          <li>API proxy creation</li>
+          <li>API policies</li>
+          <li>API security</li>
+          <li>OAuth authentication concepts</li>
+          <li>API products</li>
+          <li>API monitoring</li>
+          <li>API documentation</li>
+          <li>Application connectivity</li>
+        </ul>
+
+      </section>
+
+      {/* Security */}
+      <section id="security" className="btp-section">
+
+        <h2>SAP BTP Security & Identity Management</h2>
+
+        <p>
+          SAP BTP security capabilities help organizations
+          manage application access, identities, authentication
+          and authorization across cloud environments.
+        </p>
+
+        <ul>
+          <li>Identity Authentication concepts</li>
+          <li>Identity Provisioning concepts</li>
+          <li>Role collections</li>
+          <li>Role templates</li>
+          <li>Trust configuration</li>
+          <li>OAuth authentication</li>
+          <li>Security configuration</li>
+          <li>Application authorization</li>
+          <li>Single Sign-On concepts</li>
+          <li>Security monitoring</li>
         </ul>
 
       </section>
@@ -457,151 +558,141 @@ const SAPBTP = () => {
         <h2>SAP BTP Application Extensions</h2>
 
         <p>
-          SAP BTP can be used to extend SAP applications and business
-          processes. Extension approaches depend on the SAP product,
-          architecture and business requirement.
+          SAP BTP supports extending SAP applications by
+          developing additional cloud-based functionality
+          without unnecessarily modifying the core ERP system.
         </p>
 
         <ul>
           <li>Side-by-side extensions</li>
-          <li>Cloud application extensions</li>
-          <li>Custom applications</li>
+          <li>In-app extension concepts</li>
+          <li>Custom application development</li>
+          <li>SAP S/4HANA integration</li>
           <li>API-based extensions</li>
           <li>Event-driven extensions</li>
-          <li>SAP S/4HANA extension concepts</li>
+          <li>Workflow automation</li>
+          <li>Enterprise application connectivity</li>
         </ul>
 
-        <div className="btp-example">
+      </section>
 
-          <h3>Example</h3>
+      {/* Workflow */}
+      <section className="btp-section">
 
-          <p>
-            An organization may build a separate cloud application on SAP BTP
-            that consumes approved APIs from SAP S/4HANA instead of modifying
-            the core ERP application unnecessarily.
-          </p>
+        <h2>SAP Build Process Automation</h2>
+
+        <p>
+          SAP Build Process Automation supports business
+          process automation through workflows, task
+          management and supported automation capabilities.
+        </p>
+
+        <ul>
+          <li>Workflow fundamentals</li>
+          <li>Business process automation</li>
+          <li>Task management</li>
+          <li>Approval workflows</li>
+          <li>Automation concepts</li>
+          <li>Process monitoring</li>
+          <li>Application integration</li>
+        </ul>
+
+      </section>
+
+      {/* Analytics */}
+      <section className="btp-section">
+
+        <h2>SAP Analytics Cloud & Data Capabilities</h2>
+
+        <p>
+          SAP BTP supports data and analytics scenarios
+          through its ecosystem of data management and
+          analytics services, including SAP Analytics Cloud.
+        </p>
+
+        <ul>
+          <li>SAP Analytics Cloud overview</li>
+          <li>Data modeling concepts</li>
+          <li>Business intelligence</li>
+          <li>Dashboard development</li>
+          <li>Reporting</li>
+          <li>Data integration concepts</li>
+          <li>Analytical applications</li>
+          <li>Enterprise data management</li>
+        </ul>
+
+      </section>
+
+      {/* Real-time scenarios */}
+      <section className="btp-section">
+
+        <h2>SAP BTP Real-Time Development Scenarios</h2>
+
+        <div className="btp-card-grid">
+
+          <div className="btp-card">
+            <h3>Cloud Application Deployment</h3>
+            <p>
+              Understand how to develop, deploy and
+              manage applications in Cloud Foundry.
+            </p>
+          </div>
+
+          <div className="btp-card">
+            <h3>Enterprise Integration</h3>
+            <p>
+              Learn how to connect SAP S/4HANA with
+              other applications using integration services.
+            </p>
+          </div>
+
+          <div className="btp-card">
+            <h3>API Development</h3>
+            <p>
+              Understand API creation, security,
+              connectivity and management.
+            </p>
+          </div>
+
+          <div className="btp-card">
+            <h3>Application Extensions</h3>
+            <p>
+              Learn to build additional functionality
+              for enterprise SAP applications.
+            </p>
+          </div>
 
         </div>
 
       </section>
 
-      {/* Security */}
-      <section id="security" className="btp-section">
-
-        <h2>SAP BTP Security & Identity</h2>
-
-        <p>
-          Security and identity management are essential when applications
-          access enterprise systems and business data.
-        </p>
-
-        <ul>
-          <li>Users and roles</li>
-          <li>Role collections</li>
-          <li>Identity providers</li>
-          <li>Authentication concepts</li>
-          <li>Authorization</li>
-          <li>OAuth concepts</li>
-          <li>Application security</li>
-          <li>Secure system connectivity</li>
-        </ul>
-
-      </section>
-
-      {/* Connectivity */}
-      <section className="btp-section">
-
-        <h2>SAP BTP Connectivity</h2>
-
-        <p>
-          Enterprise applications often need secure communication between
-          cloud services and on-premise systems. SAP BTP provides connectivity
-          technologies that can support these scenarios.
-        </p>
-
-        <ul>
-          <li>Cloud Connector concepts</li>
-          <li>Destinations</li>
-          <li>On-premise connectivity</li>
-          <li>Private system access concepts</li>
-          <li>Authentication</li>
-          <li>Secure communication</li>
-        </ul>
-
-      </section>
-
-      {/* S4HANA */}
-      <section id="s4hana" className="btp-section">
-
-        <h2>SAP BTP and S/4HANA Integration</h2>
-
-        <p>
-          SAP BTP is frequently used alongside SAP S/4HANA for integration,
-          application extensions, analytics and other cloud scenarios.
-        </p>
-
-        <p>
-          Depending on the architecture, BTP applications may consume SAP
-          S/4HANA APIs or communicate with systems through configured
-          integration and connectivity services.
-        </p>
-
-        <ul>
-          <li>S/4HANA APIs</li>
-          <li>OData services</li>
-          <li>REST APIs</li>
-          <li>SAP Cloud Connector</li>
-          <li>Destinations</li>
-          <li>Integration flows</li>
-          <li>Side-by-side extensions</li>
-        </ul>
-
-      </section>
-
-      {/* Monitoring */}
-      <section className="btp-section">
-
-        <h2>SAP BTP Monitoring & Troubleshooting</h2>
-
-        <p>
-          Monitoring is an important part of operating applications and
-          integration scenarios on SAP BTP.
-        </p>
-
-        <ul>
-          <li>Application logs</li>
-          <li>Integration message monitoring</li>
-          <li>Failed messages</li>
-          <li>Connectivity troubleshooting</li>
-          <li>Authentication issues</li>
-          <li>Destination configuration issues</li>
-          <li>Service availability</li>
-        </ul>
-
-      </section>
-
       {/* Server Access */}
-      <section id="server-access" className="btp-section btp-highlight">
+      <section
+        id="server-access"
+        className="btp-section btp-highlight"
+      >
 
         <h2>SAP BTP Server Access for Hands-On Practice</h2>
 
         <p>
-          Looking for SAP BTP server access for practical learning? A suitable
-          SAP BTP practice environment can help you explore cloud development,
-          integration, APIs, HANA Cloud and SAP extension concepts.
+          Looking for SAP BTP server access for practical
+          learning? Get information about available SAP
+          Business Technology Platform environments for
+          cloud development, application integration and
+          enterprise application extensions.
         </p>
 
         <ul>
-          <li>SAP BTP hands-on practice</li>
-          <li>BTP administration concepts</li>
-          <li>Subaccount concepts</li>
-          <li>Service configuration</li>
-          <li>Destinations</li>
-          <li>Integration concepts</li>
-          <li>API concepts</li>
-          <li>SAP HANA Cloud concepts</li>
-          <li>CAP development concepts</li>
-          <li>S/4HANA integration concepts</li>
+          <li>SAP BTP account and subaccount concepts</li>
+          <li>Cloud Foundry environment</li>
+          <li>SAP HANA Cloud practice</li>
+          <li>SAP Integration Suite concepts</li>
+          <li>CAP application development</li>
+          <li>SAP Fiori development</li>
+          <li>Business Application Studio</li>
+          <li>API Management concepts</li>
+          <li>Application deployment</li>
+          <li>Security and identity management</li>
         </ul>
 
         <a
@@ -614,9 +705,9 @@ const SAPBTP = () => {
         </a>
 
         <p className="btp-note">
-          Available services and functionality depend on the BTP account,
-          entitlements, region, environment, configuration and licensing of
-          the practice setup.
+          Available services and functionality depend on
+          the SAP BTP subscription, entitlements, region,
+          service availability and environment configuration.
         </p>
 
       </section>
@@ -624,20 +715,22 @@ const SAPBTP = () => {
       {/* Connection */}
       <section className="btp-section">
 
-        <h2>How to Access an SAP BTP Practice Environment</h2>
+        <h2>How to Connect to SAP BTP Practice Environment</h2>
 
         <p>
-          SAP BTP access is normally provided through a cloud account and the
-          exact login process depends on the available training environment.
+          SAP BTP is a cloud-based platform. Access depends
+          on the assigned account, subscriptions, permissions
+          and available services.
         </p>
 
         <ol>
           <li>Request SAP BTP practice access.</li>
-          <li>Receive the available account or login information.</li>
-          <li>Open the SAP BTP cockpit or assigned application.</li>
-          <li>Sign in using the provided credentials.</li>
-          <li>Select the available subaccount and services.</li>
-          <li>Start practicing the enabled SAP BTP functionality.</li>
+          <li>Receive the available environment details.</li>
+          <li>Get the assigned account and login information.</li>
+          <li>Sign in to the SAP BTP cockpit.</li>
+          <li>Open the assigned subaccount.</li>
+          <li>Access the available BTP services.</li>
+          <li>Start practicing development and integration activities.</li>
         </ol>
 
       </section>
@@ -651,54 +744,55 @@ const SAPBTP = () => {
 
           <div>
             <span>1</span>
-            <h3>SAP & Cloud Fundamentals</h3>
+            <h3>SAP BTP Fundamentals</h3>
             <p>
-              Understand SAP systems, cloud computing and basic enterprise
-              application concepts.
+              Understand SAP BTP architecture,
+              accounts, subaccounts and services.
             </p>
           </div>
 
           <div>
             <span>2</span>
-            <h3>SAP BTP Fundamentals</h3>
+            <h3>Cloud Foundry</h3>
             <p>
-              Learn global accounts, subaccounts, regions, services and
-              platform architecture.
+              Learn cloud application deployment,
+              runtime management and services.
             </p>
           </div>
 
           <div>
             <span>3</span>
-            <h3>BTP Administration</h3>
+            <h3>SAP HANA Cloud</h3>
             <p>
-              Study users, roles, entitlements, services and platform
-              configuration.
+              Understand database development,
+              SQL and data management.
             </p>
           </div>
 
           <div>
             <span>4</span>
-            <h3>Integration</h3>
+            <h3>CAP Development</h3>
             <p>
-              Learn Integration Suite, Cloud Integration, APIs and
-              connectivity.
+              Learn CDS, Node.js, services
+              and enterprise application development.
             </p>
           </div>
 
           <div>
             <span>5</span>
-            <h3>Development</h3>
+            <h3>Integration Suite</h3>
             <p>
-              Explore CAP, application services, APIs and SAP HANA Cloud.
+              Study integration flows, APIs,
+              connectivity and message mapping.
             </p>
           </div>
 
           <div>
             <span>6</span>
-            <h3>Extension & Practice</h3>
+            <h3>Real-Time Projects</h3>
             <p>
-              Build practical knowledge through BTP extension and integration
-              scenarios.
+              Apply your knowledge through
+              cloud application and integration exercises.
             </p>
           </div>
 
@@ -713,15 +807,15 @@ const SAPBTP = () => {
 
         <ul>
           <li>SAP BTP beginners</li>
-          <li>SAP developers</li>
-          <li>ABAP developers</li>
-          <li>SAP Integration consultants</li>
-          <li>SAP Basis administrators</li>
+          <li>Computer science students</li>
+          <li>Software developers</li>
+          <li>SAP ABAP developers</li>
+          <li>SAP Fiori developers</li>
+          <li>SAP technical consultants</li>
+          <li>Cloud application developers</li>
+          <li>Integration consultants</li>
           <li>SAP S/4HANA consultants</li>
-          <li>Cloud developers</li>
-          <li>Application developers</li>
-          <li>System integration professionals</li>
-          <li>Students preparing for SAP careers</li>
+          <li>IT professionals</li>
         </ul>
 
       </section>
@@ -729,43 +823,46 @@ const SAPBTP = () => {
       {/* Career */}
       <section className="btp-section">
 
-        <h2>SAP BTP Career Skills</h2>
+        <h2>SAP BTP Career Opportunities</h2>
 
         <p>
-          SAP BTP skills are relevant to modern SAP development, integration,
-          cloud architecture and application-extension roles.
+          SAP BTP knowledge can support career opportunities
+          in cloud application development, enterprise
+          integration, SAP technical consulting and
+          application extension projects.
         </p>
 
         <div className="btp-card-grid">
 
           <div className="btp-card">
-            <h3>SAP BTP Developer</h3>
+            <h3>SAP BTP Consultant</h3>
             <p>
-              Build cloud applications, services and extensions using BTP
-              technologies.
+              Work with SAP BTP services,
+              platform configuration and enterprise solutions.
+            </p>
+          </div>
+
+          <div className="btp-card">
+            <h3>SAP CAP Developer</h3>
+            <p>
+              Develop cloud applications using
+              SAP Cloud Application Programming Model.
             </p>
           </div>
 
           <div className="btp-card">
             <h3>SAP Integration Consultant</h3>
             <p>
-              Work with integration flows, APIs, connectivity and enterprise
-              system integration.
+              Work with enterprise integrations,
+              APIs and integration flows.
             </p>
           </div>
 
           <div className="btp-card">
-            <h3>SAP BTP Administrator</h3>
+            <h3>SAP Fiori Developer</h3>
             <p>
-              Manage BTP accounts, users, roles, services and platform
-              configuration.
-            </p>
-          </div>
-
-          <div className="btp-card">
-            <h3>SAP Extension Developer</h3>
-            <p>
-              Develop cloud-based extensions for SAP business applications.
+              Develop modern enterprise user
+              interfaces using SAP Fiori technologies.
             </p>
           </div>
 
@@ -780,44 +877,28 @@ const SAPBTP = () => {
 
         <div className="btp-skills">
 
-          <div>SAP BTP</div>
-          <div>SAP Integration Suite</div>
-          <div>Cloud Integration</div>
-          <div>API Management</div>
+          <div>SAP BTP Architecture</div>
+          <div>Cloud Foundry</div>
+          <div>Kyma Runtime</div>
           <div>SAP HANA Cloud</div>
-          <div>SAP CAP</div>
-          <div>OData</div>
-          <div>REST APIs</div>
-          <div>Destinations</div>
-          <div>Cloud Connector</div>
-          <div>Identity & Access</div>
-          <div>S/4HANA Integration</div>
+          <div>SAP Integration Suite</div>
+          <div>Cloud Application Programming Model</div>
+          <div>Node.js</div>
+          <div>Java</div>
+          <div>SAP Fiori</div>
+          <div>SAPUI5</div>
+          <div>Business Application Studio</div>
+          <div>API Management</div>
+          <div>OData Services</div>
+          <div>ABAP Cloud</div>
+          <div>Application Security</div>
+          <div>Application Deployment</div>
 
         </div>
 
       </section>
 
-      {/* BTP vs Traditional ABAP */}
-      <section className="btp-section">
-
-        <h2>SAP BTP and ABAP Development</h2>
-
-        <p>
-          SAP BTP and ABAP development can complement each other. ABAP is
-          widely used for development within SAP application environments,
-          while BTP can provide cloud-based capabilities for integration,
-          extensions and application development.
-        </p>
-
-        <p>
-          Developers who understand both ABAP and BTP can better understand
-          modern SAP extension scenarios involving SAP S/4HANA and cloud
-          services.
-        </p>
-
-      </section>
-
-      {/* Other Modules */}
+      {/* Other SAP Modules */}
       <section className="btp-section">
 
         <h2>Practice Other SAP Modules</h2>
@@ -825,8 +906,8 @@ const SAPBTP = () => {
         <div className="btp-module-links">
 
           <a href="/SAPABAP">SAP ABAP</a>
-          <a href="/SAPAriba">SAP Ariba</a>
           <a href="/SAPBASIS">SAP BASIS</a>
+          <a href="/SAPAriba">SAP Ariba</a>
           <a href="/SAPBW4HANA">SAP BW/4HANA</a>
           <a href="/SAPCO">SAP CO</a>
           <a href="/SAPEWM">SAP EWM</a>
@@ -835,6 +916,8 @@ const SAPBTP = () => {
           <a href="/SAPGTS">SAP GTS</a>
           <a href="/SAPHCM">SAP HCM</a>
           <a href="/SAPMM">SAP MM</a>
+          <a href="/SAPPM">SAP PM</a>
+          <a href="/SAPPP">SAP PP</a>
           <a href="/SAPSD">SAP SD</a>
           <a href="/SAPSUCCESSFACTORS">
             SAP SuccessFactors
@@ -854,88 +937,88 @@ const SAPBTP = () => {
           <details>
             <summary>What is SAP BTP?</summary>
             <p>
-              SAP Business Technology Platform is a cloud platform that
-              provides capabilities for application development, integration,
-              data and analytics, automation and extending SAP applications.
+              SAP Business Technology Platform is an integrated
+              platform that supports application development,
+              integration, automation, data management and analytics.
             </p>
           </details>
 
           <details>
             <summary>What can I learn with SAP BTP server access?</summary>
             <p>
-              Depending on the available environment, you can practice BTP
-              administration, services, destinations, integration, APIs,
-              application development and other enabled capabilities.
+              Depending on the available environment, you can
+              learn Cloud Foundry, HANA Cloud, Integration Suite,
+              CAP development, Fiori and other BTP services.
             </p>
           </details>
 
           <details>
-            <summary>What is SAP Integration Suite?</summary>
+            <summary>Is SAP BTP suitable for beginners?</summary>
             <p>
-              SAP Integration Suite provides cloud-based capabilities for
-              integrating SAP and non-SAP applications, APIs and business
-              processes.
+              Yes. Beginners can start with SAP BTP fundamentals,
+              cloud concepts, account management and basic
+              application development.
+            </p>
+          </details>
+
+          <details>
+            <summary>What is SAP Cloud Foundry?</summary>
+            <p>
+              Cloud Foundry is an application runtime environment
+              that supports deploying and managing cloud applications.
             </p>
           </details>
 
           <details>
             <summary>What is SAP HANA Cloud?</summary>
             <p>
-              SAP HANA Cloud is a cloud database service that can be used for
-              application development, data management and analytics
-              scenarios.
+              SAP HANA Cloud is a cloud database service
+              supporting enterprise application development
+              and data management.
+            </p>
+          </details>
+
+          <details>
+            <summary>What is SAP Integration Suite?</summary>
+            <p>
+              SAP Integration Suite provides capabilities
+              to connect SAP and non-SAP applications,
+              services and enterprise systems.
             </p>
           </details>
 
           <details>
             <summary>What is SAP CAP?</summary>
             <p>
-              SAP Cloud Application Programming Model, or CAP, is a framework
-              for developing enterprise applications and services, especially
-              for cloud-based SAP environments.
+              SAP Cloud Application Programming Model is
+              a development framework for building enterprise
+              applications and services using Java or Node.js.
             </p>
           </details>
 
           <details>
-            <summary>What are SAP BTP destinations?</summary>
+            <summary>What is SAP Business Application Studio?</summary>
             <p>
-              Destinations store connection information used by applications
-              and services to connect to remote systems and services.
+              SAP Business Application Studio is a cloud-based
+              development environment for building SAP applications.
             </p>
           </details>
 
           <details>
             <summary>Can SAP BTP integrate with SAP S/4HANA?</summary>
             <p>
-              Yes. SAP BTP can be used with SAP S/4HANA for integration,
-              application extensions and other cloud scenarios using
-              appropriate APIs, connectivity and integration services.
-            </p>
-          </details>
-
-          <details>
-            <summary>Is SAP BTP useful for ABAP developers?</summary>
-            <p>
-              Yes. BTP knowledge can complement ABAP development by helping
-              developers understand cloud-based application extensions,
-              integrations and modern SAP development architectures.
-            </p>
-          </details>
-
-          <details>
-            <summary>Who should learn SAP BTP?</summary>
-            <p>
-              SAP developers, integration consultants, Basis professionals,
-              S/4HANA consultants, cloud developers and students interested in
-              modern SAP technologies can learn SAP BTP.
+              Yes. SAP BTP supports integration and extension
+              scenarios with SAP S/4HANA using available
+              services, APIs and connectivity options.
             </p>
           </details>
 
           <details>
             <summary>How can I request SAP BTP server access?</summary>
             <p>
-              Contact us through WhatsApp to ask about available SAP BTP
-              practice environments and access options.
+              Contact us through WhatsApp to enquire about
+              available SAP BTP practice environments
+              and access options.
             </p>
           </details>
 
@@ -945,7 +1028,7 @@ const SAPBTP = () => {
 
       {/* Contact */}
       <section
-        className="BTP-contact"
+        className="btp-contact"
         id="btp-contact"
       >
 
@@ -960,15 +1043,16 @@ const SAPBTP = () => {
           </h2>
 
           <p>
-            Contact us for SAP BTP practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Contact us for SAP BTP practice access,
+            cloud application development environments,
+            SAP integration services and information
+            about available access options.
           </p>
 
           <div className="btp-contact-buttons">
 
             <a
-              href={whatsappurl}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -976,7 +1060,7 @@ const SAPBTP = () => {
             </a>
 
             <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+              Mail Us: erpserveraccess@gmail.com
             </a>
 
           </div>

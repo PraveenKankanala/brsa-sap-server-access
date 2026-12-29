@@ -1,54 +1,47 @@
 import React, { useEffect } from "react";
 import "./SAPBasis.css";
 
-const SAPBASIS = () => {
+const SAPBasis = () => {
   useEffect(() => {
     document.title =
-      "SAP BASIS Server Access | SAP BASIS Practice System | S/4HANA";
+      "SAP BASIS Server Access | Administration & Practice System";
 
-    const description =
-      "SAP BASIS server access for SAP Basis practice and training. Learn SAP system administration, users, roles, transports, jobs, monitoring, profiles, SAP GUI and S/4HANA administration.";
+    const metaDescription =
+      "SAP BASIS server access for hands-on practice and training. Learn SAP system administration, S/4HANA, ECC, HANA database, transports, user management, monitoring, security, installation and troubleshooting.";
 
-    // Meta Description
     let meta = document.querySelector('meta[name="description"]');
 
     if (!meta) {
       meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
+      meta.name = "description";
       document.head.appendChild(meta);
     }
 
-    meta.setAttribute("content", description);
+    meta.setAttribute("content", metaDescription);
 
-    // Robots
     let robots = document.querySelector('meta[name="robots"]');
 
     if (!robots) {
       robots = document.createElement("meta");
-      robots.setAttribute("name", "robots");
+      robots.name = "robots";
       document.head.appendChild(robots);
     }
 
-    robots.setAttribute(
-      "content",
-      "index, follow, max-image-preview:large"
-    );
+    robots.setAttribute("content", "index, follow");
 
-    // Canonical
     const canonicalUrl =
-      "https://www.sapserveraccess.site/SAPBASIS";
+      "https://www.sapserveraccess.site/SAPBasis";
 
     let canonical = document.querySelector('link[rel="canonical"]');
 
     if (!canonical) {
       canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
+      canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
 
-    canonical.setAttribute("href", canonicalUrl);
+    canonical.href = canonicalUrl;
 
-    // Breadcrumb Schema
     const breadcrumbSchema = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -68,1034 +61,880 @@ const SAPBASIS = () => {
       ],
     };
 
-    // WebPage Schema
     const webpageSchema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: "SAP BASIS Server Access",
-      description: description,
+      description: metaDescription,
       url: canonicalUrl,
-      inLanguage: "en",
-      isPartOf: {
-        "@type": "WebSite",
-        name: "SAP Server Access",
-        url: "https://www.sapserveraccess.site/",
-      },
     };
 
-    const breadcrumbScript = document.createElement("script");
-    breadcrumbScript.type = "application/ld+json";
-    breadcrumbScript.textContent =
-      JSON.stringify(breadcrumbSchema);
+    const addSchema = (id, data) => {
+      let script = document.getElementById(id);
 
-    const webpageScript = document.createElement("script");
-    webpageScript.type = "application/ld+json";
-    webpageScript.textContent =
-      JSON.stringify(webpageSchema);
+      if (!script) {
+        script = document.createElement("script");
+        script.id = id;
+        script.type = "application/ld+json";
+        document.head.appendChild(script);
+      }
 
-    document.head.appendChild(breadcrumbScript);
-    document.head.appendChild(webpageScript);
+      script.textContent = JSON.stringify(data);
+    };
+
+    addSchema("sapbasis-breadcrumb-schema", breadcrumbSchema);
+    addSchema("sapbasis-webpage-schema", webpageSchema);
 
     return () => {
-      if (breadcrumbScript.parentNode) {
-        breadcrumbScript.parentNode.removeChild(
-          breadcrumbScript
-        );
-      }
-
-      if (webpageScript.parentNode) {
-        webpageScript.parentNode.removeChild(
-          webpageScript
-        );
-      }
+      document.getElementById("sapbasis-breadcrumb-schema")?.remove();
+      document.getElementById("sapbasis-webpage-schema")?.remove();
     };
   }, []);
 
+  const whatsappLink =
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
+
   return (
-    <main className="basis-page">
+    <div className="basis-page">
 
       {/* Breadcrumb */}
       <div className="basis-breadcrumb">
-        <div className="basis-container">
-          <a href="/">Home</a>
-          <span>›</span>
-          <span>SAP BASIS</span>
-        </div>
+        <a href="/">Home</a>
+        <span>›</span>
+        <span>SAP BASIS</span>
       </div>
 
       {/* Hero */}
       <section className="basis-hero">
-        <div className="basis-container">
 
-          <span className="basis-badge">
-            SAP BASIS | SAP SYSTEM ADMINISTRATION | SERVER ACCESS
-          </span>
+        <div className="basis-badge">
+          SAP BASIS | ADMINISTRATION | HANA | SERVER ACCESS
+        </div>
 
-          <h1>
-            SAP BASIS Server Access for Practice, Training & System Administration
-          </h1>
+        <h1>
+          SAP BASIS Server Access, Administration, Training & Practice System
+        </h1>
 
-          <p className="basis-lead">
-            Practice SAP BASIS administration with SAP server access.
-            Learn SAP system monitoring, users and authorizations,
-            background jobs, transports, profiles, SAP GUI,
-            spool administration and SAP S/4HANA system administration.
-          </p>
+        <p>
+          Get SAP BASIS server access for hands-on practice and
+          professional training. Learn SAP system administration,
+          SAP S/4HANA, SAP ECC, HANA database administration,
+          transport management, user administration, monitoring,
+          security, installation and troubleshooting.
+        </p>
 
-          <div className="basis-buttons">
+        <div className="basis-buttons">
 
-            <a
-              className="basis-primary-btn"
-              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20BASIS%20Server%20Access"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get SAP BASIS Server Access
-            </a>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="basis-primary-btn"
+          >
+            Get SAP BASIS Server Access
+          </a>
 
-            <a
-              className="basis-secondary-btn"
-              href="#contact"
-            >
-              Contact Support
-            </a>
-
-          </div>
-
-          <div className="basis-hero-points">
-            <span>✓ SAP BASIS Practice</span>
-            <span>✓ System Administration</span>
-            <span>✓ SAP S/4HANA</span>
-            <span>✓ Practical Server Access</span>
-          </div>
+          <a
+            href="#server-access"
+            className="basis-secondary-btn"
+          >
+            View Practice Details
+          </a>
 
         </div>
+
       </section>
 
       {/* Quick Navigation */}
-      <section className="basis-section basis-toc">
-        <div className="basis-container">
+      <section className="basis-quick-nav">
 
-          <h2>
-            SAP BASIS Server Access – Quick Navigation
-          </h2>
+        <h2>Explore SAP BASIS</h2>
 
-          <div className="basis-toc-grid">
-
-            <a href="#what-is-basis">
-              What is SAP BASIS?
-            </a>
-
-            <a href="#why-practice">
-              Why Practice SAP BASIS?
-            </a>
-
-            <a href="#system-monitoring">
-              System Monitoring
-            </a>
-
-            <a href="#users">
-              Users & Authorizations
-            </a>
-
-            <a href="#jobs">
-              Background Jobs
-            </a>
-
-            <a href="#transport">
-              Transport Management
-            </a>
-
-            <a href="#profiles">
-              SAP Profiles
-            </a>
-
-            <a href="#spool">
-              Spool Administration
-            </a>
-
-            <a href="#server-access">
-              Server Access
-            </a>
-
-            <a href="#learning-path">
-              Learning Path
-            </a>
-
-            <a href="#faq">
-              FAQ
-            </a>
-
-          </div>
-
+        <div className="basis-nav-grid">
+          <a href="#what-is-basis">What is SAP BASIS?</a>
+          <a href="#architecture">SAP Architecture</a>
+          <a href="#installation">Installation</a>
+          <a href="#administration">Administration</a>
+          <a href="#users">User Management</a>
+          <a href="#transports">Transport Management</a>
+          <a href="#database">HANA Database</a>
+          <a href="#monitoring">System Monitoring</a>
+          <a href="#security">SAP Security</a>
+          <a href="#performance">Performance Tuning</a>
+          <a href="#server-access">Server Access</a>
+          <a href="#learning-path">Learning Path</a>
         </div>
+
       </section>
 
-      {/* What is BASIS */}
-      <section
-        className="basis-section"
-        id="what-is-basis"
-      >
-        <div className="basis-container">
+      {/* What is SAP BASIS */}
+      <section id="what-is-basis" className="basis-section">
 
-          <h2>
-            What is SAP BASIS?
-          </h2>
+        <h2>What is SAP BASIS?</h2>
 
-          <p>
-            SAP BASIS is the technical administration foundation
-            used to manage and maintain SAP systems. SAP Basis
-            administrators work with system monitoring, users,
-            authorizations, jobs, transports, profiles, spool,
-            system performance and other technical operations.
-          </p>
+        <p>
+          SAP BASIS is the technical administration foundation
+          that supports SAP applications and enterprise systems.
+          It involves managing SAP system infrastructure,
+          application servers, databases, users, security,
+          connectivity and system operations.
+        </p>
 
-          <p>
-            SAP BASIS is especially important for SAP ERP and
-            SAP S/4HANA environments because it connects the
-            technical infrastructure with the applications and
-            business modules running on the SAP system.
-          </p>
+        <p>
+          SAP BASIS administrators help maintain SAP environments
+          and support the availability, performance and reliability
+          of enterprise SAP applications.
+        </p>
 
-          <div className="basis-grid">
+        <p>
+          Learning SAP BASIS provides knowledge of SAP technical
+          architecture, system administration, database management,
+          troubleshooting and enterprise infrastructure.
+        </p>
 
-            <article className="basis-card">
-              <h3>System Administration</h3>
-
-              <p>
-                Learn the fundamental activities involved in
-                administering an SAP system.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>Monitoring</h3>
-
-              <p>
-                Understand SAP system monitoring and important
-                administration transactions.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>User Administration</h3>
-
-              <p>
-                Practice SAP users, roles, authorizations and
-                troubleshooting concepts.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>Transport Management</h3>
-
-              <p>
-                Learn the basic concepts of moving SAP changes
-                between development, quality and production systems.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
       </section>
 
       {/* Why Practice */}
-      <section
-        className="basis-section basis-light"
-        id="why-practice"
-      >
-        <div className="basis-container">
+      <section className="basis-section">
 
-          <h2>
-            Why Practice SAP BASIS on a Real SAP System?
-          </h2>
+        <h2>Why Practice SAP BASIS?</h2>
 
-          <p>
-            SAP BASIS is highly practical. Learning transaction
-            codes and concepts is useful, but system access allows
-            learners to understand how SAP administration tasks
-            work in an actual environment.
-          </p>
+        <div className="basis-card-grid">
 
-          <ul className="basis-feature-list">
+          <div className="basis-card">
+            <h3>Hands-On Administration</h3>
+            <p>
+              Understand SAP system administration and
+              technical operations through practical exercises.
+            </p>
+          </div>
 
-            <li>
-              Practice SAP administration transactions.
-            </li>
+          <div className="basis-card">
+            <h3>Real-Time Troubleshooting</h3>
+            <p>
+              Learn to identify and troubleshoot common
+              SAP system and application issues.
+            </p>
+          </div>
 
-            <li>
-              Learn SAP system monitoring concepts.
-            </li>
+          <div className="basis-card">
+            <h3>Database Administration</h3>
+            <p>
+              Understand SAP HANA database concepts,
+              monitoring and administration.
+            </p>
+          </div>
 
-            <li>
-              Practice user and authorization administration.
-            </li>
-
-            <li>
-              Understand background jobs and job monitoring.
-            </li>
-
-            <li>
-              Learn SAP Transport Management System concepts.
-            </li>
-
-            <li>
-              Practice SAP profiles and system parameters.
-            </li>
-
-            <li>
-              Understand spool and output management.
-            </li>
-
-            <li>
-              Improve confidence for SAP BASIS interviews.
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-      {/* System Monitoring */}
-      <section
-        className="basis-section"
-        id="system-monitoring"
-      >
-        <div className="basis-container">
-
-          <h2>
-            SAP BASIS System Monitoring
-          </h2>
-
-          <p>
-            System monitoring is one of the core responsibilities
-            of SAP BASIS administrators. Learners can study how
-            SAP systems are monitored and how technical problems
-            are identified.
-          </p>
-
-          <div className="basis-grid">
-
-            <article className="basis-card">
-              <h3>SM50</h3>
-
-              <p>
-                Learn about SAP work processes and understand
-                how active processes can be monitored.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>SM51</h3>
-
-              <p>
-                Understand SAP application server instances
-                and basic system information.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>ST22</h3>
-
-              <p>
-                Learn how ABAP runtime errors and short dumps
-                are analyzed.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>SM21</h3>
-
-              <p>
-                Understand SAP system log monitoring and
-                technical event information.
-              </p>
-            </article>
-
+          <div className="basis-card">
+            <h3>Enterprise SAP Environment</h3>
+            <p>
+              Understand SAP infrastructure, connectivity,
+              transports and system management.
+            </p>
           </div>
 
         </div>
+
       </section>
 
-      {/* Users */}
-      <section
-        className="basis-section basis-light"
-        id="users"
-      >
-        <div className="basis-container">
+      {/* Architecture */}
+      <section id="architecture" className="basis-section">
 
-          <h2>
-            SAP BASIS Users, Roles & Authorizations
-          </h2>
+        <h2>SAP BASIS Architecture</h2>
 
-          <p>
-            User administration and authorization management are
-            important parts of SAP BASIS. Learners can practice
-            how SAP users and authorization roles are managed.
-          </p>
+        <p>
+          SAP system architecture includes different technical
+          components that work together to process business
+          transactions and support enterprise applications.
+        </p>
 
-          <div className="basis-grid">
+        <ul>
+          <li>SAP Presentation Layer</li>
+          <li>SAP Application Layer</li>
+          <li>SAP Database Layer</li>
+          <li>Dispatcher and Work Processes</li>
+          <li>Message Server</li>
+          <li>Gateway Server</li>
+          <li>Application Server Instances</li>
+          <li>SAP Central Services</li>
+          <li>SAP HANA Database</li>
+        </ul>
 
-            <article className="basis-card">
-              <h3>SU01</h3>
-
-              <p>
-                Learn SAP user administration and understand
-                important user master data.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>PFCG</h3>
-
-              <p>
-                Understand SAP roles, authorization objects and
-                role assignment concepts.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>SU53</h3>
-
-              <p>
-                Learn how authorization failures can be analyzed
-                using the SAP authorization trace information.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>Authorization Concepts</h3>
-
-              <p>
-                Study users, roles, profiles and authorization
-                relationships within SAP.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
       </section>
 
-      {/* Background Jobs */}
-      <section
-        className="basis-section"
-        id="jobs"
-      >
-        <div className="basis-container">
+      {/* Installation */}
+      <section id="installation" className="basis-section">
 
-          <h2>
-            SAP BASIS Background Jobs
-          </h2>
+        <h2>SAP Installation & Configuration</h2>
 
-          <p>
-            SAP background jobs allow tasks to run automatically
-            without requiring continuous user interaction.
-            Understanding job scheduling and monitoring is
-            important for SAP BASIS administrators.
-          </p>
+        <p>
+          SAP BASIS installation and configuration involve
+          preparing and maintaining the technical environment
+          required to operate SAP applications.
+        </p>
 
-          <div className="basis-grid">
+        <ul>
+          <li>SAP installation overview</li>
+          <li>SAP S/4HANA installation concepts</li>
+          <li>SAP ECC installation concepts</li>
+          <li>SAP Software Provisioning Manager</li>
+          <li>SAP system configuration</li>
+          <li>Instance configuration</li>
+          <li>Profile parameters</li>
+          <li>System landscape setup</li>
+          <li>Post-installation activities</li>
+        </ul>
 
-            <article className="basis-card">
-              <h3>SM36</h3>
+      </section>
 
-              <p>
-                Learn how background jobs can be scheduled
-                in an SAP environment.
-              </p>
-            </article>
+      {/* Administration */}
+      <section id="administration" className="basis-section">
 
-            <article className="basis-card">
-              <h3>SM37</h3>
+        <h2>SAP System Administration</h2>
 
-              <p>
-                Practice monitoring job status, job logs and
-                background processing information.
-              </p>
-            </article>
+        <p>
+          SAP system administration involves managing the
+          technical operations and configuration of SAP
+          application environments.
+        </p>
 
-            <article className="basis-card">
-              <h3>Job Logs</h3>
+        <ul>
+          <li>Starting and stopping SAP systems</li>
+          <li>Application server administration</li>
+          <li>Instance management</li>
+          <li>Work process administration</li>
+          <li>Profile parameter configuration</li>
+          <li>System logs analysis</li>
+          <li>Background job administration</li>
+          <li>Spool administration</li>
+          <li>System configuration</li>
+        </ul>
 
-              <p>
-                Understand how job logs can help administrators
-                troubleshoot background processing.
-              </p>
-            </article>
+      </section>
 
-          </div>
+      {/* User Management */}
+      <section id="users" className="basis-section">
 
-        </div>
+        <h2>SAP User Administration</h2>
+
+        <p>
+          SAP user administration involves managing user
+          accounts, authentication, authorization and access
+          to SAP applications.
+        </p>
+
+        <ul>
+          <li>User creation and maintenance</li>
+          <li>User password administration</li>
+          <li>User types</li>
+          <li>Role administration</li>
+          <li>Authorization concepts</li>
+          <li>Profile management</li>
+          <li>User lock and unlock</li>
+          <li>SU01 administration</li>
+          <li>PFCG role management</li>
+        </ul>
+
       </section>
 
       {/* Transport */}
-      <section
-        className="basis-section basis-light"
-        id="transport"
-      >
-        <div className="basis-container">
+      <section id="transports" className="basis-section">
 
-          <h2>
-            SAP Transport Management System (TMS)
-          </h2>
+        <h2>SAP Transport Management System (TMS)</h2>
 
-          <p>
-            SAP Transport Management System is used to manage
-            the movement of SAP development and configuration
-            changes between connected systems.
-          </p>
+        <p>
+          SAP Transport Management System supports the movement
+          of development and configuration changes between
+          SAP systems in a landscape.
+        </p>
 
-          <div className="basis-access-grid">
+        <ul>
+          <li>Transport Management System overview</li>
+          <li>Transport routes</li>
+          <li>Transport layers</li>
+          <li>Transport requests</li>
+          <li>Workbench requests</li>
+          <li>Customizing requests</li>
+          <li>Import queues</li>
+          <li>Transport logs</li>
+          <li>STMS configuration</li>
+          <li>Transport troubleshooting</li>
+        </ul>
 
-            <div>
-
-              <h3>
-                Common SAP Landscape
-              </h3>
-
-              <ul className="basis-feature-list">
-
-                <li>
-                  DEV – Development System
-                </li>
-
-                <li>
-                  QAS / QA – Quality Assurance System
-                </li>
-
-                <li>
-                  PRD – Production System
-                </li>
-
-              </ul>
-
-            </div>
-
-            <div>
-
-              <h3>
-                What to Learn
-              </h3>
-
-              <p>
-                Learn transport requests, transport routes,
-                system communication and the basic process
-                of moving changes between SAP systems.
-              </p>
-
-              <div className="basis-note">
-                <strong>Practice Tip:</strong>{" "}
-                Understanding the DEV → QA → PRD landscape
-                is important for SAP BASIS interview preparation.
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
       </section>
 
-      {/* Profiles */}
-      <section
-        className="basis-section"
-        id="profiles"
-      >
-        <div className="basis-container">
+      {/* HANA */}
+      <section id="database" className="basis-section">
 
-          <h2>
-            SAP Profiles and System Parameters
-          </h2>
+        <h2>SAP HANA Database Administration</h2>
 
-          <p>
-            SAP profiles contain system configuration parameters
-            that influence the behavior of SAP instances.
-            Understanding profiles is an important part of
-            SAP BASIS administration.
-          </p>
+        <p>
+          SAP HANA is an in-memory database platform used
+          by SAP applications. SAP BASIS professionals work
+          with database administration, monitoring, backup,
+          recovery and performance-related activities.
+        </p>
 
-          <div className="basis-grid">
+        <ul>
+          <li>SAP HANA architecture</li>
+          <li>HANA Studio concepts</li>
+          <li>SAP HANA Cockpit</li>
+          <li>Database monitoring</li>
+          <li>Backup and recovery</li>
+          <li>Database users</li>
+          <li>Database security</li>
+          <li>HANA system replication</li>
+          <li>Database performance monitoring</li>
+          <li>Database administration</li>
+        </ul>
 
-            <article className="basis-card">
-              <h3>Default Profile</h3>
-
-              <p>
-                Learn the purpose of the SAP default profile
-                and how system-wide parameters are managed.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>Instance Profile</h3>
-
-              <p>
-                Understand parameters specific to an SAP
-                application server instance.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>Start Profile</h3>
-
-              <p>
-                Learn the role of the start profile during
-                SAP system startup.
-              </p>
-            </article>
-
-            <article className="basis-card">
-              <h3>Parameters</h3>
-
-              <p>
-                Understand how SAP system parameters influence
-                system operation and administration.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
       </section>
 
-      {/* Spool */}
-      <section
-        className="basis-section basis-light"
-        id="spool"
-      >
-        <div className="basis-container">
+      {/* Monitoring */}
+      <section id="monitoring" className="basis-section">
 
-          <h2>
-            SAP BASIS Spool Administration
-          </h2>
+        <h2>SAP System Monitoring</h2>
 
-          <p>
-            SAP spool administration deals with output requests
-            and print-related processing in SAP systems.
-            It is another useful area for BASIS administrators
-            to understand.
-          </p>
+        <p>
+          System monitoring helps administrators understand
+          SAP system health, application performance,
+          resource utilization and technical errors.
+        </p>
 
-          <div className="basis-grid">
+        <ul>
+          <li>SM51 - Application servers</li>
+          <li>SM50 - Work process overview</li>
+          <li>SM66 - Global work process overview</li>
+          <li>SM21 - System log</li>
+          <li>ST22 - ABAP runtime errors</li>
+          <li>SM37 - Background jobs</li>
+          <li>ST02 - Buffer monitoring</li>
+          <li>ST03N - Workload analysis</li>
+          <li>ST06 - Operating system monitoring</li>
+          <li>DBACOCKPIT - Database administration</li>
+        </ul>
 
-            <article className="basis-card">
-              <h3>Spool Requests</h3>
+      </section>
 
-              <p>
-                Understand how SAP creates and manages
-                spool requests.
-              </p>
-            </article>
+      {/* Security */}
+      <section id="security" className="basis-section">
 
-            <article className="basis-card">
-              <h3>Output Management</h3>
+        <h2>SAP BASIS Security Administration</h2>
 
-              <p>
-                Learn basic concepts related to SAP output
-                and printing processes.
-              </p>
-            </article>
+        <p>
+          SAP security administration helps protect SAP
+          applications, users, data and technical systems
+          through appropriate security configurations.
+        </p>
 
-            <article className="basis-card">
-              <h3>Monitoring</h3>
+        <ul>
+          <li>SAP authentication concepts</li>
+          <li>User and role administration</li>
+          <li>Authorization checks</li>
+          <li>Security audit log</li>
+          <li>Access management</li>
+          <li>Secure communication</li>
+          <li>SSL certificate concepts</li>
+          <li>RFC security</li>
+          <li>System security monitoring</li>
+        </ul>
 
-              <p>
-                Understand how administrators can monitor
-                spool-related activities.
-              </p>
-            </article>
+      </section>
 
+      {/* Performance */}
+      <section id="performance" className="basis-section">
+
+        <h2>SAP Performance Monitoring & Tuning</h2>
+
+        <p>
+          SAP performance administration focuses on identifying
+          performance bottlenecks and improving system
+          responsiveness and resource utilization.
+        </p>
+
+        <ul>
+          <li>Workload analysis</li>
+          <li>Dialog response time</li>
+          <li>Work process monitoring</li>
+          <li>Buffer analysis</li>
+          <li>Database performance</li>
+          <li>Memory management</li>
+          <li>CPU utilization</li>
+          <li>Performance troubleshooting</li>
+          <li>System resource analysis</li>
+        </ul>
+
+      </section>
+
+      {/* Backup */}
+      <section className="basis-section">
+
+        <h2>SAP Backup & Recovery</h2>
+
+        <p>
+          Backup and recovery processes help protect SAP
+          application data and support business continuity.
+        </p>
+
+        <ul>
+          <li>SAP database backup concepts</li>
+          <li>SAP HANA backup</li>
+          <li>Database recovery</li>
+          <li>Backup scheduling</li>
+          <li>Recovery procedures</li>
+          <li>Backup monitoring</li>
+          <li>Disaster recovery concepts</li>
+          <li>System availability planning</li>
+        </ul>
+
+      </section>
+
+      {/* RFC */}
+      <section className="basis-section">
+
+        <h2>SAP RFC & Connectivity Administration</h2>
+
+        <p>
+          Remote Function Call enables communication between
+          SAP systems and other applications. BASIS administrators
+          manage connectivity and troubleshoot communication issues.
+        </p>
+
+        <ul>
+          <li>RFC destination configuration</li>
+          <li>SM59 administration</li>
+          <li>Trusted RFC concepts</li>
+          <li>RFC connection testing</li>
+          <li>Gateway administration</li>
+          <li>System connectivity</li>
+          <li>Communication troubleshooting</li>
+        </ul>
+
+      </section>
+
+      {/* S/4HANA */}
+      <section className="basis-section">
+
+        <h2>SAP BASIS for SAP S/4HANA</h2>
+
+        <p>
+          SAP BASIS plays an important role in maintaining
+          SAP S/4HANA technical environments and supporting
+          application operations.
+        </p>
+
+        <ul>
+          <li>SAP S/4HANA system architecture</li>
+          <li>SAP HANA database administration</li>
+          <li>System monitoring</li>
+          <li>Transport management</li>
+          <li>Fiori technical administration concepts</li>
+          <li>System connectivity</li>
+          <li>Technical troubleshooting</li>
+          <li>System maintenance</li>
+        </ul>
+
+      </section>
+
+      {/* Practice Scenarios */}
+      <section className="basis-section">
+
+        <h2>SAP BASIS Real-Time Administration Scenarios</h2>
+
+        <div className="basis-card-grid">
+
+          <div className="basis-card">
+            <h3>System Not Starting</h3>
+            <p>
+              Understand SAP startup issues and technical
+              troubleshooting procedures.
+            </p>
+          </div>
+
+          <div className="basis-card">
+            <h3>Transport Import Errors</h3>
+            <p>
+              Learn how to investigate transport logs
+              and import-related issues.
+            </p>
+          </div>
+
+          <div className="basis-card">
+            <h3>User Login Problems</h3>
+            <p>
+              Understand user lock, authorization and
+              authentication-related issues.
+            </p>
+          </div>
+
+          <div className="basis-card">
+            <h3>Performance Issues</h3>
+            <p>
+              Learn to investigate work processes,
+              database performance and system resources.
+            </p>
           </div>
 
         </div>
+
       </section>
 
       {/* Server Access */}
       <section
-        className="basis-section"
         id="server-access"
+        className="basis-section basis-highlight"
       >
-        <div className="basis-container">
 
-          <h2>
-            SAP BASIS Server Access
-          </h2>
+        <h2>SAP BASIS Server Access for Hands-On Practice</h2>
 
-          <p>
-            SAP BASIS server access gives learners an opportunity
-            to practice technical SAP administration concepts
-            in an SAP system environment.
-          </p>
+        <p>
+          Looking for SAP BASIS server access for practical
+          learning? Get information about available SAP
+          practice environments to understand technical
+          administration and enterprise SAP operations.
+        </p>
 
-          <div className="basis-access-grid">
+        <ul>
+          <li>SAP BASIS administration practice</li>
+          <li>SAP S/4HANA environment concepts</li>
+          <li>SAP ECC administration</li>
+          <li>User and role management</li>
+          <li>Transport management practice</li>
+          <li>SAP HANA database concepts</li>
+          <li>System monitoring</li>
+          <li>Technical troubleshooting</li>
+          <li>Performance monitoring</li>
+          <li>RFC connectivity concepts</li>
+        </ul>
 
-            <div>
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="basis-primary-btn"
+        >
+          Contact for SAP BASIS Access
+        </a>
 
-              <h3>
-                Suitable For
-              </h3>
+        <p className="basis-note">
+          Available functionality depends on the SAP version,
+          system configuration, access permissions and
+          practice environment.
+        </p>
 
-              <ul className="basis-feature-list">
-
-                <li>SAP BASIS beginners</li>
-                <li>SAP BASIS students</li>
-                <li>Fresh graduates</li>
-                <li>SAP technical consultants</li>
-                <li>SAP administrators</li>
-                <li>Interview preparation</li>
-                <li>Practical SAP training</li>
-
-              </ul>
-
-            </div>
-
-            <div>
-
-              <h3>
-                Practice Environment
-              </h3>
-
-              <p>
-                Contact support to check the currently available
-                SAP systems, access duration, connection
-                requirements and practice options.
-              </p>
-
-              <div className="basis-note">
-                <strong>Important:</strong>{" "}
-                Available systems, access duration and specific
-                functionality may vary. Confirm current
-                availability before requesting access.
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
       </section>
 
-      {/* Connection Guide */}
-      <section
-        className="basis-section basis-light"
-        id="connection-guide"
-      >
-        <div className="basis-container">
+      {/* Connection */}
+      <section className="basis-section">
 
-          <h2>
-            How to Connect to SAP BASIS Server
-          </h2>
+        <h2>How to Connect to SAP BASIS Practice Environment</h2>
 
-          <div className="basis-steps">
+        <p>
+          SAP BASIS practice access depends on the available
+          SAP landscape and the access method provided.
+        </p>
 
-            <div>
-              <span>1</span>
+        <ol>
+          <li>Request SAP BASIS practice access.</li>
+          <li>Receive the available environment details.</li>
+          <li>Get the assigned login credentials.</li>
+          <li>Connect using the provided SAP access method.</li>
+          <li>Open the required SAP administration transactions.</li>
+          <li>Start practicing the available technical activities.</li>
+        </ol>
 
-              <h3>
-                Request Access
-              </h3>
-
-              <p>
-                Contact support and mention that you need
-                SAP BASIS server access.
-              </p>
-            </div>
-
-            <div>
-              <span>2</span>
-
-              <h3>
-                Receive Details
-              </h3>
-
-              <p>
-                Receive the required SAP system connection
-                information and access instructions.
-              </p>
-            </div>
-
-            <div>
-              <span>3</span>
-
-              <h3>
-                Configure SAP GUI
-              </h3>
-
-              <p>
-                Configure SAP GUI according to the provided
-                SAP system connection details.
-              </p>
-            </div>
-
-            <div>
-              <span>4</span>
-
-              <h3>
-                Start Practicing
-              </h3>
-
-              <p>
-                Log in and begin practicing SAP BASIS
-                administration concepts.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
       </section>
 
       {/* Learning Path */}
-      <section
-        className="basis-section"
-        id="learning-path"
-      >
-        <div className="basis-container">
+      <section id="learning-path" className="basis-section">
 
-          <h2>
-            SAP BASIS Learning Path for Beginners
-          </h2>
+        <h2>SAP BASIS Learning Path</h2>
 
-          <div className="basis-learning-path">
+        <div className="basis-learning-path">
 
-            <div>
-              <strong>Step 1</strong>
-              <p>
-                Learn SAP architecture and basic SAP navigation.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 2</strong>
-              <p>
-                Understand SAP instances, clients and system landscape.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 3</strong>
-              <p>
-                Learn SAP users, roles and authorizations.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 4</strong>
-              <p>
-                Practice system monitoring and work processes.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 5</strong>
-              <p>
-                Learn background jobs and job monitoring.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 6</strong>
-              <p>
-                Study Transport Management System.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 7</strong>
-              <p>
-                Learn profiles, parameters and spool administration.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 8</strong>
-              <p>
-                Practice real-world BASIS administration scenarios.
-              </p>
-            </div>
-
+          <div>
+            <span>1</span>
+            <h3>SAP Fundamentals</h3>
+            <p>
+              Understand SAP applications, architecture
+              and enterprise systems.
+            </p>
           </div>
 
-        </div>
-      </section>
+          <div>
+            <span>2</span>
+            <h3>SAP BASIS Architecture</h3>
+            <p>
+              Learn application servers, work processes,
+              database layers and system components.
+            </p>
+          </div>
 
-      {/* Who Can Use */}
-      <section className="basis-section basis-light">
+          <div>
+            <span>3</span>
+            <h3>System Administration</h3>
+            <p>
+              Study system operations, instances,
+              profiles and technical administration.
+            </p>
+          </div>
 
-        <div className="basis-container">
+          <div>
+            <span>4</span>
+            <h3>User & Transport Management</h3>
+            <p>
+              Learn user administration, authorizations
+              and transport management.
+            </p>
+          </div>
 
-          <h2>
-            Who Can Use SAP BASIS Server Access?
-          </h2>
+          <div>
+            <span>5</span>
+            <h3>Database & Monitoring</h3>
+            <p>
+              Understand HANA administration, monitoring,
+              backup and performance.
+            </p>
+          </div>
 
-          <p>
-            SAP BASIS server access can be useful for students,
-            freshers, technical consultants and professionals
-            who want practical SAP system administration experience.
-          </p>
-
-          <ul className="basis-feature-list">
-
-            <li>SAP BASIS students</li>
-            <li>SAP technical beginners</li>
-            <li>Fresh graduates</li>
-            <li>System administration learners</li>
-            <li>SAP consultants</li>
-            <li>Interview preparation</li>
-
-          </ul>
+          <div>
+            <span>6</span>
+            <h3>Real-Time Practice</h3>
+            <p>
+              Apply your technical knowledge through
+              practical administration exercises.
+            </p>
+          </div>
 
         </div>
 
       </section>
 
-      {/* Internal Links */}
-      <section
-        className="basis-section"
-        id="other-modules"
-      >
-        <div className="basis-container">
+      {/* Who Can Learn */}
+      <section className="basis-section">
 
-          <h2>
-            Explore Other SAP Server Access Options
-          </h2>
+        <h2>Who Can Learn SAP BASIS?</h2>
 
-          <p>
-            Explore other SAP functional and technical modules
-            available for learning and practical system access.
-          </p>
+        <ul>
+          <li>SAP BASIS beginners</li>
+          <li>Computer science students</li>
+          <li>IT and software professionals</li>
+          <li>SAP technical consultants</li>
+          <li>SAP system administrators</li>
+          <li>Database administrators</li>
+          <li>Cloud and infrastructure professionals</li>
+          <li>SAP S/4HANA professionals</li>
+          <li>Students preparing for SAP careers</li>
+        </ul>
 
-          <div className="basis-links">
+      </section>
 
-            <a href="/SAPABAP">
-              SAP ABAP Server Access
-            </a>
+      {/* Career */}
+      <section className="basis-section">
 
-            <a href="/SAPFI">
-              SAP FICO Server Access
-            </a>
+        <h2>SAP BASIS Career Opportunities</h2>
 
-            <a href="/SAPMM">
-              SAP MM Server Access
-            </a>
+        <p>
+          SAP BASIS knowledge can be useful for professionals
+          interested in SAP technical administration,
+          enterprise infrastructure and SAP system operations.
+        </p>
 
-            <a href="/SAPSD">
-              SAP SD Server Access
-            </a>
+        <div className="basis-card-grid">
 
-            <a href="/SAPHCM">
-              SAP HCM Server Access
-            </a>
+          <div className="basis-card">
+            <h3>SAP BASIS Consultant</h3>
+            <p>
+              Work with SAP technical administration,
+              configuration and system maintenance.
+            </p>
+          </div>
 
-            <a href="/SAPBW4HANA">
-              SAP BW/4HANA Server Access
-            </a>
+          <div className="basis-card">
+            <h3>SAP System Administrator</h3>
+            <p>
+              Support SAP application servers,
+              system operations and monitoring.
+            </p>
+          </div>
 
-            <a href="/SAPSUCCESSFACTORS">
-              SAP SuccessFactors Server Access
-            </a>
+          <div className="basis-card">
+            <h3>SAP HANA Administrator</h3>
+            <p>
+              Work with database monitoring,
+              backup and administration.
+            </p>
+          </div>
 
+          <div className="basis-card">
+            <h3>SAP Technical Consultant</h3>
+            <p>
+              Support enterprise SAP technical
+              environments and integrations.
+            </p>
           </div>
 
         </div>
+
+      </section>
+
+      {/* Skills */}
+      <section className="basis-section">
+
+        <h2>Important SAP BASIS Skills to Learn</h2>
+
+        <div className="basis-skills">
+
+          <div>SAP BASIS Administration</div>
+          <div>SAP S/4HANA</div>
+          <div>SAP ECC</div>
+          <div>SAP HANA</div>
+          <div>Transport Management</div>
+          <div>User Administration</div>
+          <div>System Monitoring</div>
+          <div>SAP Security</div>
+          <div>Performance Tuning</div>
+          <div>Backup & Recovery</div>
+          <div>RFC Configuration</div>
+          <div>SAP Installation</div>
+
+        </div>
+
+      </section>
+
+      {/* Other SAP Modules */}
+      <section className="basis-section">
+
+        <h2>Practice Other SAP Modules</h2>
+
+        <div className="basis-module-links">
+
+          <a href="/SAPABAP">SAP ABAP</a>
+          <a href="/SAPAriba">SAP Ariba</a>
+          <a href="/SAPBTP">SAP BTP</a>
+          <a href="/SAPBW4HANA">SAP BW/4HANA</a>
+          <a href="/SAPCO">SAP CO</a>
+          <a href="/SAPEWM">SAP EWM</a>
+          <a href="/SAPFI">SAP FI</a>
+          <a href="/SAPGRC">SAP GRC</a>
+          <a href="/SAPGTS">SAP GTS</a>
+          <a href="/SAPHCM">SAP HCM</a>
+          <a href="/SAPMM">SAP MM</a>
+          <a href="/SAPPM">SAP PM</a>
+          <a href="/SAPPP">SAP PP</a>
+          <a href="/SAPSD">SAP SD</a>
+          <a href="/SAPSUCCESSFACTORS">
+            SAP SuccessFactors
+          </a>
+
+        </div>
+
       </section>
 
       {/* FAQ */}
-      <section
-        className="basis-section basis-light"
-        id="faq"
-      >
-        <div className="basis-container">
+      <section className="basis-section">
 
-          <h2>
-            SAP BASIS Server Access FAQ
-          </h2>
+        <h2>Frequently Asked Questions About SAP BASIS</h2>
 
-          <div className="basis-faq">
+        <div className="basis-faq">
 
-            <details>
-              <summary>
-                What is SAP BASIS server access?
-              </summary>
+          <details>
+            <summary>What is SAP BASIS?</summary>
+            <p>
+              SAP BASIS is the technical administration
+              foundation responsible for supporting SAP
+              applications, infrastructure and system operations.
+            </p>
+          </details>
 
-              <p>
-                SAP BASIS server access provides an SAP system
-                environment where learners can practice technical
-                administration and BASIS concepts.
-              </p>
-            </details>
+          <details>
+            <summary>What can I learn with SAP BASIS server access?</summary>
+            <p>
+              Depending on the available environment, you can
+              learn system administration, user management,
+              transports, monitoring, database administration
+              and troubleshooting.
+            </p>
+          </details>
 
-            <details>
-              <summary>
-                Can beginners learn SAP BASIS?
-              </summary>
+          <details>
+            <summary>Is SAP BASIS related to SAP S/4HANA?</summary>
+            <p>
+              Yes. SAP BASIS supports the technical
+              administration and operations of SAP S/4HANA
+              environments.
+            </p>
+          </details>
 
-              <p>
-                Yes. Beginners can learn SAP BASIS by studying
-                SAP architecture, administration concepts and
-                practicing appropriate tasks in an SAP system.
-              </p>
-            </details>
+          <details>
+            <summary>What is SAP Transport Management System?</summary>
+            <p>
+              SAP TMS helps manage the movement of development
+              and configuration changes between SAP systems.
+            </p>
+          </details>
 
-            <details>
-              <summary>
-                Which SAP BASIS transactions should I learn?
-              </summary>
+          <details>
+            <summary>What is SAP HANA administration?</summary>
+            <p>
+              SAP HANA administration involves database
+              monitoring, backup, recovery, user management
+              and database operations.
+            </p>
+          </details>
 
-              <p>
-                Common learning areas include system monitoring,
-                users and authorizations, jobs, transports,
-                profiles and spool administration. Examples
-                include SM50, SU01, PFCG, SU53, SM36, SM37
-                and transport-related administration.
-              </p>
-            </details>
+          <details>
+            <summary>Which transactions are important in SAP BASIS?</summary>
+            <p>
+              Important transactions include SM50, SM51,
+              SM21, ST22, SM37, ST02, ST03N, ST06,
+              STMS and SM59.
+            </p>
+          </details>
 
-            <details>
-              <summary>
-                Can I practice SAP S/4HANA BASIS?
-              </summary>
+          <details>
+            <summary>Is SAP BASIS suitable for beginners?</summary>
+            <p>
+              Yes. Beginners can start with SAP architecture,
+              technical fundamentals, system administration
+              and basic monitoring concepts.
+            </p>
+          </details>
 
-              <p>
-                Availability depends on the SAP system provided.
-                Contact support to confirm the currently available
-                SAP S/4HANA environment.
-              </p>
-            </details>
+          <details>
+            <summary>What is the difference between SAP BASIS and ABAP?</summary>
+            <p>
+              SAP BASIS focuses on technical administration
+              and infrastructure, whereas SAP ABAP focuses
+              on application development and programming.
+            </p>
+          </details>
 
-            <details>
-              <summary>
-                Is SAP BASIS useful for freshers?
-              </summary>
+          <details>
+            <summary>What career opportunities are available in SAP BASIS?</summary>
+            <p>
+              Career paths include SAP BASIS Consultant,
+              SAP System Administrator, SAP HANA Administrator
+              and SAP Technical Consultant.
+            </p>
+          </details>
 
-              <p>
-                SAP BASIS can be a useful technical specialization
-                for graduates interested in SAP system administration,
-                enterprise software and SAP infrastructure.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                How can I request SAP BASIS server access?
-              </summary>
-
-              <p>
-                Contact us through WhatsApp and mention that you
-                need SAP BASIS server access. Support can provide
-                information about available systems and access options.
-              </p>
-            </details>
-
-          </div>
+          <details>
+            <summary>How can I request SAP BASIS server access?</summary>
+            <p>
+              Contact us through WhatsApp to enquire about
+              available SAP BASIS practice environments
+              and access options.
+            </p>
+          </details>
 
         </div>
+
       </section>
 
       {/* Contact */}
       <section
-        className="Basis-contact"
+        className="basis-contact"
         id="basis-contact"
       >
 
@@ -1110,9 +949,9 @@ const SAPBASIS = () => {
           </h2>
 
           <p>
-            Contact us for SAP BASIS practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Contact us for SAP BASIS practice access,
+            SAP S/4HANA environments, technical administration
+            practice and information about available access options.
           </p>
 
           <div className="basis-contact-buttons">
@@ -1126,7 +965,7 @@ const SAPBASIS = () => {
             </a>
 
             <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+              Mail Us: erpserveraccess@gmail.com
             </a>
 
           </div>
@@ -1135,7 +974,7 @@ const SAPBASIS = () => {
 
       </section>
 
-    </main>
+    </div>
   );
 };
 
