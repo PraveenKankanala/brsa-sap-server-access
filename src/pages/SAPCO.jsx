@@ -94,7 +94,7 @@ const SAPCO = () => {
   }, []);
 
   const whatsappLink =
-    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20CO%20Server%20Access";
 
   return (
     <div className="co-page">

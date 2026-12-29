@@ -3,7 +3,7 @@ import "./SAPEWM.css";
 
 const SAPEWM = () => {
   const whatsAppMessage = "Hi I need SAP EWM Server Access";
-  const whatsAppUrl = `https://wa.me/919494673771?text=${encodeURIComponent(whatsAppMessage)}`;
+  const whatsAppUrl = `https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20EWM%20Server%20Access`;
 
   useEffect(() => {
     document.title =
