@@ -4,783 +4,977 @@ import "./SAPGTS.css";
 const SAPGTS = () => {
   useEffect(() => {
     document.title =
-      "SAP GTS Server Access | Global Trade Services Practice System";
+      "SAP GTS Server Access | SAP Global Trade Services Practice System";
 
-    const metaDescription =
-      "SAP GTS server access for hands-on practice and training. Learn SAP Global Trade Services, compliance management, sanctioned party screening, legal control, customs management, trade documentation and SAP S/4HANA integration.";
+    const setMeta = (name, content) => {
+      let tag = document.querySelector(`meta[name="${name}"]`);
 
-    let meta = document.querySelector('meta[name="description"]');
-
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.appendChild(meta);
-    }
-
-    meta.setAttribute("content", metaDescription);
-
-    let robots = document.querySelector('meta[name="robots"]');
-
-    if (!robots) {
-      robots = document.createElement("meta");
-      robots.name = "robots";
-      document.head.appendChild(robots);
-    }
-
-    robots.setAttribute("content", "index, follow");
-
-    const canonicalUrl = "https://www.sapserveraccess.site/SAPGTS";
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-
-    canonical.href = canonicalUrl;
-
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.sapserveraccess.site/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "SAP GTS",
-          item: canonicalUrl,
-        },
-      ],
-    };
-
-    const webpageSchema = {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "SAP GTS Server Access",
-      description: metaDescription,
-      url: canonicalUrl,
-    };
-
-    const addSchema = (id, data) => {
-      let script = document.getElementById(id);
-
-      if (!script) {
-        script = document.createElement("script");
-        script.id = id;
-        script.type = "application/ld+json";
-        document.head.appendChild(script);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("name", name);
+        document.head.appendChild(tag);
       }
 
-      script.textContent = JSON.stringify(data);
+      tag.setAttribute("content", content);
     };
 
-    addSchema("sapgts-breadcrumb-schema", breadcrumbSchema);
-    addSchema("sapgts-webpage-schema", webpageSchema);
+    const setCanonical = (href) => {
+      let link = document.querySelector('link[rel="canonical"]');
+
+      if (!link) {
+        link = document.createElement("link");
+        link.setAttribute("rel", "canonical");
+        document.head.appendChild(link);
+      }
+
+      link.setAttribute("href", href);
+    };
+
+    setMeta(
+      "description",
+      "Get SAP GTS Server Access for SAP Global Trade Services practice. Learn customs management, compliance screening, export control, trade preference, risk management and SAP GTS integration."
+    );
+
+    setMeta(
+      "robots",
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    );
+
+    setMeta(
+      "keywords",
+      "SAP GTS server access, SAP Global Trade Services server, SAP GTS practice system, SAP GTS training server, SAP GTS customs management, SAP GTS compliance screening, SAP GTS export control, SAP GTS consultant practice, SAP GTS system access"
+    );
+
+    setCanonical(
+      "https://www.sapserveraccess.site/SAPGTS"
+    );
 
     return () => {
-      document.getElementById("sapgts-breadcrumb-schema")?.remove();
-      document.getElementById("sapgts-webpage-schema")?.remove();
+      document.title = "SAP SERVER ACCESS";
     };
   }, []);
 
-  const whatsappLink =
-    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20GTS%20Server%20Access";
+  const whatsappMessage =
+    "Hi, I need SAP GTS Server Access. Please share the available plans and access details.";
+
+  const whatsappUrl =
+    `https://wa.me/919494673771?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.sapserveraccess.site/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "SAP GTS Server Access",
+        item: "https://www.sapserveraccess.site/SAPGTS",
+      },
+    ],
+  };
+
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "SAP GTS Server Access | SAP Global Trade Services Practice System",
+    url: "https://www.sapserveraccess.site/SAPGTS",
+    description:
+      "SAP GTS practice environment for Global Trade Services, customs management, compliance screening, export control, trade preference and international trade processes.",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "SAP SERVER ACCESS",
+      url: "https://www.sapserveraccess.site/",
+    },
+    about: [
+      {
+        "@type": "Thing",
+        name: "SAP Global Trade Services",
+      },
+      {
+        "@type": "Thing",
+        name: "SAP GTS",
+      },
+      {
+        "@type": "Thing",
+        name: "International Trade Compliance",
+      },
+      {
+        "@type": "Thing",
+        name: "Customs Management",
+      },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is SAP GTS?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SAP Global Trade Services is an SAP solution designed to support international trade processes, customs management, trade compliance and related global trade operations.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What can I practice with SAP GTS server access?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Depending on system configuration, SAP GTS practice may include compliance screening, customs processes, export control, trade preference and integration concepts.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Who can use SAP GTS practice access?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SAP GTS students, consultants, functional professionals and learners who want practical experience with global trade management concepts can benefit from an SAP GTS practice environment.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is SAP GTS used for international trade?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SAP GTS supports international trade management processes, including trade compliance, customs management and related global trade operations.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does SAP GTS server access include all modules?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Available functionality depends on the SAP GTS system configuration, installed components and access plan.",
+        },
+      },
+    ],
+  };
 
   return (
-    <div className="gts-page">
+    <main className="abap-page">
 
-      {/* Breadcrumb */}
-      <div className="gts-breadcrumb">
-        <a href="/">Home</a>
-        <span>›</span>
-        <span>SAP GTS</span>
-      </div>
+      {/* STRUCTURED DATA */}
 
-      {/* Hero */}
-      <section className="gts-hero">
-        <div className="gts-badge">
-          SAP GTS | GLOBAL TRADE SERVICES | SERVER ACCESS
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(webPageSchema),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+
+      {/* BREADCRUMB */}
+
+      <nav className="abap-breadcrumb" aria-label="Breadcrumb">
+        <div className="abap-container">
+          <a href="/">Home</a>
+          <span aria-hidden="true"> / </span>
+          <span>SAP GTS Server Access</span>
         </div>
+      </nav>
 
-        <h1>
-          SAP GTS Server Access, Global Trade Services Practice System
-        </h1>
+      {/* HERO */}
 
-        <p>
-          Get hands-on SAP GTS server access for learning and practice.
-          Explore Global Trade Services concepts including trade compliance,
-          sanctioned party screening, legal control, customs management,
-          trade documentation and SAP integration.
-        </p>
+      <section className="abap-hero">
+        <div className="abap-container">
 
-        <div className="gts-buttons">
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="gts-primary-btn"
-          >
-            Get SAP GTS Server Access
-          </a>
+          <span className="abap-badge">
+            SAP GTS • GLOBAL TRADE SERVICES • PRACTICE SYSTEM
+          </span>
 
-          <a href="#server-access" className="gts-secondary-btn">
-            View Practice Details
-          </a>
-        </div>
-      </section>
+          <h1>
+            SAP GTS Server Access for Global Trade Services Practice
+          </h1>
 
-      {/* Quick Navigation */}
-      <section className="gts-quick-nav">
-        <h2>Explore SAP GTS</h2>
-
-        <div className="gts-nav-grid">
-          <a href="#what-is-gts">What is SAP GTS?</a>
-          <a href="#compliance">Trade Compliance</a>
-          <a href="#sps">Sanctioned Party Screening</a>
-          <a href="#legal-control">Legal Control</a>
-          <a href="#customs">Customs Management</a>
-          <a href="#master-data">Master Data</a>
-          <a href="#documentation">Trade Documentation</a>
-          <a href="#integration">SAP Integration</a>
-          <a href="#server-access">Server Access</a>
-          <a href="#learning-path">Learning Path</a>
-        </div>
-      </section>
-
-      {/* What is SAP GTS */}
-      <section id="what-is-gts" className="gts-section">
-        <h2>What is SAP GTS?</h2>
-
-        <p>
-          SAP Global Trade Services (SAP GTS) is an SAP solution designed to
-          support companies involved in international trade and cross-border
-          business processes.
-        </p>
-
-        <p>
-          SAP GTS can help organizations manage trade compliance requirements,
-          customs-related processes and international trade controls across
-          business transactions.
-        </p>
-
-        <p>
-          Learning SAP GTS gives consultants an understanding of how global
-          trade requirements can be incorporated into enterprise SAP
-          processes.
-        </p>
-      </section>
-
-      {/* Why Practice */}
-      <section className="gts-section">
-        <h2>Why Practice SAP GTS?</h2>
-
-        <div className="gts-card-grid">
-
-          <div className="gts-card">
-            <h3>Hands-On Learning</h3>
-            <p>
-              Practice SAP GTS concepts in a suitable training environment
-              instead of relying only on theoretical material.
-            </p>
-          </div>
-
-          <div className="gts-card">
-            <h3>Trade Compliance</h3>
-            <p>
-              Understand how compliance checks can be incorporated into
-              international business processes.
-            </p>
-          </div>
-
-          <div className="gts-card">
-            <h3>Customs Processes</h3>
-            <p>
-              Learn the fundamentals of customs management and trade-related
-              processes.
-            </p>
-          </div>
-
-          <div className="gts-card">
-            <h3>SAP Integration</h3>
-            <p>
-              Understand how SAP GTS can interact with connected SAP business
-              systems and processes.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Core Areas */}
-      <section className="gts-section">
-        <h2>SAP GTS Core Areas</h2>
-
-        <p>
-          SAP GTS covers several areas related to international trade and
-          regulatory compliance.
-        </p>
-
-        <ul>
-          <li>Compliance Management</li>
-          <li>Sanctioned Party Screening</li>
-          <li>Legal Control</li>
-          <li>Customs Management</li>
-          <li>Trade-related master data</li>
-          <li>Import and export processes</li>
-          <li>Trade documentation</li>
-          <li>Integration with SAP business processes</li>
-        </ul>
-      </section>
-
-      {/* Compliance */}
-      <section id="compliance" className="gts-section">
-        <h2>SAP GTS Trade Compliance</h2>
-
-        <p>
-          Trade compliance helps organizations control international
-          transactions according to applicable regulations and internal
-          policies.
-        </p>
-
-        <p>
-          In a practice environment, you can study the concepts behind
-          compliance checks and understand how trade transactions can be
-          evaluated before processing.
-        </p>
-
-        <ul>
-          <li>Compliance screening concepts</li>
-          <li>Trade restrictions</li>
-          <li>Blocked and released transactions</li>
-          <li>Compliance-related master data</li>
-          <li>Document and transaction checks</li>
-          <li>Compliance monitoring concepts</li>
-        </ul>
-      </section>
-
-      {/* Sanctioned Party Screening */}
-      <section id="sps" className="gts-section">
-        <h2>Sanctioned Party Screening</h2>
-
-        <p>
-          Sanctioned Party Screening (SPS) is an important trade-compliance
-          capability used to identify potential matches against relevant
-          sanctioned or restricted-party data.
-        </p>
-
-        <ul>
-          <li>Business partner screening concepts</li>
-          <li>Sanction list concepts</li>
-          <li>Potential match evaluation</li>
-          <li>Screening results</li>
-          <li>Blocked and released transactions</li>
-          <li>Compliance review processes</li>
-        </ul>
-
-        <div className="gts-example">
-          <h3>Example Trade Compliance Scenario</h3>
+          <p className="abap-lead">
+            Get SAP GTS server access to explore SAP Global Trade Services,
+            international trade compliance, customs management, export
+            control, compliance screening and global trade processes.
+          </p>
 
           <p>
-            When a company performs an international transaction, relevant
-            parties may need to be screened according to the organization's
-            compliance configuration and applicable regulations.
+            SAP GTS is designed to help businesses manage international
+            trade operations and address global trade compliance
+            requirements across different business processes.
           </p>
-        </div>
-      </section>
 
-      {/* Legal Control */}
-      <section id="legal-control" className="gts-section">
-        <h2>SAP GTS Legal Control</h2>
+          <p>
+            Practice SAP GTS concepts in an SAP environment and develop
+            practical knowledge of trade management, compliance processes,
+            customs operations and SAP integration scenarios.
+          </p>
 
-        <p>
-          Legal Control supports the management of export-control requirements
-          for applicable products and business transactions.
-        </p>
+          <div className="abap-buttons">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="abap-primary-btn"
+            >
+              Get SAP GTS Server Access
+            </a>
 
-        <ul>
-          <li>Export control concepts</li>
-          <li>Legal regulations</li>
-          <li>Product classification concepts</li>
-          <li>Country-related controls</li>
-          <li>Transaction checks</li>
-          <li>Compliance decisions</li>
-        </ul>
-      </section>
-
-      {/* Customs */}
-      <section id="customs" className="gts-section">
-        <h2>SAP GTS Customs Management</h2>
-
-        <p>
-          Customs Management supports processes associated with importing and
-          exporting goods across international borders.
-        </p>
-
-        <p>
-          SAP GTS training can introduce consultants to customs-related master
-          data, declarations, customs documents and integration concepts.
-        </p>
-
-        <ul>
-          <li>Import processes</li>
-          <li>Export processes</li>
-          <li>Customs declarations</li>
-          <li>Customs documents</li>
-          <li>Product classification</li>
-          <li>Country and trade data</li>
-        </ul>
-      </section>
-
-      {/* Master Data */}
-      <section id="master-data" className="gts-section">
-        <h2>SAP GTS Master Data</h2>
-
-        <p>
-          Master data is important for accurate trade-compliance processing.
-          GTS processes can use information about products, business partners,
-          countries and other trade-related attributes.
-        </p>
-
-        <ul>
-          <li>Product master data</li>
-          <li>Business partner information</li>
-          <li>Country-related data</li>
-          <li>Classification information</li>
-          <li>Trade compliance data</li>
-          <li>Customs-related information</li>
-        </ul>
-      </section>
-
-      {/* Trade Documentation */}
-      <section id="documentation" className="gts-section">
-        <h2>Trade Documentation</h2>
-
-        <p>
-          International trade processes involve a variety of documents and
-          regulatory information. Understanding the document flow is important
-          for SAP GTS consultants.
-        </p>
-
-        <ul>
-          <li>Import documentation concepts</li>
-          <li>Export documentation concepts</li>
-          <li>Customs documents</li>
-          <li>Compliance-related documents</li>
-          <li>Document flow</li>
-          <li>Trade transaction monitoring</li>
-        </ul>
-      </section>
-
-      {/* Integration */}
-      <section id="integration" className="gts-section">
-        <h2>SAP GTS Integration</h2>
-
-        <p>
-          SAP GTS can be integrated with SAP business systems so that
-          international trade transactions can be evaluated using configured
-          trade-compliance processes.
-        </p>
-
-        <p>
-          Depending on the landscape, integration may involve SAP ERP or
-          SAP S/4HANA systems and other connected applications.
-        </p>
-
-        <ul>
-          <li>SAP ERP integration concepts</li>
-          <li>SAP S/4HANA integration</li>
-          <li>Business partner data</li>
-          <li>Material and product information</li>
-          <li>Sales and purchasing transactions</li>
-          <li>Trade compliance checks</li>
-        </ul>
-      </section>
-
-      {/* Business Process */}
-      <section className="gts-section">
-        <h2>SAP GTS International Trade Process</h2>
-
-        <p>
-          A simplified international trade process can involve several
-          activities from master-data preparation through transaction
-          processing and compliance checks.
-        </p>
-
-        <ol>
-          <li>Maintain relevant business and trade master data.</li>
-          <li>Process an applicable international business transaction.</li>
-          <li>Perform configured compliance checks.</li>
-          <li>Evaluate screening or legal-control results.</li>
-          <li>Resolve applicable compliance issues.</li>
-          <li>Continue the business process after successful checks.</li>
-        </ol>
-
-        <p className="gts-note">
-          Actual process flows vary according to the SAP GTS release,
-          connected systems, configuration, regulations and individual
-          business requirements.
-        </p>
-      </section>
-
-      {/* Server Access */}
-      <section id="server-access" className="gts-section gts-highlight">
-        <h2>SAP GTS Server Access for Hands-On Practice</h2>
-
-        <p>
-          Looking for SAP GTS server access for practical learning? A suitable
-          practice environment can help students and SAP professionals explore
-          Global Trade Services concepts using hands-on exercises.
-        </p>
-
-        <ul>
-          <li>SAP GTS hands-on practice</li>
-          <li>Trade compliance concepts</li>
-          <li>Sanctioned Party Screening concepts</li>
-          <li>Legal Control concepts</li>
-          <li>Customs Management concepts</li>
-          <li>Trade master data</li>
-          <li>International trade processes</li>
-          <li>SAP integration concepts</li>
-        </ul>
-
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gts-primary-btn"
-        >
-          Contact for SAP GTS Access
-        </a>
-
-        <p className="gts-note">
-          Available functionality depends on the SAP GTS release, deployment,
-          configuration, connected systems and licensing of the practice
-          environment.
-        </p>
-      </section>
-
-      {/* Connection Guide */}
-      <section className="gts-section">
-        <h2>How to Connect to SAP GTS Server</h2>
-
-        <p>
-          After requesting practice access, follow the connection information
-          provided for the specific training environment.
-        </p>
-
-        <ol>
-          <li>Request SAP GTS practice access.</li>
-          <li>Receive the available connection details.</li>
-          <li>Install or open the required SAP client or application.</li>
-          <li>Enter the provided system connection information.</li>
-          <li>Log in using your assigned credentials.</li>
-          <li>Start practicing the available SAP GTS functionality.</li>
-        </ol>
-      </section>
-
-      {/* Learning Path */}
-      <section id="learning-path" className="gts-section">
-        <h2>SAP GTS Learning Path</h2>
-
-        <div className="gts-learning-path">
-
-          <div>
-            <span>1</span>
-            <h3>SAP Fundamentals</h3>
-            <p>
-              Understand basic SAP navigation, business processes and
-              enterprise-system concepts.
-            </p>
+            <a
+              href="#gts-topics"
+              className="abap-secondary-btn"
+            >
+              Explore SAP GTS Topics
+            </a>
           </div>
 
-          <div>
-            <span>2</span>
-            <h3>Global Trade Concepts</h3>
-            <p>
-              Learn international trade, import, export and compliance
-              fundamentals.
-            </p>
-          </div>
-
-          <div>
-            <span>3</span>
-            <h3>SAP GTS Fundamentals</h3>
-            <p>
-              Understand the major SAP GTS components and business processes.
-            </p>
-          </div>
-
-          <div>
-            <span>4</span>
-            <h3>Trade Compliance</h3>
-            <p>
-              Study compliance management, screening and legal-control
-              concepts.
-            </p>
-          </div>
-
-          <div>
-            <span>5</span>
-            <h3>Customs Management</h3>
-            <p>
-              Learn customs-related processes and international trade
-              documentation.
-            </p>
-          </div>
-
-          <div>
-            <span>6</span>
-            <h3>Hands-On Practice</h3>
-            <p>
-              Apply concepts in an available SAP GTS practice environment.
-            </p>
+          <div className="abap-hero-points">
+            <span>✓ SAP GTS Practice</span>
+            <span>✓ Global Trade Processes</span>
+            <span>✓ Compliance Management</span>
+            <span>✓ SAP Integration Concepts</span>
           </div>
 
         </div>
       </section>
 
-      {/* Who Can Learn */}
-      <section className="gts-section">
-        <h2>Who Can Learn SAP GTS?</h2>
+      {/* QUICK NAVIGATION */}
 
-        <ul>
-          <li>SAP GTS beginners</li>
-          <li>SAP consultants</li>
-          <li>SAP SD consultants</li>
-          <li>SAP MM consultants</li>
-          <li>SAP S/4HANA professionals</li>
-          <li>Supply-chain professionals</li>
-          <li>International trade professionals</li>
-          <li>Students learning SAP consulting</li>
-        </ul>
-      </section>
+      <section className="abap-section abap-toc">
+        <div className="abap-container">
 
-      {/* Career */}
-      <section className="gts-section">
-        <h2>SAP GTS Career Skills</h2>
+          <h2>Explore SAP GTS Server Access</h2>
 
-        <p>
-          SAP GTS knowledge can be useful for professionals working with
-          international trade, SAP consulting, compliance and supply-chain
-          processes.
-        </p>
-
-        <div className="gts-card-grid">
-
-          <div className="gts-card">
-            <h3>SAP GTS Consultant</h3>
-            <p>
-              Work with global trade, compliance and GTS business processes.
-            </p>
-          </div>
-
-          <div className="gts-card">
-            <h3>Trade Compliance Consultant</h3>
-            <p>
-              Understand compliance requirements and SAP-supported trade
-              controls.
-            </p>
-          </div>
-
-          <div className="gts-card">
-            <h3>SAP SD / GTS Consultant</h3>
-            <p>
-              Build knowledge of the relationship between sales processes and
-              international trade requirements.
-            </p>
-          </div>
-
-          <div className="gts-card">
-            <h3>SAP MM / GTS Consultant</h3>
-            <p>
-              Understand how procurement and material-related processes can
-              interact with global trade requirements.
-            </p>
+          <div className="abap-toc-grid">
+            <a href="#what-is-gts">What Is SAP GTS?</a>
+            <a href="#gts-practice">Why Practice SAP GTS?</a>
+            <a href="#gts-topics">SAP GTS Practice Topics</a>
+            <a href="#gts-compliance">Trade Compliance</a>
+            <a href="#gts-customs">Customs Management</a>
+            <a href="#gts-integration">SAP GTS Integration</a>
+            <a href="#gts-access">SAP GTS Server Access</a>
+            <a href="#gts-learning">SAP GTS Learning Path</a>
+            <a href="#gts-career">SAP GTS Career Skills</a>
+            <a href="#gts-faq">Frequently Asked Questions</a>
           </div>
 
         </div>
       </section>
 
-      {/* Important Skills */}
-      <section className="gts-section">
-        <h2>Important SAP GTS Skills to Learn</h2>
+      {/* WHAT IS SAP GTS */}
 
-        <div className="gts-skills">
+      <section className="abap-section" id="what-is-gts">
+        <div className="abap-container">
 
-          <div>Global Trade Services</div>
-          <div>Trade Compliance</div>
-          <div>Sanctioned Party Screening</div>
-          <div>Legal Control</div>
-          <div>Customs Management</div>
-          <div>Product Classification</div>
-          <div>Business Partner Data</div>
-          <div>International Trade</div>
-          <div>SAP Integration</div>
-          <div>SAP S/4HANA</div>
+          <h2>What Is SAP Global Trade Services (SAP GTS)?</h2>
+
+          <p>
+            SAP Global Trade Services, commonly known as SAP GTS, is an SAP
+            solution that supports global trade management and international
+            trade compliance processes.
+          </p>
+
+          <p>
+            Organizations involved in importing and exporting goods must
+            manage customs requirements, international trade regulations,
+            restricted-party screening and export control processes.
+          </p>
+
+          <p>
+            SAP GTS helps organizations manage these processes through
+            integrated trade compliance and customs-related functionality.
+          </p>
+
+          <p>
+            SAP GTS professionals work with international trade processes,
+            business requirements, SAP integration, configuration and
+            compliance-related workflows.
+          </p>
+
+          <p>
+            Learning SAP GTS can help functional consultants, trade
+            compliance professionals and SAP learners understand how SAP
+            systems support global business operations.
+          </p>
 
         </div>
       </section>
 
-      {/* Other SAP Modules */}
-      <section className="gts-section">
-        <h2>Practice Other SAP Modules</h2>
+      {/* WHY PRACTICE */}
 
-        <div className="gts-module-links">
-          <a href="/SAPABAP">SAP ABAP</a>
-          <a href="/SAPAriba">SAP Ariba</a>
-          <a href="/SAPBASIS">SAP BASIS</a>
-          <a href="/SAPBTP">SAP BTP</a>
-          <a href="/SAPBW4HANA">SAP BW/4HANA</a>
-          <a href="/SAPCO">SAP CO</a>
-          <a href="/SAPEWM">SAP EWM</a>
-          <a href="/SAPFI">SAP FI</a>
-          <a href="/SAPGRC">SAP GRC</a>
-          <a href="/SAPHCM">SAP HCM</a>
-          <a href="/SAPMM">SAP MM</a>
-          <a href="/SAPSD">SAP SD</a>
-          <a href="/SAPSUCCESSFACTORS">SAP SuccessFactors</a>
+      <section className="abap-section abap-light" id="gts-practice">
+        <div className="abap-container">
+
+          <h2>Why Practice SAP GTS in an SAP System?</h2>
+
+          <p>
+            Learning SAP GTS through theory alone may not provide a complete
+            understanding of system workflows and business processes.
+            Practical exposure helps learners become familiar with SAP
+            navigation, configuration concepts and trade-related scenarios.
+          </p>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+              <h3>Global Trade Compliance</h3>
+              <p>
+                Understand how international trade compliance processes
+                support business operations and regulatory requirements.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Customs Process Knowledge</h3>
+              <p>
+                Explore customs management concepts and the relationship
+                between trade processes and SAP business systems.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Compliance Screening</h3>
+              <p>
+                Learn about screening processes, restricted-party checks
+                and compliance-related workflows.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP Functional Practice</h3>
+              <p>
+                Develop familiarity with SAP GTS business processes and
+                functional consultant responsibilities.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* TOPICS */}
+
+      <section className="abap-section" id="gts-topics">
+        <div className="abap-container">
+
+          <h2>SAP GTS Topics You Can Practice</h2>
+
+          <p>
+            SAP GTS learning includes several global trade management areas.
+            Available practice functionality depends on the system version,
+            configuration and access permissions.
+          </p>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+              <h3>SAP GTS Fundamentals</h3>
+              <p>
+                Understand SAP Global Trade Services architecture,
+                terminology, business processes and system navigation.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Compliance Management</h3>
+              <p>
+                Explore international trade compliance processes and
+                compliance-related business workflows.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Sanctioned Party Screening</h3>
+              <p>
+                Learn restricted-party screening concepts and their
+                importance in international business transactions.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Export Control</h3>
+              <p>
+                Understand export control processes, trade restrictions
+                and compliance requirements in global trade operations.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Customs Management</h3>
+              <p>
+                Explore customs-related business processes and how SAP
+                supports import and export operations.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Import Management</h3>
+              <p>
+                Understand import-related processes and the role of
+                customs information in international supply chains.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Export Management</h3>
+              <p>
+                Learn export process concepts, compliance checks and
+                international shipment-related workflows.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Trade Preference</h3>
+              <p>
+                Explore preferential trade agreements, origin-related
+                concepts and potential customs duty benefits.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Product Classification</h3>
+              <p>
+                Understand product classification concepts used in
+                customs and international trade processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Risk Management</h3>
+              <p>
+                Learn how trade-related risks and compliance requirements
+                can be managed through SAP processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Business Partner Integration</h3>
+              <p>
+                Understand business partner information and its relevance
+                to global trade and compliance processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Trade Process Monitoring</h3>
+              <p>
+                Explore monitoring, process status and troubleshooting
+                concepts in international trade workflows.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* COMPLIANCE */}
+
+      <section className="abap-section abap-light" id="gts-compliance">
+        <div className="abap-container">
+
+          <h2>SAP GTS Trade Compliance Management</h2>
+
+          <p>
+            Trade compliance is an important part of international business.
+            Companies must follow applicable regulations and manage
+            restrictions related to customers, suppliers, products and
+            international transactions.
+          </p>
+
+          <p>
+            SAP GTS supports compliance-related processes such as
+            restricted-party screening and export control, depending on
+            the installed solution and configuration.
+          </p>
+
+          <h3>Important Compliance Concepts</h3>
+
+          <ul className="abap-feature-list">
+            <li>Restricted-party screening</li>
+            <li>Sanction list screening concepts</li>
+            <li>Export control processes</li>
+            <li>International trade regulations</li>
+            <li>Compliance checks in business transactions</li>
+            <li>Trade-related risk management</li>
+            <li>Compliance process monitoring</li>
+          </ul>
+
+        </div>
+      </section>
+
+      {/* CUSTOMS */}
+
+      <section className="abap-section" id="gts-customs">
+        <div className="abap-container">
+
+          <h2>SAP GTS Customs Management</h2>
+
+          <p>
+            Customs management is an important component of international
+            trade operations. Importers and exporters must manage
+            documentation, classification, declarations and applicable
+            customs requirements.
+          </p>
+
+          <p>
+            SAP GTS customs-related functionality supports trade processes
+            and integration with business systems, helping organizations
+            manage international goods movements.
+          </p>
+
+          <h3>Customs Practice Areas</h3>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+              <h3>Import Customs</h3>
+              <p>
+                Understand import customs processes and their relationship
+                with international supply chain operations.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Export Customs</h3>
+              <p>
+                Explore export customs processes, documentation and
+                trade-related system workflows.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Customs Declarations</h3>
+              <p>
+                Learn the concepts behind customs declarations and
+                electronic trade documentation.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Customs Integration</h3>
+              <p>
+                Understand the integration of customs processes with
+                business applications and SAP systems.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* INTEGRATION */}
+
+      <section className="abap-section abap-light" id="gts-integration">
+        <div className="abap-container">
+
+          <h2>SAP GTS Integration with SAP ERP and S/4HANA</h2>
+
+          <p>
+            SAP GTS works with business systems to support global trade
+            operations. Integration helps transfer relevant business
+            information between operational systems and trade management
+            processes.
+          </p>
+
+          <p>
+            SAP GTS integration knowledge is useful for functional
+            consultants, technical consultants and professionals involved
+            in international business process implementation.
+          </p>
+
+          <h3>Important Integration Concepts</h3>
+
+          <ul className="abap-feature-list">
+            <li>SAP ERP integration concepts</li>
+            <li>SAP S/4HANA integration scenarios</li>
+            <li>Business partner information exchange</li>
+            <li>Product and material data integration</li>
+            <li>Sales and purchasing process integration</li>
+            <li>International trade document processing</li>
+            <li>Trade compliance process integration</li>
+          </ul>
+
+        </div>
+      </section>
+
+      {/* SERVER ACCESS */}
+
+      <section className="abap-section" id="gts-access">
+        <div className="abap-container">
+
+          <h2>SAP GTS Server Access for Practice</h2>
+
+          <p>
+            SAP GTS server access provides an opportunity to explore
+            SAP Global Trade Services functionality in an SAP system.
+            It can be useful for learners who want to become familiar
+            with SAP navigation, trade processes and functional concepts.
+          </p>
+
+          <div className="abap-access-grid">
+
+            <div>
+              <h3>Practice Environment</h3>
+              <ul>
+                <li>SAP GTS system access</li>
+                <li>SAP application navigation</li>
+                <li>Global trade process practice</li>
+                <li>Compliance workflow exploration</li>
+                <li>Customs process learning</li>
+                <li>Functional consultant practice</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>Learning Areas</h3>
+              <ul>
+                <li>Trade compliance</li>
+                <li>Customs management</li>
+                <li>Import and export processes</li>
+                <li>Product classification</li>
+                <li>Trade preference concepts</li>
+                <li>SAP integration concepts</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div className="abap-note">
+            <strong>Important:</strong>{" "}
+            The availability of individual SAP GTS functions,
+            transactions, configuration activities and integration
+            scenarios depends on the system version and access permissions.
+          </div>
+
+        </div>
+      </section>
+
+      {/* LEARNING PATH */}
+
+      <section className="abap-section abap-light" id="gts-learning">
+        <div className="abap-container">
+
+          <h2>SAP GTS Learning Path for Beginners</h2>
+
+          <p>
+            A structured learning path helps beginners understand SAP GTS
+            business processes before progressing to configuration and
+            implementation concepts.
+          </p>
+
+          <div className="abap-learning-path">
+
+            <div>
+              <span>01</span>
+              <h3>SAP Fundamentals</h3>
+              <p>
+                Learn SAP navigation, ERP fundamentals and basic business
+                process terminology.
+              </p>
+            </div>
+
+            <div>
+              <span>02</span>
+              <h3>Global Trade Fundamentals</h3>
+              <p>
+                Understand international trade, imports, exports and
+                compliance requirements.
+              </p>
+            </div>
+
+            <div>
+              <span>03</span>
+              <h3>SAP GTS Architecture</h3>
+              <p>
+                Learn SAP GTS concepts, solution components and
+                integration with business systems.
+              </p>
+            </div>
+
+            <div>
+              <span>04</span>
+              <h3>Compliance Management</h3>
+              <p>
+                Explore screening, trade restrictions and export
+                compliance processes.
+              </p>
+            </div>
+
+            <div>
+              <span>05</span>
+              <h3>Customs Management</h3>
+              <p>
+                Understand import, export, customs documentation and
+                related business workflows.
+              </p>
+            </div>
+
+            <div>
+              <span>06</span>
+              <h3>Integration & Project Practice</h3>
+              <p>
+                Learn integration concepts, business scenarios and
+                SAP GTS implementation fundamentals.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* CAREER */}
+
+      <section className="abap-section" id="gts-career">
+        <div className="abap-container">
+
+          <h2>SAP GTS Skills for Functional Consultants</h2>
+
+          <p>
+            SAP GTS knowledge can be useful for professionals working
+            with international trade, global supply chains, customs
+            operations and SAP implementation projects.
+          </p>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+              <h3>SAP GTS Functional Consultant</h3>
+              <p>
+                Learn global trade business requirements, SAP processes
+                and functional solution concepts.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Trade Compliance Analyst</h3>
+              <p>
+                Understand compliance screening, trade restrictions
+                and international regulatory workflows.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP Integration Consultant</h3>
+              <p>
+                Explore integration between SAP business systems
+                and global trade processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Global Trade Specialist</h3>
+              <p>
+                Build knowledge of customs, trade documentation,
+                import and export business processes.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* RELATED MODULES */}
+
+      <section className="abap-section abap-light" id="related-sap">
+        <div className="abap-container">
+
+          <h2>Explore Other SAP Server Access Modules</h2>
+
+          <p>
+            SAP GTS works alongside other SAP business applications.
+            Explore additional SAP systems to develop broader SAP
+            functional and technical knowledge.
+          </p>
+
+          <div className="abap-links">
+            <a href="/SAPABAP">
+              SAP ABAP Server Access
+            </a>
+
+            <a href="/SAPHCM">
+              SAP HCM Server Access
+            </a>
+
+            <a href="/SAPMM">
+              SAP MM Server Access
+            </a>
+
+            <a href="/SAPPM">
+              SAP PM Server Access
+            </a>
+
+            <a href="/SAPPP">
+              SAP PP Server Access
+            </a>
+
+            <a href="/SAPPS">
+              SAP PS Server Access
+            </a>
+
+            <a href="/SAPQM">
+              SAP QM Server Access
+            </a>
+
+            <a href="/SAPSD">
+              SAP SD Server Access
+            </a>
+
+            <a href="/SAPSuccessFactors">
+              SAP SuccessFactors Server Access
+            </a>
+
+            <a href="/SAPTM">
+              SAP TM Server Access
+            </a>
+          </div>
+
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="gts-section">
-        <h2>Frequently Asked Questions About SAP GTS</h2>
 
-        <div className="gts-faq">
+      <section className="abap-section abap-light" id="gts-faq">
+        <div className="abap-container">
 
-          <details>
-            <summary>What is SAP GTS?</summary>
-            <p>
-              SAP GTS stands for SAP Global Trade Services. It supports
-              international trade processes and helps organizations manage
-              configured trade-compliance and customs-related requirements.
-            </p>
-          </details>
+          <h2>Frequently Asked Questions About SAP GTS Server Access</h2>
 
-          <details>
-            <summary>What can I learn with SAP GTS server access?</summary>
-            <p>
-              Depending on the available system, you can practice areas such
-              as trade compliance, screening, legal control, customs processes,
-              trade master data and SAP integration concepts.
-            </p>
-          </details>
+          <div className="abap-faq">
 
-          <details>
-            <summary>What is SAP GTS used for?</summary>
-            <p>
-              SAP GTS is used to support global trade processes, including
-              trade compliance, customs-related activities and international
-              trade controls.
-            </p>
-          </details>
+            <article>
+              <h3>What is SAP GTS?</h3>
+              <p>
+                SAP Global Trade Services is an SAP solution that supports
+                global trade management, international trade compliance
+                and customs-related business processes.
+              </p>
+            </article>
 
-          <details>
-            <summary>What is Sanctioned Party Screening in SAP GTS?</summary>
-            <p>
-              Sanctioned Party Screening is a trade-compliance capability used
-              to identify potential matches against relevant restricted or
-              sanctioned-party information.
-            </p>
-          </details>
+            <article>
+              <h3>What can I practice with SAP GTS server access?</h3>
+              <p>
+                Depending on system configuration, learners can explore
+                compliance screening, customs management, export control,
+                trade preference and SAP integration concepts.
+              </p>
+            </article>
 
-          <details>
-            <summary>What is Legal Control in SAP GTS?</summary>
-            <p>
-              Legal Control supports export-control processes by applying
-              configured rules and classifications to relevant products and
-              transactions.
-            </p>
-          </details>
+            <article>
+              <h3>Who can learn SAP GTS?</h3>
+              <p>
+                SAP students, functional consultants, trade compliance
+                professionals and global trade learners can study SAP GTS.
+              </p>
+            </article>
 
-          <details>
-            <summary>Does SAP GTS work with SAP S/4HANA?</summary>
-            <p>
-              SAP GTS can be integrated with SAP S/4HANA landscapes. The exact
-              architecture and supported functionality depend on the product
-              version, deployment model and system configuration.
-            </p>
-          </details>
+            <article>
+              <h3>Is SAP GTS used for international trade?</h3>
+              <p>
+                Yes. SAP GTS supports global trade processes such as
+                customs management, compliance and international
+                trade operations.
+              </p>
+            </article>
 
-          <details>
-            <summary>Is SAP GTS difficult to learn?</summary>
-            <p>
-              Beginners can learn SAP GTS by first understanding basic SAP
-              business processes and international trade concepts, followed
-              by GTS compliance and customs functionality.
-            </p>
-          </details>
+            <article>
+              <h3>Does SAP GTS support customs management?</h3>
+              <p>
+                SAP GTS includes customs-related capabilities that
+                help organizations manage international trade processes,
+                depending on the solution configuration.
+              </p>
+            </article>
 
-          <details>
-            <summary>Who should learn SAP GTS?</summary>
-            <p>
-              SAP consultants, trade-compliance professionals, supply-chain
-              professionals and students interested in international trade
-              processes can benefit from learning SAP GTS.
-            </p>
-          </details>
+            <article>
+              <h3>Can beginners practice SAP GTS?</h3>
+              <p>
+                Beginners can start with SAP fundamentals, global trade
+                concepts, system navigation and basic business workflows
+                before learning advanced configuration.
+              </p>
+            </article>
 
-          <details>
-            <summary>How can I request SAP GTS server access?</summary>
-            <p>
-              Contact us through WhatsApp to ask about the available SAP GTS
-              practice environment and connection options.
-            </p>
-          </details>
+            <article>
+              <h3>Does SAP GTS integrate with SAP ERP?</h3>
+              <p>
+                SAP GTS supports integration scenarios with SAP business
+                systems to support international trade and compliance
+                operations.
+              </p>
+            </article>
+
+            <article>
+              <h3>How do I get SAP GTS server access?</h3>
+              <p>
+                Contact our team through WhatsApp to enquire about
+                SAP GTS access options, system availability and
+                connection details.
+              </p>
+            </article>
+
+          </div>
 
         </div>
       </section>
 
-      {/* Contact */}
-      <section
-        className="gts-contact"
-        id="gts-contact"
-      >
+      {/* FINAL CTA */}
 
-        <div className="gts-container">
+      <section className="abap-contact" id="gts-contact">
+        <div className="abap-container">
 
-          <span className="gts-badge">
-            SAP GTS PRACTICE ACCESS
+          <span className="abap-badge">
+            SAP GLOBAL TRADE SERVICES PRACTICE ACCESS
           </span>
 
-          <h2>
-            Need SAP GTS Server Access?
-          </h2>
+          <h2>Need SAP GTS Server Access?</h2>
 
           <p>
-            Contact us for SAP GTS practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Contact us for SAP GTS practice access, global trade
+            services environments, SAP system information and
+            available access plans.
           </p>
 
-          <div className="gts-contact-buttons">
+          <div className="abap-contact-buttons">
 
             <a
-              href={whatsapplink}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp US : 9494673771
+              WhatsApp Us: 9494673771
             </a>
 
             <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+              Mail Us: erpserveraccess@gmail.com
             </a>
 
           </div>
 
         </div>
-
       </section>
 
-    </div>
+    </main>
   );
 };
 

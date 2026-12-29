@@ -2,20 +2,23 @@ import React, { useEffect } from "react";
 import "./SAPGRC.css";
 
 const SAPGRC = () => {
+  const whatsAppMessage = "Hi I need SAP GRC Server Access";
+  const whatsAppUrl = `https://wa.me/919494673771?text=${encodeURIComponent(whatsAppMessage)}`;
+
   useEffect(() => {
     document.title =
       "SAP GRC Server Access | Governance, Risk & Compliance Practice System";
 
     const metaDescription =
-      "SAP GRC server access for hands-on practice and training. Learn SAP Governance, Risk and Compliance, Access Control, user access management, roles and authorizations, Segregation of Duties, risk analysis, access requests, emergency access and audit concepts.";
+      "Get SAP GRC server access for hands-on practice in Governance, Risk and Compliance. Learn Access Control, Process Control, Risk Management, audit management, user access and SAP security.";
 
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.appendChild(meta);
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.appendChild(description);
     }
-    meta.setAttribute("content", metaDescription);
+    description.content = metaDescription;
 
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) {
@@ -23,9 +26,7 @@ const SAPGRC = () => {
       robots.name = "robots";
       document.head.appendChild(robots);
     }
-    robots.setAttribute("content", "index, follow");
-
-    const canonicalUrl = "https://www.sapserveraccess.site/SAPGRC";
+    robots.content = "index, follow";
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -33,7 +34,7 @@ const SAPGRC = () => {
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = canonicalUrl;
+    canonical.href = "https://www.sapserveraccess.site/SAPGRC";
 
     const breadcrumbSchema = {
       "@context": "https://schema.org",
@@ -48,8 +49,8 @@ const SAPGRC = () => {
         {
           "@type": "ListItem",
           position: 2,
-          name: "SAP GRC",
-          item: canonicalUrl,
+          name: "SAP GRC Server Access",
+          item: "https://www.sapserveraccess.site/SAPGRC",
         },
       ],
     };
@@ -59,662 +60,592 @@ const SAPGRC = () => {
       "@type": "WebPage",
       name: "SAP GRC Server Access",
       description: metaDescription,
-      url: canonicalUrl,
+      url: "https://www.sapserveraccess.site/SAPGRC",
+      isPartOf: {
+        "@type": "WebSite",
+        name: "SAP Server Access",
+        url: "https://www.sapserveraccess.site/",
+      },
     };
 
     const addSchema = (id, data) => {
       let script = document.getElementById(id);
-
       if (!script) {
         script = document.createElement("script");
-        script.id = id;
         script.type = "application/ld+json";
+        script.id = id;
         document.head.appendChild(script);
       }
-
       script.textContent = JSON.stringify(data);
     };
 
     addSchema("sapgrc-breadcrumb-schema", breadcrumbSchema);
     addSchema("sapgrc-webpage-schema", webpageSchema);
-
-    return () => {
-      document
-        .getElementById("sapgrc-breadcrumb-schema")
-        ?.remove();
-
-      document
-        .getElementById("sapgrc-webpage-schema")
-        ?.remove();
-    };
   }, []);
-
-  const whatsappLink =
-    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20GRC%20Server%20Access";
 
   return (
     <div className="grc-page">
-
-      {/* Breadcrumb */}
-      <div className="grc-breadcrumb">
+      <nav className="grc-breadcrumb">
         <a href="/">Home</a>
-        <span>›</span>
-        <span>SAP GRC</span>
-      </div>
+        <span> / </span>
+        <span>SAP GRC Server Access</span>
+      </nav>
 
-      {/* Hero */}
       <section className="grc-hero">
-        <div className="grc-badge">
-          SAP GRC | GOVERNANCE RISK & COMPLIANCE | SERVER ACCESS
-        </div>
-
-        <h1>
-          SAP GRC Server Access, Governance, Risk & Compliance Practice System
-        </h1>
-
-        <p>
-          Practice SAP Governance, Risk and Compliance with hands-on server
-          access. Learn Access Control, user access management, roles and
-          authorizations, Segregation of Duties, risk analysis, access
-          requests, emergency access management and SAP security concepts.
-        </p>
-
-        <div className="grc-buttons">
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="grc-primary-btn"
-          >
-            Get SAP GRC Server Access
-          </a>
-
-          <a href="#server-access" className="grc-secondary-btn">
-            View Practice Details
-          </a>
-        </div>
-      </section>
-
-      {/* Quick Navigation */}
-      <section className="grc-quick-nav">
-        <h2>Quick Navigation</h2>
-
-        <div className="grc-nav-grid">
-          <a href="#what-is-grc">What is SAP GRC?</a>
-          <a href="#access-control">Access Control</a>
-          <a href="#roles">Roles & Authorizations</a>
-          <a href="#sod">Segregation of Duties</a>
-          <a href="#risk-analysis">Risk Analysis</a>
-          <a href="#access-requests">Access Requests</a>
-          <a href="#firefighter">Emergency Access</a>
-          <a href="#audit">Audit & Compliance</a>
-          <a href="#server-access">Server Access</a>
-          <a href="#learning-path">Learning Path</a>
-        </div>
-      </section>
-
-      {/* What is SAP GRC */}
-      <section id="what-is-grc" className="grc-section">
-        <h2>What is SAP GRC?</h2>
-
-        <p>
-          SAP GRC stands for Governance, Risk and Compliance. SAP GRC
-          solutions help organizations manage access governance, compliance
-          processes and access-related risks across SAP environments.
-        </p>
-
-        <p>
-          SAP GRC Access Control is commonly used for areas such as access
-          requests, role management, risk analysis, Segregation of Duties
-          (SoD) analysis and Emergency Access Management.
-        </p>
-
-        <p>
-          Hands-on practice is useful because GRC concepts involve workflows,
-          users, roles, authorizations, risks and business processes rather
-          than only theoretical configuration.
-        </p>
-      </section>
-
-      {/* Why Practice */}
-      <section className="grc-section">
-        <h2>Why Practice SAP GRC?</h2>
-
-        <div className="grc-card-grid">
-          <div className="grc-card">
-            <h3>Access Governance</h3>
-            <p>
-              Understand how organizations request, approve and manage user
-              access.
-            </p>
-          </div>
-
-          <div className="grc-card">
-            <h3>Risk Analysis</h3>
-            <p>
-              Practice identifying access risks and Segregation of Duties
-              conflicts.
-            </p>
-          </div>
-
-          <div className="grc-card">
-            <h3>Role Management</h3>
-            <p>
-              Learn how roles and authorizations relate to business access.
-            </p>
-          </div>
-
-          <div className="grc-card">
-            <h3>Compliance</h3>
-            <p>
-              Understand access controls, audit concepts and compliance
-              processes.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Access Control */}
-      <section id="access-control" className="grc-section">
-        <h2>SAP GRC Access Control</h2>
-
-        <p>
-          Access Control is a major area of SAP GRC used to support controlled
-          access to SAP applications.
-        </p>
-
-        <ul>
-          <li>User access request processes</li>
-          <li>Access approval workflows</li>
-          <li>Role assignment concepts</li>
-          <li>Risk and SoD analysis</li>
-          <li>Access review processes</li>
-          <li>Emergency access management</li>
-        </ul>
-      </section>
-
-      {/* User Access */}
-      <section className="grc-section">
-        <h2>User Access & Provisioning</h2>
-
-        <p>
-          Learn how user access can be requested, reviewed, approved and
-          provisioned according to organizational policies.
-        </p>
-
-        <ul>
-          <li>Create and maintain user access concepts</li>
-          <li>Submit access requests</li>
-          <li>Review requested roles</li>
-          <li>Understand approval workflows</li>
-          <li>Analyze access risks before provisioning</li>
-          <li>Understand provisioning concepts</li>
-        </ul>
-      </section>
-
-      {/* Roles */}
-      <section id="roles" className="grc-section">
-        <h2>SAP Roles & Authorizations</h2>
-
-        <p>
-          SAP GRC works closely with SAP authorization concepts. Understanding
-          users, roles, authorization objects and business access is important
-          for GRC professionals.
-        </p>
-
-        <ul>
-          <li>SAP users</li>
-          <li>Single and composite roles</li>
-          <li>Authorization objects</li>
-          <li>Organizational levels</li>
-          <li>Role assignment</li>
-          <li>Business role concepts</li>
-        </ul>
-      </section>
-
-      {/* SoD */}
-      <section id="sod" className="grc-section">
-        <h2>Segregation of Duties (SoD)</h2>
-
-        <p>
-          Segregation of Duties is an important internal-control concept. It
-          helps organizations identify combinations of access that could
-          create unacceptable business risks.
-        </p>
-
-        <div className="grc-example">
-          <h3>Example</h3>
-          <p>
-            A business may separate the ability to create a vendor from the
-            ability to process payments. Combining sensitive activities in one
-            user account can create an access risk.
-          </p>
-        </div>
-
-        <ul>
-          <li>Critical access analysis</li>
-          <li>SoD conflict identification</li>
-          <li>Risk definitions</li>
-          <li>Business process analysis</li>
-          <li>Mitigation concepts</li>
-          <li>Risk remediation</li>
-        </ul>
-      </section>
-
-      {/* Risk Analysis */}
-      <section id="risk-analysis" className="grc-section">
-        <h2>SAP GRC Risk Analysis</h2>
-
-        <p>
-          Risk analysis helps organizations evaluate whether assigned or
-          requested access creates defined compliance or authorization risks.
-        </p>
-
-        <ul>
-          <li>User-level risk analysis</li>
-          <li>Role-level risk analysis</li>
-          <li>Critical action analysis</li>
-          <li>Critical permission analysis</li>
-          <li>SoD analysis</li>
-          <li>Risk remediation concepts</li>
-        </ul>
-      </section>
-
-      {/* Access Requests */}
-      <section id="access-requests" className="grc-section">
-        <h2>Access Requests</h2>
-
-        <p>
-          Practice the lifecycle of an access request, from requesting access
-          through review, approval and provisioning.
-        </p>
-
-        <ol>
-          <li>User submits an access request.</li>
-          <li>Requested access is evaluated.</li>
-          <li>Risk analysis can be performed.</li>
-          <li>Approvers review the request.</li>
-          <li>Approved access can be provisioned.</li>
-          <li>The request can be monitored for compliance.</li>
-        </ol>
-      </section>
-
-      {/* Firefighter */}
-      <section id="firefighter" className="grc-section">
-        <h2>Emergency Access Management (Firefighter)</h2>
-
-        <p>
-          Emergency Access Management, commonly associated with the
-          <strong> Firefighter </strong>
-          concept, supports controlled temporary access for emergency
-          activities.
-        </p>
-
-        <ul>
-          <li>Emergency access concepts</li>
-          <li>Firefighter IDs</li>
-          <li>Temporary elevated access</li>
-          <li>Reason-code concepts</li>
-          <li>Activity logging</li>
-          <li>Review and monitoring</li>
-        </ul>
-      </section>
-
-      {/* Business Roles */}
-      <section className="grc-section">
-        <h2>Business Role Concepts</h2>
-
-        <p>
-          Business roles can help organizations organize access according to
-          business responsibilities rather than managing every authorization
-          individually.
-        </p>
-
-        <ul>
-          <li>Business role design</li>
-          <li>Role assignment concepts</li>
-          <li>Role review</li>
-          <li>Role approval workflows</li>
-          <li>Access risk evaluation</li>
-        </ul>
-      </section>
-
-      {/* Workflow */}
-      <section className="grc-section">
-        <h2>Workflow & Approvals</h2>
-
-        <p>
-          SAP GRC access processes can involve multiple approval steps.
-          Understanding workflow concepts helps you understand how access
-          requests move through an organization.
-        </p>
-
-        <ul>
-          <li>Request submission</li>
-          <li>Manager approval</li>
-          <li>Role-owner approval</li>
-          <li>Security review</li>
-          <li>Risk review</li>
-          <li>Provisioning</li>
-        </ul>
-      </section>
-
-      {/* Audit */}
-      <section id="audit" className="grc-section">
-        <h2>Audit & Compliance Concepts</h2>
-
-        <p>
-          GRC professionals should understand how access governance supports
-          internal controls, compliance reviews and audit activities.
-        </p>
-
-        <ul>
-          <li>User access reviews</li>
-          <li>Role reviews</li>
-          <li>Risk reports</li>
-          <li>Emergency access monitoring</li>
-          <li>Access control evidence</li>
-          <li>Compliance documentation</li>
-        </ul>
-      </section>
-
-      {/* S/4HANA */}
-      <section className="grc-section">
-        <h2>SAP GRC and S/4HANA</h2>
-
-        <p>
-          SAP GRC can be used in environments involving SAP S/4HANA and other
-          SAP systems. Integration, supported functionality and configuration
-          depend on the specific SAP release, deployment architecture and
-          customer landscape.
-        </p>
-
-        <p>
-          Practice can help you understand how access governance concepts
-          interact with SAP users, roles and business processes.
-        </p>
-      </section>
-
-      {/* Server Access */}
-      <section id="server-access" className="grc-section grc-highlight">
-        <h2>SAP GRC Server Access for Practice</h2>
-
-        <p>
-          Get SAP GRC server access for hands-on learning and practical
-          exercises. A practice environment can help you understand GRC
-          concepts beyond classroom theory.
-        </p>
-
-        <ul>
-          <li>SAP GRC hands-on practice</li>
-          <li>Access Control concepts</li>
-          <li>User and role access</li>
-          <li>SoD and risk analysis concepts</li>
-          <li>Access request processes</li>
-          <li>Emergency access concepts</li>
-          <li>Practical troubleshooting</li>
-        </ul>
-
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="grc-primary-btn"
-        >
-          Contact for SAP GRC Access
-        </a>
-
-        <p className="grc-note">
-          Exact GRC functionality depends on the SAP release, installed
-          components, system configuration and available licensing.
-        </p>
-      </section>
-
-      {/* Connection Guide */}
-      <section className="grc-section">
-        <h2>How to Connect to SAP GRC Server</h2>
-
-        <ol>
-          <li>Request SAP GRC practice access.</li>
-          <li>Receive the available connection details.</li>
-          <li>Install or open the required SAP client/software.</li>
-          <li>Enter the provided system connection information.</li>
-          <li>Log in using your assigned credentials.</li>
-          <li>Start practicing the available GRC activities.</li>
-        </ol>
-      </section>
-
-      {/* Learning Path */}
-      <section id="learning-path" className="grc-section">
-        <h2>SAP GRC Learning Path</h2>
-
-        <div className="grc-learning-path">
-          <div>
-            <span>1</span>
-            <h3>SAP Security Basics</h3>
-            <p>Learn users, roles and authorizations.</p>
-          </div>
-
-          <div>
-            <span>2</span>
-            <h3>GRC Fundamentals</h3>
-            <p>Understand Governance, Risk and Compliance concepts.</p>
-          </div>
-
-          <div>
-            <span>3</span>
-            <h3>Access Control</h3>
-            <p>Study access requests, roles and provisioning.</p>
-          </div>
-
-          <div>
-            <span>4</span>
-            <h3>SoD & Risk Analysis</h3>
-            <p>Practice access-risk identification and analysis.</p>
-          </div>
-
-          <div>
-            <span>5</span>
-            <h3>Emergency Access</h3>
-            <p>Learn Firefighter and emergency access concepts.</p>
-          </div>
-
-          <div>
-            <span>6</span>
-            <h3>Hands-On Practice</h3>
-            <p>Apply concepts in a suitable SAP GRC environment.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Who Can Use */}
-      <section className="grc-section">
-        <h2>Who Can Practice SAP GRC?</h2>
-
-        <ul>
-          <li>SAP Security beginners</li>
-          <li>SAP GRC beginners</li>
-          <li>SAP Security consultants</li>
-          <li>SAP GRC consultants</li>
-          <li>SAP Basis professionals</li>
-          <li>SAP authorization professionals</li>
-          <li>SAP S/4HANA professionals</li>
-          <li>Students preparing for SAP security roles</li>
-        </ul>
-      </section>
-
-      {/* Career Skills */}
-      <section className="grc-section">
-        <h2>SAP GRC Career Skills</h2>
-
-        <p>
-          Practical SAP GRC knowledge can be useful for roles involving SAP
-          security, access governance, compliance and risk management.
-        </p>
-
-        <div className="grc-card-grid">
-          <div className="grc-card">
-            <h3>SAP GRC Consultant</h3>
-            <p>Access governance, risk analysis and GRC processes.</p>
-          </div>
-
-          <div className="grc-card">
-            <h3>SAP Security Consultant</h3>
-            <p>Users, roles, authorizations and security administration.</p>
-          </div>
-
-          <div className="grc-card">
-            <h3>Access Governance</h3>
-            <p>Access requests, approvals and compliance processes.</p>
-          </div>
-
-          <div className="grc-card">
-            <h3>Risk & Compliance</h3>
-            <p>SoD analysis, risk management and audit support.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Other Modules */}
-      <section className="grc-section">
-        <h2>Practice Other SAP Modules</h2>
-
-        <div className="grc-module-links">
-          <a href="/SAPABAP">SAP ABAP</a>
-          <a href="/SAPAriba">SAP Ariba</a>
-          <a href="/SAPBASIS">SAP BASIS</a>
-          <a href="/SAPBTP">SAP BTP</a>
-          <a href="/SAPBW4HANA">SAP BW/4HANA</a>
-          <a href="/SAPCO">SAP CO</a>
-          <a href="/SAPEWM">SAP EWM</a>
-          <a href="/SAPFI">SAP FI</a>
-          <a href="/SAPGTS">SAP GTS</a>
-          <a href="/SAPHCM">SAP HCM</a>
-          <a href="/SAPMM">SAP MM</a>
-          <a href="/SAPSD">SAP SD</a>
-          <a href="/SAPSUCCESSFACTORS">SAP SuccessFactors</a>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="grc-section">
-        <h2>Frequently Asked Questions</h2>
-
-        <div className="grc-faq">
-
-          <details>
-            <summary>What is SAP GRC?</summary>
-            <p>
-              SAP GRC stands for Governance, Risk and Compliance. It supports
-              governance and access-risk processes within SAP environments.
-            </p>
-          </details>
-
-          <details>
-            <summary>What can I learn with SAP GRC server access?</summary>
-            <p>
-              You can practice available GRC functionality such as Access
-              Control, access requests, risk analysis, SoD concepts and
-              emergency access management.
-            </p>
-          </details>
-
-          <details>
-            <summary>What is SoD in SAP GRC?</summary>
-            <p>
-              SoD means Segregation of Duties. It is an internal-control
-              concept used to identify potentially conflicting combinations of
-              business access.
-            </p>
-          </details>
-
-          <details>
-            <summary>What is Firefighter in SAP GRC?</summary>
-            <p>
-              Firefighter commonly refers to Emergency Access Management,
-              which supports controlled temporary elevated access and
-              monitoring.
-            </p>
-          </details>
-
-          <details>
-            <summary>Is SAP Security knowledge useful for SAP GRC?</summary>
-            <p>
-              Yes. Understanding SAP users, roles and authorizations provides
-              an important foundation for learning SAP GRC Access Control.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can beginners learn SAP GRC?</summary>
-            <p>
-              Yes. Beginners can start with SAP authorization fundamentals and
-              then learn GRC access governance, risk and compliance concepts.
-            </p>
-          </details>
-
-          <details>
-            <summary>Does SAP GRC work with SAP S/4HANA?</summary>
-            <p>
-              SAP GRC can be used in landscapes involving SAP S/4HANA, but
-              supported features and integration depend on the release,
-              deployment and configuration.
-            </p>
-          </details>
-
-          <details>
-            <summary>How can I request SAP GRC server access?</summary>
-            <p>
-              Contact us through WhatsApp to ask about the available SAP GRC
-              practice environment and connection options.
-            </p>
-          </details>
-
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section
-        className="grc-contact"
-        id="grc-contact"
-      >
-
         <div className="grc-container">
-
           <span className="grc-badge">
-            SAP GRC PRACTICE ACCESS
+            SAP GOVERNANCE, RISK & COMPLIANCE | SAP SECURITY | SERVER ACCESS
           </span>
 
-          <h2>
-            Need SAP GRC Server Access?
-          </h2>
+          <h1>
+            SAP GRC Server Access, Training, Governance & Compliance Practice
+            System
+          </h1>
 
           <p>
-            Contact us for SAP GRC practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Learn SAP Governance, Risk and Compliance (SAP GRC) through
+            hands-on practice. Explore Access Control, Process Control, Risk
+            Management, audit management, user access governance, segregation
+            of duties and SAP security-related business processes.
           </p>
 
-          <div className="grc-contact-buttons">
-
+          <div className="grc-buttons">
             <a
-              href={whatsapplink}
+              href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="grc-btn grc-btn-primary"
             >
-              WhatsApp US : 9494673771
+              Get SAP GRC Server Access
             </a>
 
-            <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+            <a href="#grc-contact" className="grc-btn grc-btn-secondary">
+              Contact Us
             </a>
-
           </div>
 
+          <div className="grc-highlights">
+            <div>
+              <strong>Hands-on</strong>
+              <span>Practical Learning</span>
+            </div>
+            <div>
+              <strong>SAP GRC</strong>
+              <span>Governance & Compliance</span>
+            </div>
+            <div>
+              <strong>24×7</strong>
+              <span>Access Availability</span>
+            </div>
+          </div>
         </div>
-
       </section>
 
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>What Is SAP GRC?</h2>
+
+          <p>
+            SAP Governance, Risk and Compliance (SAP GRC) is a set of
+            capabilities that helps organizations manage access risks,
+            compliance requirements, internal controls and governance
+            activities.
+          </p>
+
+          <p>
+            SAP GRC supports organizations in identifying and managing risks
+            related to business processes and system access. It helps
+            organizations establish controls, monitor compliance and improve
+            visibility into user permissions and business risks.
+          </p>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>SAP GRC Modules and Important Topics</h2>
+
+          <div className="grc-grid">
+            {[
+              {
+                title: "Access Control",
+                desc: "Learn access risk analysis, access requests, business role management and emergency access management.",
+              },
+              {
+                title: "Process Control",
+                desc: "Understand internal controls, control testing, control monitoring and compliance processes.",
+              },
+              {
+                title: "Risk Management",
+                desc: "Explore risk identification, risk assessment, mitigation planning and risk monitoring.",
+              },
+              {
+                title: "Audit Management",
+                desc: "Learn audit planning, audit execution, findings management and audit reporting concepts.",
+              },
+              {
+                title: "Segregation of Duties",
+                desc: "Understand conflicting permissions, SoD risks, risk analysis and mitigation controls.",
+              },
+              {
+                title: "Emergency Access Management",
+                desc: "Explore firefighter access, emergency user IDs, access logs and review processes.",
+              },
+              {
+                title: "Business Role Management",
+                desc: "Understand role design, role assignment, access provisioning and role maintenance.",
+              },
+              {
+                title: "Compliance Monitoring",
+                desc: "Learn how organizations monitor controls, compliance requirements and risk indicators.",
+              },
+            ].map((item, index) => (
+              <div className="grc-card" key={index}>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>Why Practice SAP GRC on a Live Server?</h2>
+
+          <p>
+            SAP GRC concepts become easier to understand when learners can
+            explore the system and its processes. Practical access helps
+            learners become familiar with access governance, risk analysis,
+            controls and compliance-related activities.
+          </p>
+
+          <div className="grc-grid">
+            <div className="grc-card">
+              <h3>Practical System Experience</h3>
+              <p>
+                Explore SAP GRC navigation, application areas and relevant
+                system activities.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>Access Risk Understanding</h3>
+              <p>
+                Learn how access risks and segregation of duties conflicts
+                are identified and reviewed.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>Compliance Knowledge</h3>
+              <p>
+                Understand internal controls, risk monitoring and compliance
+                processes.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>Career Preparation</h3>
+              <p>
+                Build practical knowledge useful for SAP GRC interviews and
+                project discussions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>SAP GRC Access Control</h2>
+
+          <p>
+            SAP GRC Access Control helps organizations manage user access and
+            reduce risks associated with inappropriate or conflicting
+            permissions. It supports access request management, access risk
+            analysis and emergency access processes.
+          </p>
+
+          <h3>Access Risk Analysis</h3>
+          <p>
+            Access Risk Analysis helps identify potential risks associated
+            with user permissions and assigned roles. It can help
+            organizations detect segregation of duties conflicts and
+            critical access risks.
+          </p>
+
+          <h3>Access Request Management</h3>
+          <p>
+            Access Request Management supports the process of requesting,
+            reviewing, approving and provisioning access for users.
+          </p>
+
+          <h3>Emergency Access Management</h3>
+          <p>
+            Emergency Access Management provides controlled emergency access
+            with logging and review processes for activities performed using
+            emergency access.
+          </p>
+
+          <h3>Business Role Management</h3>
+          <p>
+            Business Role Management supports the design, maintenance and
+            governance of business roles and access assignments.
+          </p>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>SAP GRC Process Control</h2>
+
+          <p>
+            SAP GRC Process Control supports organizations in documenting,
+            monitoring and testing internal controls. It helps control owners
+            and compliance teams track control performance and identify
+            issues that require attention.
+          </p>
+
+          <ul>
+            <li>Control documentation and organization</li>
+            <li>Control assessments and testing</li>
+            <li>Automated and manual control monitoring</li>
+            <li>Issue identification and remediation tracking</li>
+            <li>Compliance reporting</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>SAP GRC Risk Management</h2>
+
+          <p>
+            SAP GRC Risk Management supports the identification, assessment
+            and monitoring of business risks. Organizations can evaluate
+            risks, define mitigation activities and monitor risk status.
+          </p>
+
+          <ul>
+            <li>Risk identification</li>
+            <li>Risk assessment and evaluation</li>
+            <li>Risk ownership and responsibility</li>
+            <li>Mitigation planning</li>
+            <li>Risk monitoring and reporting</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>SAP GRC Integration with Other SAP Modules</h2>
+
+          <p>
+            SAP GRC works alongside SAP enterprise applications and security
+            processes to help organizations manage access and compliance
+            across their business systems.
+          </p>
+
+          <div className="grc-grid">
+            <div className="grc-card">
+              <h3>SAP S/4HANA Integration</h3>
+              <p>
+                Understand how access governance and risk management apply
+                to SAP S/4HANA business processes.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>SAP BASIS Integration</h3>
+              <p>
+                Explore the relationship between SAP system administration,
+                user management, roles and authorization concepts.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>SAP FI Integration</h3>
+              <p>
+                Understand how financial business processes can involve
+                access risks and internal control requirements.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>SAP MM and SD Integration</h3>
+              <p>
+                Learn how procurement and sales processes can be considered
+                in access risk and segregation of duties analysis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>Practical SAP GRC Business Scenario</h2>
+
+          <p>
+            Consider an employee who requests access to perform vendor
+            maintenance and vendor payments. These permissions may create a
+            segregation of duties risk if the same person can perform
+            conflicting activities.
+          </p>
+
+          <p>
+            SAP GRC Access Control can help identify the potential conflict
+            during access risk analysis. The organization can review the
+            request, apply suitable controls and document the approval or
+            mitigation decision.
+          </p>
+
+          <p>
+            This scenario helps learners understand how access governance
+            supports business control and compliance.
+          </p>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>SAP GRC Server Access for Practical Training</h2>
+
+          <p>
+            Get access to an SAP GRC practice environment to explore
+            governance, risk and compliance concepts. Practise relevant
+            application areas and understand how access governance and
+            compliance processes work.
+          </p>
+
+          <p>
+            Our SAP server access platform is designed for students,
+            consultants, developers and professionals who want hands-on
+            experience with SAP enterprise technologies.
+          </p>
+
+          <div className="grc-buttons">
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grc-btn grc-btn-primary"
+            >
+              Request SAP GRC Access
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>How to Get SAP GRC Server Access</h2>
+
+          <ol>
+            <li>Contact our team through WhatsApp or email.</li>
+            <li>Specify that you need SAP GRC server access.</li>
+            <li>Discuss the available access plan and requirements.</li>
+            <li>Complete the subscription process.</li>
+            <li>Receive the server connection details and instructions.</li>
+            <li>Connect to the SAP environment and begin practising.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>SAP GRC Learning Path</h2>
+
+          <ol>
+            <li>Learn SAP GRC fundamentals and architecture.</li>
+            <li>Understand governance, risk and compliance concepts.</li>
+            <li>Study SAP GRC Access Control.</li>
+            <li>Learn access risk analysis and SoD concepts.</li>
+            <li>Explore access request management.</li>
+            <li>Understand emergency access management.</li>
+            <li>Study Process Control and Risk Management.</li>
+            <li>Practise relevant business scenarios.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>Who Can Learn SAP GRC?</h2>
+
+          <div className="grc-grid">
+            <div className="grc-card">
+              <h3>Students and Freshers</h3>
+              <p>
+                Students interested in SAP security, governance and
+                enterprise risk management.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>SAP Security Professionals</h3>
+              <p>
+                Professionals who want to expand their knowledge of access
+                governance and authorization risks.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>Audit and Compliance Professionals</h3>
+              <p>
+                Professionals interested in internal controls, compliance
+                monitoring and audit-related processes.
+              </p>
+            </div>
+
+            <div className="grc-card">
+              <h3>SAP Consultants</h3>
+              <p>
+                Consultants who want to understand governance and risk
+                processes across SAP landscapes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>SAP GRC Career Opportunities</h2>
+
+          <p>
+            SAP GRC knowledge can support career opportunities in SAP
+            security, access governance, compliance and risk management.
+            Practical system knowledge and an understanding of business
+            controls can help prepare for these roles.
+          </p>
+
+          <ul>
+            <li>SAP GRC Consultant</li>
+            <li>SAP Security and GRC Consultant</li>
+            <li>SAP Access Control Consultant</li>
+            <li>SAP GRC Support Consultant</li>
+            <li>SAP Risk and Compliance Analyst</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>Important Skills for SAP GRC Professionals</h2>
+
+          <ul>
+            <li>Understanding of SAP GRC architecture</li>
+            <li>Knowledge of SAP user access and authorization concepts</li>
+            <li>Access risk analysis and segregation of duties</li>
+            <li>Access request and role management</li>
+            <li>Emergency access management</li>
+            <li>Internal controls and compliance concepts</li>
+            <li>Risk assessment and mitigation</li>
+            <li>Practical SAP GRC system experience</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="grc-section">
+        <div className="grc-container">
+          <h2>Explore Other SAP Modules</h2>
+
+          <p>
+            Explore other SAP modules to improve your understanding of SAP
+            enterprise applications.
+          </p>
+
+          <div className="grc-module-links">
+            <a href="/SAPABAP">SAP ABAP</a>
+            <a href="/SAPBASIS">SAP BASIS</a>
+            <a href="/SAPBTP">SAP BTP</a>
+            <a href="/SAPBW4HANA">SAP BW/4HANA</a>
+            <a href="/SAPCO">SAP CO</a>
+            <a href="/SAPEWM">SAP EWM</a>
+            <a href="/SAPFI">SAP FI</a>
+            <a href="/SAPGTS">SAP GTS</a>
+            <a href="/SAPHCM">SAP HCM</a>
+            <a href="/SAPMM">SAP MM</a>
+            <a href="/SAPSD">SAP SD</a>
+            <a href="/SAPSUCCESSFACTORS">SAP SuccessFactors</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-section grc-light">
+        <div className="grc-container">
+          <h2>Frequently Asked Questions About SAP GRC</h2>
+
+          <div className="grc-faq">
+            <h3>1. What is SAP GRC used for?</h3>
+            <p>
+              SAP GRC helps organizations manage governance, risk, compliance,
+              access risks and internal control activities.
+            </p>
+
+            <h3>2. What are the main SAP GRC areas?</h3>
+            <p>
+              Important areas include Access Control, Process Control, Risk
+              Management and audit-related capabilities.
+            </p>
+
+            <h3>3. What is SAP GRC Access Control?</h3>
+            <p>
+              Access Control supports access risk analysis, access requests,
+              business role management and emergency access management.
+            </p>
+
+            <h3>4. What is segregation of duties in SAP GRC?</h3>
+            <p>
+              Segregation of duties helps identify conflicting responsibilities
+              or permissions that could create business or compliance risks.
+            </p>
+
+            <h3>5. Can freshers learn SAP GRC?</h3>
+            <p>
+              Yes. Freshers can begin with SAP fundamentals, security
+              concepts and governance and compliance basics.
+            </p>
+
+            <h3>6. How can I get SAP GRC server access?</h3>
+            <p>
+              Contact our team through WhatsApp or email to discuss available
+              SAP GRC server access plans and connection details.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="grc-contact" id="grc-contact">
+        <div className="grc-container">
+          <h2>Get SAP GRC Server Access Today</h2>
+
+          <p>
+            Start practising SAP Governance, Risk and Compliance and improve
+            your understanding of enterprise access governance and controls.
+          </p>
+
+          <div className="grc-buttons">
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grc-btn grc-btn-primary"
+            >
+              WhatsApp: 9494673771
+            </a>
+
+            <a
+              href="mailto:erpserveraccess@gmail.com"
+              className="grc-btn grc-btn-secondary"
+            >
+              Email Us
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

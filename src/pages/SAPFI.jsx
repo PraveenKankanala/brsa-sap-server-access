@@ -2,52 +2,40 @@ import React, { useEffect } from "react";
 import "./SAPFI.css";
 
 const SAPFI = () => {
+  const whatsAppMessage = "Hi I need SAP FI Server Access";
+  const whatsAppUrl = `https://wa.me/919494673771?text=${encodeURIComponent(whatsAppMessage)}`;
+
   useEffect(() => {
     document.title =
-      "SAP FICO Server Access | SAP FI CO Practice System | S/4HANA";
+      "SAP FI Server Access | Financial Accounting Practice System";
 
-    const description =
-      "SAP FICO server access for SAP FI and CO practice, training and implementation learning. Practice SAP S/4HANA Finance, General Ledger, Accounts Payable, Accounts Receivable, Asset Accounting and Controlling.";
+    const metaDescription =
+      "Get SAP FI server access for hands-on Financial Accounting practice. Learn General Ledger, Accounts Payable, Accounts Receivable, Asset Accounting, Bank Accounting and SAP S/4HANA Finance.";
 
-    // Meta description
-    let meta = document.querySelector('meta[name="description"]');
-
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
-      document.head.appendChild(meta);
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.appendChild(description);
     }
+    description.content = metaDescription;
 
-    meta.setAttribute("content", description);
-
-    // Robots
     let robots = document.querySelector('meta[name="robots"]');
-
     if (!robots) {
       robots = document.createElement("meta");
-      robots.setAttribute("name", "robots");
+      robots.name = "robots";
       document.head.appendChild(robots);
     }
-
-    robots.setAttribute(
-      "content",
-      "index, follow, max-image-preview:large"
-    );
-
-    // Canonical
-    const canonicalUrl = "https://www.sapserveraccess.site/SAPFI";
+    robots.content = "index, follow";
 
     let canonical = document.querySelector('link[rel="canonical"]');
-
     if (!canonical) {
       canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
+      canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
+    canonical.href = "https://www.sapserveraccess.site/SAPFI";
 
-    canonical.setAttribute("href", canonicalUrl);
-
-    // Structured Data
     const breadcrumbSchema = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -61,8 +49,8 @@ const SAPFI = () => {
         {
           "@type": "ListItem",
           position: 2,
-          name: "SAP FI / CO",
-          item: canonicalUrl,
+          name: "SAP FI Server Access",
+          item: "https://www.sapserveraccess.site/SAPFI",
         },
       ],
     };
@@ -70,10 +58,9 @@ const SAPFI = () => {
     const webpageSchema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "SAP FICO Server Access",
-      description: description,
-      url: canonicalUrl,
-      inLanguage: "en",
+      name: "SAP FI Server Access",
+      description: metaDescription,
+      url: "https://www.sapserveraccess.site/SAPFI",
       isPartOf: {
         "@type": "WebSite",
         name: "SAP Server Access",
@@ -81,702 +68,524 @@ const SAPFI = () => {
       },
     };
 
-    const breadcrumbScript = document.createElement("script");
-    breadcrumbScript.type = "application/ld+json";
-    breadcrumbScript.text = JSON.stringify(breadcrumbSchema);
-
-    const webpageScript = document.createElement("script");
-    webpageScript.type = "application/ld+json";
-    webpageScript.text = JSON.stringify(webpageSchema);
-
-    document.head.appendChild(breadcrumbScript);
-    document.head.appendChild(webpageScript);
-
-    return () => {
-      if (breadcrumbScript.parentNode) {
-        breadcrumbScript.parentNode.removeChild(breadcrumbScript);
+    const addSchema = (id, data) => {
+      let script = document.getElementById(id);
+      if (!script) {
+        script = document.createElement("script");
+        script.type = "application/ld+json";
+        script.id = id;
+        document.head.appendChild(script);
       }
-
-      if (webpageScript.parentNode) {
-        webpageScript.parentNode.removeChild(webpageScript);
-      }
+      script.textContent = JSON.stringify(data);
     };
+
+    addSchema("sapfi-breadcrumb-schema", breadcrumbSchema);
+    addSchema("sapfi-webpage-schema", webpageSchema);
   }, []);
 
   return (
-    <main className="fi-page">
-      {/* Breadcrumb */}
-      <div className="fi-breadcrumb">
-        <div className="fi-container">
-          <a href="/">Home</a>
-          <span>›</span>
-          <span>SAP FI / CO</span>
-        </div>
-      </div>
+    <div className="fi-page">
+      <nav className="fi-breadcrumb">
+        <a href="/">Home</a>
+        <span> / </span>
+        <span>SAP FI Server Access</span>
+      </nav>
 
-      {/* Hero */}
       <section className="fi-hero">
         <div className="fi-container">
           <span className="fi-badge">
-            SAP FICO | SAP S/4HANA FINANCE | SERVER ACCESS
+            SAP FINANCIAL ACCOUNTING | SAP S/4HANA FINANCE | SERVER ACCESS
           </span>
 
           <h1>
-            SAP FICO Server Access for SAP FI & CO Practice and Training
+            SAP FI Server Access, Financial Accounting Training & Practice
+            System
           </h1>
 
-          <p className="fi-lead">
-            Practice SAP Financial Accounting and Controlling with a
-            dedicated SAP FICO server access environment. Learn SAP FI,
-            SAP CO and S/4HANA Finance through practical system experience.
+          <p>
+            Learn SAP Financial Accounting (SAP FI) through hands-on practice
+            in an SAP environment. Explore General Ledger, Accounts Payable,
+            Accounts Receivable, Asset Accounting, Bank Accounting, financial
+            transactions and SAP S/4HANA Finance.
           </p>
 
           <div className="fi-buttons">
             <a
-              className="fi-primary-btn"
-              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20FICO%20Server%20Access"
+              href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="fi-btn fi-btn-primary"
             >
-              Get SAP FICO Server Access
+              Get SAP FI Server Access
             </a>
-
-            <a className="fi-secondary-btn" href="#contact">
-              Contact Support
+            <a href="#fi-contact" className="fi-btn fi-btn-secondary">
+              Contact Us
             </a>
           </div>
 
-          <div className="fi-hero-points">
-            <span>✓ SAP FI Practice</span>
-            <span>✓ SAP CO Practice</span>
-            <span>✓ S/4HANA Finance</span>
-            <span>✓ Practical System Access</span>
+          <div className="fi-highlights">
+            <div>
+              <strong>Hands-on</strong>
+              <span>Practical Learning</span>
+            </div>
+            <div>
+              <strong>SAP FI</strong>
+              <span>Financial Accounting</span>
+            </div>
+            <div>
+              <strong>24×7</strong>
+              <span>Access Availability</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Quick Navigation */}
-      <section className="fi-section fi-toc">
+      <section className="fi-section">
         <div className="fi-container">
-          <h2>SAP FICO Server Access – Quick Navigation</h2>
-
-          <div className="fi-toc-grid">
-            <a href="#what-is-fico">What is SAP FICO?</a>
-            <a href="#why-practice">Why Practice SAP FICO?</a>
-            <a href="#fi-topics">SAP FI Topics</a>
-            <a href="#co-topics">SAP CO Topics</a>
-            <a href="#s4hana-finance">S/4HANA Finance</a>
-            <a href="#integration">SAP Integration</a>
-            <a href="#server-access">Server Access</a>
-            <a href="#learning-path">Learning Path</a>
-            <a href="#faq">FAQ</a>
-          </div>
-        </div>
-      </section>
-
-      {/* What is SAP FICO */}
-      <section className="fi-section" id="what-is-fico">
-        <div className="fi-container">
-          <h2>What is SAP FICO?</h2>
-
+          <h2>What Is SAP FI?</h2>
           <p>
-            SAP FICO refers to <strong>SAP Financial Accounting (FI)</strong>{" "}
-            and <strong>SAP Controlling (CO)</strong>. It is one of the
-            important areas of SAP ERP and SAP S/4HANA used to manage
-            financial transactions, accounting information, reporting,
-            cost management and internal controlling.
+            SAP Financial Accounting (SAP FI) is a core SAP module used to
+            record, manage and report an organization's financial
+            transactions. It helps businesses maintain financial records and
+            prepare financial statements for internal and external reporting.
           </p>
-
           <p>
-            SAP FI focuses on external financial accounting, while SAP CO
-            focuses on internal management accounting and controlling.
-            Understanding both areas helps learners work with complete
-            business processes inside an SAP system.
+            SAP FI supports important accounting activities such as general
+            ledger accounting, vendor accounting, customer accounting, asset
+            accounting and bank accounting. It also integrates with other SAP
+            modules to connect financial information with business
+            operations.
           </p>
-
-          <div className="fi-grid">
-            <article className="fi-card">
-              <h3>SAP FI</h3>
-              <p>
-                Financial Accounting for managing financial transactions,
-                ledgers, receivables, payables, assets and financial
-                reporting.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>SAP CO</h3>
-              <p>
-                Controlling functions for cost centers, profit centers,
-                internal orders, profitability and management reporting.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>S/4HANA Finance</h3>
-              <p>
-                Modern SAP Finance capabilities built around the SAP
-                S/4HANA platform and its simplified financial data model.
-              </p>
-            </article>
-          </div>
         </div>
       </section>
 
-      {/* Why Practice */}
-      <section className="fi-section fi-light" id="why-practice">
-        <div className="fi-container">
-          <h2>Why Practice SAP FICO on a Real SAP System?</h2>
-
-          <p>
-            Reading SAP FICO concepts is useful, but practical system
-            experience helps learners understand how transactions,
-            configuration and accounting documents work together.
-          </p>
-
-          <ul className="fi-feature-list">
-            <li>Practice SAP FI transactions in a real SAP environment.</li>
-            <li>Understand accounting documents and document flow.</li>
-            <li>Practice General Ledger, AP and AR processes.</li>
-            <li>Explore Asset Accounting and financial reporting.</li>
-            <li>Learn SAP CO organizational and controlling concepts.</li>
-            <li>Understand integration between FI, CO and other modules.</li>
-            <li>Improve confidence for SAP FICO interviews and projects.</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* FI Topics */}
-      <section className="fi-section" id="fi-topics">
-        <div className="fi-container">
-          <h2>SAP FI Topics You Can Practice</h2>
-
-          <div className="fi-grid">
-            <article className="fi-card">
-              <h3>General Ledger Accounting</h3>
-              <p>
-                Learn G/L accounts, accounting documents, postings,
-                document types and financial transactions.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Accounts Payable</h3>
-              <p>
-                Understand vendor accounting, invoice processing,
-                payments and related financial transactions.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Accounts Receivable</h3>
-              <p>
-                Practice customer accounting, incoming payments,
-                invoices and receivable-related processes.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Asset Accounting</h3>
-              <p>
-                Learn fixed asset master data, acquisitions,
-                depreciation and asset-related accounting.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Bank Accounting</h3>
-              <p>
-                Understand bank-related transactions and financial
-                accounting processes.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Financial Reporting</h3>
-              <p>
-                Explore financial statements and reporting concepts
-                used in SAP Finance.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* CO Topics */}
-      <section className="fi-section fi-light" id="co-topics">
-        <div className="fi-container">
-          <h2>SAP CO Topics You Can Practice</h2>
-
-          <div className="fi-grid">
-            <article className="fi-card">
-              <h3>Cost Center Accounting</h3>
-              <p>
-                Learn how organizations monitor and analyze costs
-                through cost centers.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Profit Center Accounting</h3>
-              <p>
-                Understand profitability analysis across organizational
-                areas and business activities.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Internal Orders</h3>
-              <p>
-                Practice internal order concepts for monitoring and
-                controlling specific business activities.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Product Costing</h3>
-              <p>
-                Learn fundamental concepts related to product cost
-                calculation and cost analysis.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Profitability Analysis</h3>
-              <p>
-                Understand how profitability can be analyzed by
-                different business characteristics.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>Management Accounting</h3>
-              <p>
-                Explore controlling information used for internal
-                business planning and decision-making.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* S4HANA Finance */}
-      <section className="fi-section" id="s4hana-finance">
-        <div className="fi-container">
-          <h2>SAP S/4HANA Finance Practice</h2>
-
-          <p>
-            SAP S/4HANA Finance is the modern finance environment within
-            SAP S/4HANA. It introduces a simplified architecture and
-            integrates financial accounting and controlling information
-            more closely.
-          </p>
-
-          <div className="fi-access-grid">
-            <div>
-              <h3>Important Areas</h3>
-
-              <ul className="fi-feature-list">
-                <li>Universal Journal</li>
-                <li>General Ledger</li>
-                <li>Accounts Payable</li>
-                <li>Accounts Receivable</li>
-                <li>Asset Accounting</li>
-                <li>Controlling</li>
-                <li>Financial Reporting</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3>Practical Learning</h3>
-
-              <p>
-                A practice system can help learners understand how
-                financial transactions are entered, processed and
-                reflected in SAP accounting documents.
-              </p>
-
-              <p>
-                Practical access is especially useful when preparing
-                for SAP FICO interviews, training exercises or project
-                demonstrations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Integration */}
-      <section className="fi-section fi-light" id="integration">
-        <div className="fi-container">
-          <h2>SAP FICO Integration with Other SAP Modules</h2>
-
-          <p>
-            SAP FICO works closely with many other SAP modules. Learning
-            these integration points helps users understand complete
-            end-to-end business processes.
-          </p>
-
-          <div className="fi-grid">
-            <article className="fi-card">
-              <h3>FI + SAP MM</h3>
-              <p>
-                Procurement and inventory processes can create related
-                financial accounting transactions.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>FI + SAP SD</h3>
-              <p>
-                Sales and billing processes can connect with financial
-                accounting and customer accounting.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>FI + SAP CO</h3>
-              <p>
-                Financial accounting and controlling work together for
-                financial and management reporting.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>FI + SAP ABAP</h3>
-              <p>
-                ABAP developers can build reports, enhancements and
-                integrations supporting finance processes.
-              </p>
-            </article>
-
-            <article className="fi-card">
-              <h3>FI + SAP BASIS</h3>
-              <p>
-                SAP Basis administrators manage the technical SAP
-                environment in which FICO systems operate.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Server Access */}
-      <section className="fi-section" id="server-access">
-        <div className="fi-container">
-          <h2>SAP FICO Server Access</h2>
-
-          <p>
-            SAP Server Access provides learners with an opportunity to
-            practice SAP FICO concepts in a system environment instead
-            of relying only on theoretical material.
-          </p>
-
-          <div className="fi-access-grid">
-            <div>
-              <h3>Suitable For</h3>
-
-              <ul className="fi-feature-list">
-                <li>SAP FICO beginners</li>
-                <li>SAP Finance learners</li>
-                <li>SAP CO learners</li>
-                <li>Students and freshers</li>
-                <li>SAP consultants preparing for interviews</li>
-                <li>Training and practice requirements</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3>Before Requesting Access</h3>
-
-              <p>
-                Tell us which SAP environment and FICO topics you want
-                to practice. We can provide information about available
-                access, connection requirements and learning options.
-              </p>
-
-              <div className="fi-note">
-                <strong>Important:</strong> Server availability,
-                access duration and specific systems may vary.
-                Contact support for current availability.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Connection Guide */}
-      <section className="fi-section fi-light" id="connection-guide">
-        <div className="fi-container">
-          <h2>How to Connect to SAP FICO Server</h2>
-
-          <div className="fi-steps">
-            <div>
-              <span>1</span>
-              <h3>Request Access</h3>
-              <p>
-                Contact us and mention that you need SAP FICO server
-                access.
-              </p>
-            </div>
-
-            <div>
-              <span>2</span>
-              <h3>Receive Connection Details</h3>
-              <p>
-                Get the required SAP system connection information and
-                access instructions.
-              </p>
-            </div>
-
-            <div>
-              <span>3</span>
-              <h3>Configure SAP GUI</h3>
-              <p>
-                Configure the SAP GUI connection according to the
-                provided instructions.
-              </p>
-            </div>
-
-            <div>
-              <span>4</span>
-              <h3>Start Practicing</h3>
-              <p>
-                Log in and practice the SAP FI and CO topics you are
-                learning.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Learning Path */}
-      <section className="fi-section" id="learning-path">
-        <div className="fi-container">
-          <h2>SAP FICO Learning Path for Beginners</h2>
-
-          <div className="fi-learning-path">
-            <div>
-              <strong>Step 1</strong>
-              <p>Learn basic SAP navigation and ERP concepts.</p>
-            </div>
-
-            <div>
-              <strong>Step 2</strong>
-              <p>Understand organizational structures in SAP FI.</p>
-            </div>
-
-            <div>
-              <strong>Step 3</strong>
-              <p>Study General Ledger accounting.</p>
-            </div>
-
-            <div>
-              <strong>Step 4</strong>
-              <p>Learn Accounts Payable and Accounts Receivable.</p>
-            </div>
-
-            <div>
-              <strong>Step 5</strong>
-              <p>Learn Asset Accounting and financial reporting.</p>
-            </div>
-
-            <div>
-              <strong>Step 6</strong>
-              <p>Study SAP CO and controlling processes.</p>
-            </div>
-
-            <div>
-              <strong>Step 7</strong>
-              <p>Practice FI and CO processes on an SAP system.</p>
-            </div>
-
-            <div>
-              <strong>Step 8</strong>
-              <p>Prepare real-world scenarios and interview questions.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Who Can Use */}
       <section className="fi-section fi-light">
         <div className="fi-container">
-          <h2>Who Can Use SAP FICO Server Access?</h2>
+          <h2>SAP FI Submodules and Important Topics</h2>
 
+          <div className="fi-grid">
+            {[
+              {
+                title: "General Ledger Accounting",
+                desc: "Learn company codes, chart of accounts, G/L accounts, journal entries, posting periods and financial statements.",
+              },
+              {
+                title: "Accounts Payable",
+                desc: "Understand vendor master data, vendor invoices, outgoing payments, payment terms and open-item management.",
+              },
+              {
+                title: "Accounts Receivable",
+                desc: "Explore customer accounting, customer invoices, incoming payments, credit management and receivables.",
+              },
+              {
+                title: "Asset Accounting",
+                desc: "Learn asset master records, asset acquisitions, transfers, depreciation and asset retirement.",
+              },
+              {
+                title: "Bank Accounting",
+                desc: "Understand bank master data, bank accounts, payment transactions and bank reconciliation.",
+              },
+              {
+                title: "Tax Accounting",
+                desc: "Explore tax codes, input tax, output tax and tax-related accounting postings.",
+              },
+              {
+                title: "Financial Closing",
+                desc: "Understand month-end closing, year-end activities, account reconciliation and reporting.",
+              },
+              {
+                title: "SAP S/4HANA Finance",
+                desc: "Learn the Universal Journal concept and financial accounting processes in SAP S/4HANA.",
+              },
+            ].map((item, index) => (
+              <div className="fi-card" key={index}>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="fi-section">
+        <div className="fi-container">
+          <h2>Why Practice SAP FI on a Live Server?</h2>
           <p>
-            SAP FICO server access can be useful for students, freshers,
-            professionals changing careers and SAP consultants who need
-            a practice environment.
+            Understanding accounting concepts is important, but practical
+            system experience helps learners understand how financial
+            transactions are processed in SAP. Server access provides an
+            opportunity to explore SAP FI screens, transactions and business
+            scenarios.
           </p>
 
-          <ul className="fi-feature-list">
-            <li>SAP FICO students</li>
-            <li>SAP Finance beginners</li>
-            <li>SAP CO learners</li>
-            <li>Fresh graduates</li>
-            <li>Professionals preparing for SAP interviews</li>
-            <li>Consultants requiring practice access</li>
+          <div className="fi-grid">
+            <div className="fi-card">
+              <h3>Practical Accounting</h3>
+              <p>
+                Practice financial postings and understand how accounting
+                transactions are recorded.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>Business Process Knowledge</h3>
+              <p>
+                Understand vendor payments, customer receipts, asset
+                transactions and financial closing.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>System Familiarity</h3>
+              <p>
+                Improve your understanding of SAP FI navigation, master data
+                and transaction processing.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>Career Preparation</h3>
+              <p>
+                Build practical knowledge for SAP FI interviews and project
+                discussions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="fi-section fi-light">
+        <div className="fi-container">
+          <h2>Important SAP FI Business Processes</h2>
+
+          <h3>Procure-to-Pay Process</h3>
+          <p>
+            The Procure-to-Pay process connects procurement activities with
+            vendor accounting. It includes purchasing, goods receipt, invoice
+            verification and vendor payment.
+          </p>
+          <ul>
+            <li>Vendor master data</li>
+            <li>Purchase order processing</li>
+            <li>Goods receipt and invoice verification</li>
+            <li>Vendor invoice posting</li>
+            <li>Outgoing payment processing</li>
+          </ul>
+
+          <h3>Order-to-Cash Process</h3>
+          <p>
+            The Order-to-Cash process connects sales activities with customer
+            accounting. It includes sales order processing, delivery,
+            billing and incoming payment.
+          </p>
+          <ul>
+            <li>Customer master data</li>
+            <li>Sales order processing</li>
+            <li>Delivery and billing</li>
+            <li>Customer invoice posting</li>
+            <li>Incoming payment processing</li>
+          </ul>
+
+          <h3>Financial Closing Process</h3>
+          <p>
+            Financial closing includes activities performed to prepare
+            accurate financial statements at the end of an accounting period.
+          </p>
+          <ul>
+            <li>Open and close posting periods</li>
+            <li>Account reconciliation</li>
+            <li>Depreciation posting</li>
+            <li>Foreign currency valuation</li>
+            <li>Financial statement preparation</li>
           </ul>
         </div>
       </section>
 
-      {/* Internal Links */}
-      <section className="fi-section" id="other-modules">
+      <section className="fi-section">
         <div className="fi-container">
-          <h2>Explore Other SAP Server Access Options</h2>
-
+          <h2>SAP FI Integration with Other SAP Modules</h2>
           <p>
-            Explore other SAP modules and technical areas available for
-            practice and learning.
+            SAP FI integrates with different SAP modules to provide a
+            connected view of business transactions and financial data.
           </p>
 
-          <div className="fi-links">
-            <a href="/SAPABAP">SAP ABAP Server Access</a>
-
-            <a href="/SAPMM">SAP MM Server Access</a>
-
-            <a href="/SAPSD">SAP SD Server Access</a>
-
-            <a href="/SAPBASIS">SAP BASIS Server Access</a>
-
-            <a href="/SAPHCM">SAP HCM Server Access</a>
-
-            <a href="/SAPBW4HANA">SAP BW/4HANA Server Access</a>
-
-            <a href="/SAPSUCCESSFACTORS">
-              SAP SuccessFactors Server Access
-            </a>
+          <div className="fi-grid">
+            <div className="fi-card">
+              <h3>SAP MM Integration</h3>
+              <p>
+                Understand how procurement, goods receipt and invoice
+                verification create financial accounting entries.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>SAP SD Integration</h3>
+              <p>
+                Learn how billing documents and customer transactions connect
+                with financial accounting.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>SAP CO Integration</h3>
+              <p>
+                Explore the relationship between financial accounting and
+                management accounting.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>SAP HCM Integration</h3>
+              <p>
+                Understand how payroll-related accounting information can be
+                transferred to financial accounting.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="fi-section fi-light" id="faq">
+      <section className="fi-section fi-light">
         <div className="fi-container">
-          <h2>SAP FICO Server Access FAQ</h2>
-
-          <div className="fi-faq">
-            <details>
-              <summary>
-                What is SAP FICO server access?
-              </summary>
-
-              <p>
-                SAP FICO server access allows learners to practice
-                SAP Financial Accounting and Controlling concepts in
-                an SAP system environment.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Can beginners practice SAP FICO?
-              </summary>
-
-              <p>
-                Yes. Beginners can use a practice system while learning
-                SAP FI and CO concepts. Basic SAP navigation knowledge
-                is helpful.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Can I practice SAP S/4HANA Finance?
-              </summary>
-
-              <p>
-                Availability depends on the SAP system provided.
-                Contact support to confirm the current S/4HANA Finance
-                environment.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                What SAP FI topics can I practice?
-              </summary>
-
-              <p>
-                Depending on the available system, learners can study
-                areas such as General Ledger, Accounts Payable,
-                Accounts Receivable, Asset Accounting and financial
-                reporting.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Is SAP FICO useful for freshers?
-              </summary>
-
-              <p>
-                SAP FICO can be a useful career specialization for
-                graduates interested in accounting, finance, ERP
-                systems and business processes. Practical system
-                experience can complement theoretical learning.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                How can I request SAP FICO server access?
-              </summary>
-
-              <p>
-                Contact us through WhatsApp and mention that you need
-                SAP FICO server access. We can provide information
-                about available systems and access options.
-              </p>
-            </details>
-          </div>
+          <h2>Practical SAP FI Business Scenario</h2>
+          <p>
+            Consider a company purchasing materials from a vendor. After the
+            goods are received, the vendor invoice is processed and posted in
+            SAP. The accounting entries update the relevant expense or
+            inventory account and vendor account.
+          </p>
+          <p>
+            When the company makes payment, the vendor balance is cleared
+            according to the payment process. This scenario helps learners
+            understand how procurement activities connect with financial
+            accounting.
+          </p>
         </div>
       </section>
 
-      {/* Contact */}
-      <section
-        className="fi-contact"
-        id="fi-contact"
-      >
-
+      <section className="fi-section">
         <div className="fi-container">
-
-          <span className="fi-badge">
-            SAP FI PRACTICE ACCESS
-          </span>
-
-          <h2>
-            Need SAP FI Server Access?
-          </h2>
-
+          <h2>SAP FI Server Access for Practical Training</h2>
           <p>
-            Contact us for SAP FI practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Get access to an SAP FI practice environment to explore financial
+            accounting transactions and business processes. Practise G/L
+            postings, vendor accounting, customer accounting, asset
+            transactions and other relevant topics.
+          </p>
+          <p>
+            Our SAP server access platform is designed for students,
+            consultants, developers and professionals who want hands-on
+            experience with SAP enterprise systems.
           </p>
 
-          <div className="fi-contact-buttons">
-
+          <div className="fi-buttons">
             <a
-              href={whatsappLink}
+              href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="fi-btn fi-btn-primary"
             >
-              WhatsApp US : 9494673771
+              Request SAP FI Access
             </a>
-
-            <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
-            </a>
-
           </div>
-
         </div>
-
       </section>
 
-    </main>
+      <section className="fi-section fi-light">
+        <div className="fi-container">
+          <h2>How to Get SAP FI Server Access</h2>
+          <ol>
+            <li>Contact our team through WhatsApp or email.</li>
+            <li>Specify that you need SAP FI server access.</li>
+            <li>Discuss the available access plan and requirements.</li>
+            <li>Complete the subscription process.</li>
+            <li>Receive the server connection details and instructions.</li>
+            <li>Connect to the SAP environment and begin practising.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="fi-section">
+        <div className="fi-container">
+          <h2>SAP FI Learning Path</h2>
+          <ol>
+            <li>Learn financial accounting fundamentals.</li>
+            <li>Understand company codes and chart of accounts.</li>
+            <li>Study General Ledger Accounting.</li>
+            <li>Learn Accounts Payable and Accounts Receivable.</li>
+            <li>Explore Asset Accounting and Bank Accounting.</li>
+            <li>Understand tax and payment processes.</li>
+            <li>Practise month-end and year-end closing activities.</li>
+            <li>Explore SAP S/4HANA Finance concepts.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="fi-section fi-light">
+        <div className="fi-container">
+          <h2>Who Can Learn SAP FI?</h2>
+
+          <div className="fi-grid">
+            <div className="fi-card">
+              <h3>Students and Freshers</h3>
+              <p>
+                Students who want to start a career in SAP Financial
+                Accounting and enterprise applications.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>Finance Professionals</h3>
+              <p>
+                Accounting and finance professionals interested in learning
+                SAP financial processes.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>SAP Consultants</h3>
+              <p>
+                Consultants who want to improve their SAP FI knowledge
+                through practical system experience.
+              </p>
+            </div>
+            <div className="fi-card">
+              <h3>IT Professionals</h3>
+              <p>
+                IT professionals who want to understand financial business
+                processes in SAP systems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="fi-section">
+        <div className="fi-container">
+          <h2>SAP FI Career Opportunities</h2>
+          <p>
+            SAP FI knowledge can support career opportunities in financial
+            accounting, SAP consulting and enterprise application support.
+            Practical experience and an understanding of accounting processes
+            are useful when preparing for these roles.
+          </p>
+          <ul>
+            <li>SAP FI Functional Consultant</li>
+            <li>SAP FICO Consultant</li>
+            <li>SAP FI Support Consultant</li>
+            <li>SAP Finance Business Analyst</li>
+            <li>SAP S/4HANA Finance Consultant</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="fi-section fi-light">
+        <div className="fi-container">
+          <h2>Important Skills for SAP FI Professionals</h2>
+          <ul>
+            <li>Accounting and financial reporting fundamentals</li>
+            <li>General Ledger and subledger accounting</li>
+            <li>Accounts Payable and Accounts Receivable</li>
+            <li>Asset and Bank Accounting</li>
+            <li>Financial closing and reconciliation</li>
+            <li>SAP MM, SD and CO integration knowledge</li>
+            <li>SAP S/4HANA Finance concepts</li>
+            <li>Practical SAP FI transaction experience</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="fi-section">
+        <div className="fi-container">
+          <h2>Explore Other SAP Modules</h2>
+          <p>
+            Explore other SAP modules to improve your knowledge of SAP
+            enterprise applications.
+          </p>
+
+          <div className="fi-module-links">
+            <a href="/SAPABAP">SAP ABAP</a>
+            <a href="/SAPBASIS">SAP BASIS</a>
+            <a href="/SAPBTP">SAP BTP</a>
+            <a href="/SAPBW4HANA">SAP BW/4HANA</a>
+            <a href="/SAPCO">SAP CO</a>
+            <a href="/SAPEWM">SAP EWM</a>
+            <a href="/SAPGRC">SAP GRC</a>
+            <a href="/SAPGTS">SAP GTS</a>
+            <a href="/SAPHCM">SAP HCM</a>
+            <a href="/SAPMM">SAP MM</a>
+            <a href="/SAPSD">SAP SD</a>
+            <a href="/SAPSUCCESSFACTORS">SAP SuccessFactors</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="fi-section fi-light">
+        <div className="fi-container">
+          <h2>Frequently Asked Questions About SAP FI</h2>
+
+          <div className="fi-faq">
+            <h3>1. What is SAP FI used for?</h3>
+            <p>
+              SAP FI is used to manage financial accounting activities such
+              as general ledger, vendor accounting, customer accounting and
+              asset accounting.
+            </p>
+
+            <h3>2. What are the main SAP FI submodules?</h3>
+            <p>
+              Important areas include General Ledger, Accounts Payable,
+              Accounts Receivable, Asset Accounting and Bank Accounting.
+            </p>
+
+            <h3>3. Can freshers learn SAP FI?</h3>
+            <p>
+              Yes. Freshers can start with accounting fundamentals and learn
+              SAP FI processes step by step.
+            </p>
+
+            <h3>4. What is the difference between SAP FI and SAP CO?</h3>
+            <p>
+              SAP FI focuses on financial accounting and external reporting,
+              while SAP CO focuses on internal management accounting and
+              controlling.
+            </p>
+
+            <h3>5. Is SAP FI available in SAP S/4HANA?</h3>
+            <p>
+              Yes. Financial Accounting capabilities are available in SAP
+              S/4HANA Finance, with an integrated data model including the
+              Universal Journal.
+            </p>
+
+            <h3>6. How can I get SAP FI server access?</h3>
+            <p>
+              Contact our team through WhatsApp or email to discuss available
+              SAP FI access plans and connection details.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="fi-contact" id="fi-contact">
+        <div className="fi-container">
+          <h2>Get SAP FI Server Access Today</h2>
+          <p>
+            Start practising SAP Financial Accounting and improve your
+            understanding of enterprise financial processes.
+          </p>
+
+          <div className="fi-buttons">
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fi-btn fi-btn-primary"
+            >
+              WhatsApp: 9494673771
+            </a>
+            <a
+              href="mailto:erpserveraccess@gmail.com"
+              className="fi-btn fi-btn-secondary"
+            >
+              Email Us
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 

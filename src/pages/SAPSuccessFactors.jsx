@@ -1,1101 +1,609 @@
 import React, { useEffect } from "react";
-import "./SAPSuccessFactors.css";
+import "./SAPSUCCESSFACTORS.css";
 
-const SAPSUCCESSFACTORS = () => {
+const SAPSuccessFactors = () => {
+  const pageTitle =
+    "SAP SuccessFactors Server Access | HR Cloud Practice System";
+
+  const pageDescription =
+    "Get SAP SuccessFactors server access for hands-on HR cloud practice. Explore Employee Central, Performance Management, Recruiting, Onboarding, Compensation, Time Management and SAP SuccessFactors HCM workflows.";
+
+  const canonicalUrl =
+    "https://www.sapserveraccess.site/SAPSuccessFactors";
+
+  const message =
+    "Hi, I am interested in SAP SuccessFactors server access for hands-on practice.";
+
+  const whatsappUrl = `https://wa.me/919494673771?text=${encodeURIComponent(
+    message
+  )}`;
+
   useEffect(() => {
-    document.title =
-      "SAP SuccessFactors Server Access | SAP HXM Practice System";
+    document.title = pageTitle;
 
-    const description =
-      "SAP SuccessFactors server access for practice and training. Learn SAP SuccessFactors HXM, Employee Central, Recruiting, Onboarding, Performance & Goals, Learning and HR processes.";
+    const setMeta = (name, content) => {
+      let element = document.querySelector(`meta[name="${name}"]`);
 
-    // Meta Description
-    let meta = document.querySelector('meta[name="description"]');
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute("name", name);
+        document.head.appendChild(element);
+      }
 
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
-      document.head.appendChild(meta);
-    }
+      element.setAttribute("content", content);
+    };
 
-    meta.setAttribute("content", description);
+    const setCanonical = (url) => {
+      let element = document.querySelector('link[rel="canonical"]');
 
-    // Robots
-    let robots = document.querySelector('meta[name="robots"]');
+      if (!element) {
+        element = document.createElement("link");
+        element.setAttribute("rel", "canonical");
+        document.head.appendChild(element);
+      }
 
-    if (!robots) {
-      robots = document.createElement("meta");
-      robots.setAttribute("name", "robots");
-      document.head.appendChild(robots);
-    }
+      element.setAttribute("href", url);
+    };
 
-    robots.setAttribute(
-      "content",
-      "index, follow, max-image-preview:large"
+    setMeta("description", pageDescription);
+    setMeta("robots", "index, follow");
+    setMeta(
+      "keywords",
+      "SAP SuccessFactors server access, SAP SuccessFactors practice system, SAP SF online access, SAP SuccessFactors Employee Central practice, SAP HR cloud server, SAP SuccessFactors HCM training system, SAP SuccessFactors consultant practice, SAP SF hands-on practice, SuccessFactors Recruiting, SuccessFactors Onboarding"
     );
 
-    // Canonical
-    const canonicalUrl =
-      "https://www.sapserveraccess.site/SAPSUCCESSFACTORS";
+    setCanonical(canonicalUrl);
 
-    let canonical = document.querySelector('link[rel="canonical"]');
-
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-
-    canonical.setAttribute("href", canonicalUrl);
-
-    // Breadcrumb Schema
-    const breadcrumbSchema = {
+    const schema = {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
+      "@graph": [
         {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.sapserveraccess.site/",
+          "@type": "Organization",
+          name: "SAP Server Access",
+          url: "https://www.sapserveraccess.site/",
         },
         {
-          "@type": "ListItem",
-          position: 2,
-          name: "SAP SuccessFactors",
-          item: canonicalUrl,
+          "@type": "WebSite",
+          name: "SAP Server Access",
+          url: "https://www.sapserveraccess.site/",
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://www.sapserveraccess.site/",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "SAP SuccessFactors Server Access",
+              item: canonicalUrl,
+            },
+          ],
+        },
+        {
+          "@type": "WebPage",
+          name: pageTitle,
+          description: pageDescription,
+          url: canonicalUrl,
+          isPartOf: {
+            "@type": "WebSite",
+            url: "https://www.sapserveraccess.site/",
+          },
+        },
+        {
+          "@type": "Service",
+          name: "SAP SuccessFactors Practice Server Access",
+          serviceType: "SAP SuccessFactors Cloud HR Practice System Access",
+          description:
+            "Practice access for learning SAP SuccessFactors HCM modules, Employee Central, recruiting, onboarding, performance management and HR cloud workflows.",
+          provider: {
+            "@type": "Organization",
+            name: "SAP Server Access",
+            url: "https://www.sapserveraccess.site/",
+          },
+          url: canonicalUrl,
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "What is SAP SuccessFactors?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "SAP SuccessFactors is a cloud-based Human Experience Management (HXM) solution that helps organizations manage employee data, HR processes, talent management, recruiting, onboarding, performance and workforce activities.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What is SAP SuccessFactors server access?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "SAP SuccessFactors server access provides a practice environment for users who want to explore the SAP SuccessFactors cloud HR system and develop hands-on familiarity with its modules and workflows.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Which SAP SuccessFactors modules can I learn?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "SAP SuccessFactors learning topics can include Employee Central, Recruiting, Onboarding, Performance and Goals, Compensation, Learning Management and Time Management, subject to the modules available in the practice environment.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Is SAP SuccessFactors useful for HR consultants?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "SAP SuccessFactors knowledge can be useful for HR technology professionals, SAP HCM consultants, cloud HR consultants, implementation teams and learners preparing for HR system projects.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can beginners learn SAP SuccessFactors?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Beginners can learn SAP SuccessFactors by starting with employee lifecycle concepts, Employee Central, HR master data and basic module workflows before progressing to advanced configuration and implementation topics.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How can I get SAP SuccessFactors server access?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Contact SAP Server Access through WhatsApp or email to enquire about SAP SuccessFactors access availability, supported modules, subscription plans and setup details.",
+              },
+            },
+          ],
         },
       ],
     };
 
-    // WebPage Schema
-    const webpageSchema = {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "SAP SuccessFactors Server Access",
-      description: description,
-      url: canonicalUrl,
-      inLanguage: "en",
-      isPartOf: {
-        "@type": "WebSite",
-        name: "SAP Server Access",
-        url: "https://www.sapserveraccess.site/",
-      },
-    };
+    let schemaScript = document.getElementById(
+      "sapsuccessfactors-schema"
+    );
 
-    const breadcrumbScript = document.createElement("script");
-    breadcrumbScript.type = "application/ld+json";
-    breadcrumbScript.textContent =
-      JSON.stringify(breadcrumbSchema);
+    if (!schemaScript) {
+      schemaScript = document.createElement("script");
+      schemaScript.id = "sapsuccessfactors-schema";
+      schemaScript.type = "application/ld+json";
+      document.head.appendChild(schemaScript);
+    }
 
-    const webpageScript = document.createElement("script");
-    webpageScript.type = "application/ld+json";
-    webpageScript.textContent =
-      JSON.stringify(webpageSchema);
-
-    document.head.appendChild(breadcrumbScript);
-    document.head.appendChild(webpageScript);
+    schemaScript.textContent = JSON.stringify(schema);
 
     return () => {
-      if (breadcrumbScript.parentNode) {
-        breadcrumbScript.parentNode.removeChild(
-          breadcrumbScript
-        );
-      }
+      const existingSchema = document.getElementById(
+        "sapsuccessfactors-schema"
+      );
 
-      if (webpageScript.parentNode) {
-        webpageScript.parentNode.removeChild(
-          webpageScript
-        );
-      }
+      if (existingSchema) existingSchema.remove();
     };
   }, []);
 
   return (
-    <main className="sf-page">
+    <div className="abap-page successfactors-page">
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <span>SAP SuccessFactors</span>
+      </nav>
 
-      {/* Breadcrumb */}
-      <div className="sf-breadcrumb">
-        <div className="sf-container">
-          <a href="/">Home</a>
-          <span>›</span>
-          <span>SAP SuccessFactors</span>
+      <header className="abap-hero">
+        <div className="abap-hero-content">
+          <h1>SAP SuccessFactors Server Access for Hands-On Practice</h1>
+
+          <p>
+            Explore SAP SuccessFactors, SAP's cloud-based HR and Human
+            Experience Management platform. Practice Employee Central,
+            Recruiting, Onboarding, Performance Management, Compensation and
+            employee lifecycle workflows in a practical SAP SuccessFactors
+            environment.
+          </p>
+
+          <div className="abap-hero-buttons">
+            <a
+              href={whatsappUrl}
+              className="abap-btn abap-btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get SuccessFactors Access
+            </a>
+
+            <a
+              href="#successfactors-modules"
+              className="abap-btn abap-btn-secondary"
+            >
+              Explore SAP SF Modules
+            </a>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Hero */}
-      <section className="sf-hero">
-        <div className="sf-container">
+      <main className="abap-content">
+        <section>
+          <h2>What Is SAP SuccessFactors?</h2>
 
-          <span className="sf-badge">
-            SAP SUCCESSFACTORS | SAP HXM | SERVER ACCESS
-          </span>
+          <p>
+            <strong>SAP SuccessFactors</strong> is a cloud-based Human
+            Experience Management (HXM) solution designed to help organizations
+            manage employee information, HR operations, talent management and
+            workforce processes.
+          </p>
 
-          <h1>
-            SAP SuccessFactors Server Access for Practice & Training
-          </h1>
+          <p>
+            SAP SuccessFactors supports different stages of the employee
+            lifecycle, including recruiting, hiring, onboarding, employee
+            administration, performance management, learning and compensation.
+          </p>
 
-          <p className="sf-lead">
-            Practice SAP SuccessFactors and modern Human Experience
-            Management processes with practical system access.
-            Learn Employee Central, Recruiting, Onboarding,
-            Performance & Goals, Learning and other SuccessFactors
+          <p>
+            Organizations use SAP SuccessFactors to streamline HR workflows,
+            maintain employee records, support talent development and improve
+            workforce management through connected cloud-based applications.
+          </p>
+
+          <p>
+            Learning SAP SuccessFactors can help aspiring SAP consultants, HR
+            professionals and technology learners build familiarity with modern
+            cloud HR systems and business processes.
+          </p>
+        </section>
+
+        <section>
+          <h2>Why Learn SAP SuccessFactors?</h2>
+
+          <p>
+            SAP SuccessFactors is an important cloud HR platform in the SAP
+            ecosystem. Understanding its modules and employee lifecycle
+            processes can help learners prepare for HR technology roles,
+            functional consulting projects and enterprise cloud implementation
+            environments.
+          </p>
+
+          <ul>
+            <li>Understand modern cloud-based HR business processes</li>
+            <li>Learn employee lifecycle and HR master data concepts</li>
+            <li>Explore talent acquisition and employee onboarding workflows</li>
+            <li>Build familiarity with SAP HXM and SuccessFactors modules</li>
+            <li>Improve practical knowledge of enterprise HR applications</li>
+            <li>Develop a foundation for SAP SuccessFactors consulting</li>
+          </ul>
+        </section>
+
+        <section id="successfactors-modules">
+          <h2>SAP SuccessFactors Modules and Practice Topics</h2>
+
+          <div className="abap-card-grid">
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Employee Central</h3>
+
+              <p>
+                Learn core HR administration, employee information, job
+                details, organizational structures, employee records and
+                employee lifecycle management concepts.
+              </p>
+
+              <p>
+                Employee Central is a central HR module for maintaining
+                workforce information and supporting HR business processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Recruiting</h3>
+
+              <p>
+                Explore recruitment workflows, job requisitions, candidate
+                management, applicant tracking and recruitment process concepts.
+              </p>
+
+              <p>
+                Understand how organizations manage candidates and hiring
+                activities using cloud-based recruiting applications.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Onboarding</h3>
+
+              <p>
+                Practice understanding onboarding workflows, new employee
+                activities, hiring transitions and employee joining processes.
+              </p>
+
+              <p>
+                Learn how onboarding helps organizations manage the transition
+                from candidate to employee.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Performance and Goals</h3>
+
+              <p>
+                Explore performance review processes, goal setting, employee
+                development and performance evaluation concepts.
+              </p>
+
+              <p>
+                Understand how organizations support employee performance
+                planning and ongoing development.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Compensation</h3>
+
+              <p>
+                Learn compensation planning concepts, employee remuneration
+                processes, salary review workflows and compensation management.
+              </p>
+
+              <p>
+                Explore how organizations manage structured compensation
+                planning and employee rewards.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Learning</h3>
+
+              <p>
+                Understand employee training, learning programs, course
+                assignments, learning activities and development workflows.
+              </p>
+
+              <p>
+                Learn how organizations use learning systems to manage employee
+                training and professional development.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Time Management</h3>
+
+              <p>
+                Explore time-related HR processes, employee time recording,
+                attendance concepts and workforce time management workflows.
+              </p>
+
+              <p>
+                Available practice features depend on the system configuration
+                and licensed modules.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP SuccessFactors Employee Lifecycle</h3>
+
+              <p>
+                Understand the overall employee lifecycle from recruitment and
+                hiring to onboarding, employee administration, development and
+                employee transitions.
+              </p>
+
+              <p>
+                Practice connecting HR processes across different
+                SuccessFactors modules.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>SAP SuccessFactors Employee Lifecycle Process</h2>
+
+          <p>
+            SAP SuccessFactors supports HR processes across the employee
+            lifecycle. A simplified lifecycle can include:
+          </p>
+
+          <ol>
+            <li>Recruitment and candidate management</li>
+            <li>Hiring and employee creation</li>
+            <li>Employee onboarding and joining activities</li>
+            <li>Employee Central HR administration</li>
+            <li>Goal setting and performance reviews</li>
+            <li>Learning and employee development</li>
+            <li>Compensation and workforce planning</li>
+            <li>Employee changes and lifecycle transitions</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>SAP SuccessFactors Server Access for Practice</h2>
+
+          <p>
+            A practice system can help learners become familiar with SAP
+            SuccessFactors navigation, module interfaces, employee records and
+            HR workflow concepts. Hands-on practice is useful for connecting
+            theoretical HR process knowledge with the practical operation of
+            an enterprise HR application.
+          </p>
+
+          <p>
+            Before purchasing access, confirm which SuccessFactors modules are
+            available, the system version, supported practice activities,
+            subscription duration and login instructions.
+          </p>
+
+          <div className="abap-hero-buttons">
+            <a
+              href={whatsappUrl}
+              className="abap-btn abap-btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire About SAP SF Access
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <h2>Who Should Learn SAP SuccessFactors?</h2>
+
+          <ul>
+            <li>SAP SuccessFactors functional consultants</li>
+            <li>SAP HCM consultants learning cloud HR solutions</li>
+            <li>HR professionals exploring HR technology platforms</li>
+            <li>Freshers interested in SAP cloud consulting careers</li>
+            <li>Students learning enterprise HR management applications</li>
+            <li>Implementation and HR transformation project learners</li>
+            <li>Professionals expanding their SAP module knowledge</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>SAP SuccessFactors vs SAP HCM</h2>
+
+          <p>
+            SAP HCM traditionally refers to SAP's on-premise Human Capital
+            Management solution, while SAP SuccessFactors is a cloud-based HXM
+            suite. Both support HR-related business processes, but they differ
+            in architecture, user experience, deployment model and available
             capabilities.
           </p>
 
-          <div className="sf-buttons">
+          <p>
+            Learning both SAP HCM and SuccessFactors can help learners
+            understand traditional SAP HR systems as well as modern cloud HR
+            applications.
+          </p>
 
-            <a
-              className="sf-primary-btn"
-              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20SuccessFactors%20Server%20Access"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get SAP SuccessFactors Access
-            </a>
-
-            <a
-              className="sf-secondary-btn"
-              href="#contact"
-            >
-              Contact Support
-            </a>
-
+          <div className="abap-related-links">
+            <a href="/SAPHCM">SAP HCM Server Access</a>
+            <a href="/SAPABAP">SAP ABAP Server Access</a>
+            <a href="/SAPMM">SAP MM Server Access</a>
+            <a href="/SAPSD">SAP SD Server Access</a>
+            <a href="/SAPPP">SAP PP Server Access</a>
+            <a href="/SAPPS">SAP PS Server Access</a>
+            <a href="/SAPQM">SAP QM Server Access</a>
           </div>
+        </section>
 
-          <div className="sf-hero-points">
-            <span>✓ SAP HXM Practice</span>
-            <span>✓ Employee Central</span>
-            <span>✓ HR Processes</span>
-            <span>✓ Practical System Access</span>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Quick Navigation */}
-      <section className="sf-section sf-toc">
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Server Access – Quick Navigation
-          </h2>
-
-          <div className="sf-toc-grid">
-
-            <a href="#what-is-sf">
-              What is SAP SuccessFactors?
-            </a>
-
-            <a href="#why-practice">
-              Why Practice SuccessFactors?
-            </a>
-
-            <a href="#employee-central">
-              Employee Central
-            </a>
-
-            <a href="#recruiting">
-              Recruiting
-            </a>
-
-            <a href="#onboarding">
-              Onboarding
-            </a>
-
-            <a href="#performance">
-              Performance & Goals
-            </a>
-
-            <a href="#learning">
-              Learning
-            </a>
-
-            <a href="#integration">
-              Integration
-            </a>
-
-            <a href="#server-access">
-              Server Access
-            </a>
-
-            <a href="#learning-path">
-              Learning Path
-            </a>
-
-            <a href="#faq">
-              FAQ
-            </a>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* What is SuccessFactors */}
-      <section
-        className="sf-section"
-        id="what-is-sf"
-      >
-        <div className="sf-container">
-
-          <h2>
-            What is SAP SuccessFactors?
-          </h2>
+        <section>
+          <h2>SAP SuccessFactors Learning and Career Preparation</h2>
 
           <p>
-            SAP SuccessFactors is a cloud-based human experience
-            management platform that supports important human
-            resources and employee lifecycle processes.
+            A structured learning approach can help beginners understand
+            SuccessFactors modules and HR processes. Start with HR fundamentals
+            and employee lifecycle concepts, then learn Employee Central and
+            gradually explore recruiting, onboarding, performance management
+            and other modules.
           </p>
 
           <p>
-            SuccessFactors provides solutions for areas such as
-            employee information, recruiting, onboarding,
-            performance management, learning and other HR
-            processes.
+            Combine system navigation practice with business process
+            understanding, configuration concepts, scenario-based exercises
+            and project documentation to develop stronger SAP consulting
+            knowledge.
           </p>
+        </section>
+
+        <section className="abap-faq">
+          <h2>SAP SuccessFactors Server Access FAQs</h2>
+
+          <article>
+            <h3>What is SAP SuccessFactors server access?</h3>
+
+            <p>
+              SAP SuccessFactors server access is practice access to a
+              SuccessFactors environment for exploring HR cloud applications,
+              modules and business workflows.
+            </p>
+          </article>
+
+          <article>
+            <h3>Can I practice SAP SuccessFactors Employee Central?</h3>
+
+            <p>
+              Employee Central is a major SuccessFactors module. Confirm that
+              Employee Central is included in the specific practice system
+              before purchasing access.
+            </p>
+          </article>
+
+          <article>
+            <h3>Is SAP SuccessFactors suitable for freshers?</h3>
+
+            <p>
+              Yes. Freshers can begin with HR fundamentals, employee lifecycle
+              concepts and basic SuccessFactors navigation before moving to
+              advanced consulting and configuration topics.
+            </p>
+          </article>
+
+          <article>
+            <h3>Do I need SAP HCM knowledge before learning SuccessFactors?</h3>
+
+            <p>
+              Previous SAP HCM knowledge can be helpful, but beginners can also
+              learn SuccessFactors by starting with HR processes and cloud
+              application fundamentals.
+            </p>
+          </article>
+
+          <article>
+            <h3>Which SuccessFactors modules are available for practice?</h3>
+
+            <p>
+              Module availability depends on the practice environment.
+              Contact us to confirm the modules, access duration and available
+              practice features before ordering.
+            </p>
+          </article>
+
+          <article>
+            <h3>Can I use SAP SuccessFactors practice for interview preparation?</h3>
+
+            <p>
+              Practice can help you understand module navigation and business
+              workflows. Combine hands-on learning with configuration concepts,
+              project scenarios and interview preparation.
+            </p>
+          </article>
+
+          <article>
+            <h3>How do I get SAP SuccessFactors server access?</h3>
+
+            <p>
+              Contact SAP Server Access through WhatsApp or email to enquire
+              about current access availability, plans and setup details.
+            </p>
+          </article>
+        </section>
+
+        <section className="abap-cta">
+          <h2>Get SAP SuccessFactors Practice Access</h2>
 
           <p>
-            Practical access can help learners understand how
-            modern cloud-based HR processes are organized and
-            managed.
+            Looking for SAP SuccessFactors server access for HR cloud learning
+            and hands-on practice? Contact us to check available modules,
+            subscription plans and access details.
           </p>
 
-          <div className="sf-grid">
-
-            <article className="sf-card">
-              <h3>Employee Central</h3>
-
-              <p>
-                Understand employee information, organizational
-                structures and core HR processes.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Recruiting</h3>
-
-              <p>
-                Learn concepts related to recruiting and
-                candidate management.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Onboarding</h3>
-
-              <p>
-                Understand employee onboarding processes and
-                new-hire experiences.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Performance</h3>
-
-              <p>
-                Explore employee performance and goal management
-                concepts.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Why Practice */}
-      <section
-        className="sf-section sf-light"
-        id="why-practice"
-      >
-        <div className="sf-container">
-
-          <h2>
-            Why Practice SAP SuccessFactors?
-          </h2>
+          <a
+            href={whatsappUrl}
+            className="abap-btn abap-btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact on WhatsApp
+          </a>
 
           <p>
-            SuccessFactors contains multiple cloud HR modules.
-            Practical experience can help learners understand
-            how employee lifecycle processes work within the
-            platform.
-          </p>
-
-          <ul className="sf-feature-list">
-
-            <li>
-              Understand modern SAP cloud HR processes.
-            </li>
-
-            <li>
-              Practice Employee Central concepts.
-            </li>
-
-            <li>
-              Learn recruiting and candidate management concepts.
-            </li>
-
-            <li>
-              Understand onboarding processes.
-            </li>
-
-            <li>
-              Explore Performance & Goals.
-            </li>
-
-            <li>
-              Learn SAP SuccessFactors Learning concepts.
-            </li>
-
-            <li>
-              Understand integration between HR systems.
-            </li>
-
-            <li>
-              Improve practical confidence for interviews.
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-      {/* Employee Central */}
-      <section
-        className="sf-section"
-        id="employee-central"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Employee Central
-          </h2>
-
-          <p>
-            Employee Central is a core SuccessFactors solution
-            for managing employee and organizational information.
-          </p>
-
-          <div className="sf-grid">
-
-            <article className="sf-card">
-              <h3>Employee Information</h3>
-
-              <p>
-                Learn how employee-related information can be
-                maintained in SuccessFactors.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Organizational Structure</h3>
-
-              <p>
-                Understand departments, positions and
-                organizational relationships.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Job Information</h3>
-
-              <p>
-                Explore concepts related to employee job and
-                employment information.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Employee Lifecycle</h3>
-
-              <p>
-                Understand employee information throughout
-                different stages of the employment lifecycle.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Recruiting */}
-      <section
-        className="sf-section sf-light"
-        id="recruiting"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Recruiting
-          </h2>
-
-          <p>
-            SuccessFactors Recruiting supports recruitment
-            processes and candidate management.
-          </p>
-
-          <div className="sf-grid">
-
-            <article className="sf-card">
-              <h3>Job Requisitions</h3>
-
-              <p>
-                Understand the concept of creating and managing
-                job requisitions.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Candidate Management</h3>
-
-              <p>
-                Learn how candidates can be managed during
-                recruitment processes.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Recruitment Process</h3>
-
-              <p>
-                Understand the basic flow from recruitment
-                requirements through candidate selection.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Onboarding */}
-      <section
-        className="sf-section"
-        id="onboarding"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Onboarding
-          </h2>
-
-          <p>
-            SuccessFactors Onboarding helps organizations
-            manage processes associated with bringing new
-            employees into the organization.
-          </p>
-
-          <ul className="sf-feature-list">
-
-            <li>
-              Understand new-hire onboarding concepts.
-            </li>
-
-            <li>
-              Learn onboarding process stages.
-            </li>
-
-            <li>
-              Understand employee information collection.
-            </li>
-
-            <li>
-              Explore onboarding workflow concepts.
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-      {/* Performance */}
-      <section
-        className="sf-section sf-light"
-        id="performance"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Performance & Goals
-          </h2>
-
-          <p>
-            Performance & Goals supports employee goal setting
-            and performance management processes.
-          </p>
-
-          <div className="sf-grid">
-
-            <article className="sf-card">
-              <h3>Goal Management</h3>
-
-              <p>
-                Understand employee goals and goal-setting
-                processes.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Performance Management</h3>
-
-              <p>
-                Learn concepts related to employee performance
-                evaluation and review processes.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Employee Development</h3>
-
-              <p>
-                Explore how performance information can support
-                employee development.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Learning */}
-      <section
-        className="sf-section"
-        id="learning"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Learning
-          </h2>
-
-          <p>
-            SuccessFactors Learning supports organizational
-            learning and employee development activities.
-          </p>
-
-          <div className="sf-grid">
-
-            <article className="sf-card">
-              <h3>Learning Activities</h3>
-
-              <p>
-                Understand how learning activities and training
-                requirements can be managed.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Employee Training</h3>
-
-              <p>
-                Learn fundamental concepts related to employee
-                training and development.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>Learning Management</h3>
-
-              <p>
-                Explore how learning information can be organized
-                within the SuccessFactors environment.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Integration */}
-      <section
-        className="sf-section sf-light"
-        id="integration"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Integration
-          </h2>
-
-          <p>
-            SuccessFactors can integrate with other enterprise
-            systems to support connected HR processes and
-            employee data flows.
-          </p>
-
-          <div className="sf-grid">
-
-            <article className="sf-card">
-              <h3>SuccessFactors + SAP HCM</h3>
-
-              <p>
-                Understand concepts involved in connecting
-                cloud HR solutions with SAP HCM environments.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>SuccessFactors + SAP FI</h3>
-
-              <p>
-                Explore the relationship between HR processes
-                and financial information.
-              </p>
-            </article>
-
-            <article className="sf-card">
-              <h3>SuccessFactors + Integration Tools</h3>
-
-              <p>
-                Learn the basic concepts of integrating cloud
-                applications with enterprise systems.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Server Access */}
-      <section
-        className="sf-section"
-        id="server-access"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Server Access
-          </h2>
-
-          <p>
-            SAP SuccessFactors practice access can help learners
-            gain practical exposure to cloud HR processes and
-            understand how SuccessFactors solutions are organized.
-          </p>
-
-          <div className="sf-access-grid">
-
-            <div>
-
-              <h3>
-                Suitable For
-              </h3>
-
-              <ul className="sf-feature-list">
-
-                <li>SAP SuccessFactors beginners</li>
-                <li>SAP HXM students</li>
-                <li>HR professionals</li>
-                <li>Fresh graduates</li>
-                <li>SAP consultants</li>
-                <li>Interview preparation</li>
-                <li>Practical training</li>
-
-              </ul>
-
-            </div>
-
-            <div>
-
-              <h3>
-                Practice Environment
-              </h3>
-
-              <p>
-                Contact support to check currently available
-                SuccessFactors environments, access duration,
-                supported modules and practice options.
-              </p>
-
-              <div className="sf-note">
-                <strong>Important:</strong>{" "}
-                SuccessFactors access depends on the available
-                environment and licensing. Confirm current
-                availability and supported functionality before
-                requesting access.
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Connection Guide */}
-      <section
-        className="sf-section sf-light"
-        id="connection-guide"
-      >
-        <div className="sf-container">
-
-          <h2>
-            How to Get SAP SuccessFactors Practice Access
-          </h2>
-
-          <div className="sf-steps">
-
-            <div>
-              <span>1</span>
-
-              <h3>
-                Request Access
-              </h3>
-
-              <p>
-                Contact support and mention the SuccessFactors
-                module you want to practice.
-              </p>
-            </div>
-
-            <div>
-              <span>2</span>
-
-              <h3>
-                Confirm Availability
-              </h3>
-
-              <p>
-                Confirm the available SuccessFactors environment,
-                modules and access duration.
-              </p>
-            </div>
-
-            <div>
-              <span>3</span>
-
-              <h3>
-                Receive Instructions
-              </h3>
-
-              <p>
-                Receive the required login and connection
-                instructions.
-              </p>
-            </div>
-
-            <div>
-              <span>4</span>
-
-              <h3>
-                Start Practicing
-              </h3>
-
-              <p>
-                Access the environment and practice the
-                available SuccessFactors processes.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Learning Path */}
-      <section
-        className="sf-section"
-        id="learning-path"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Learning Path for Beginners
-          </h2>
-
-          <div className="sf-learning-path">
-
-            <div>
-              <strong>Step 1</strong>
-
-              <p>
-                Learn basic SAP and HXM concepts.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 2</strong>
-
-              <p>
-                Understand SuccessFactors architecture and navigation.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 3</strong>
-
-              <p>
-                Study Employee Central fundamentals.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 4</strong>
-
-              <p>
-                Learn Recruiting and candidate management.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 5</strong>
-
-              <p>
-                Study Onboarding processes.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 6</strong>
-
-              <p>
-                Learn Performance & Goals.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 7</strong>
-
-              <p>
-                Explore Learning and employee development.
-              </p>
-            </div>
-
-            <div>
-              <strong>Step 8</strong>
-
-              <p>
-                Practice complete HR lifecycle scenarios.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Who Can Use */}
-      <section className="sf-section sf-light">
-
-        <div className="sf-container">
-
-          <h2>
-            Who Can Use SAP SuccessFactors Server Access?
-          </h2>
-
-          <p>
-            SuccessFactors practice access can be useful for
-            students, freshers, HR professionals and SAP
-            consultants who want practical exposure to
-            cloud-based HR processes.
-          </p>
-
-          <ul className="sf-feature-list">
-
-            <li>SAP SuccessFactors students</li>
-            <li>SAP HXM beginners</li>
-            <li>HR professionals learning SAP</li>
-            <li>Fresh graduates</li>
-            <li>SAP SuccessFactors consultants</li>
-            <li>Interview preparation</li>
-
-          </ul>
-
-        </div>
-
-      </section>
-
-      {/* Internal Links */}
-      <section
-        className="sf-section"
-        id="other-modules"
-      >
-        <div className="sf-container">
-
-          <h2>
-            Explore Other SAP Server Access Options
-          </h2>
-
-          <p>
-            Explore other SAP functional and technical modules
-            available for learning and practical system access.
-          </p>
-
-          <div className="sf-links">
-
-            <a href="/SAPABAP">
-              SAP ABAP Server Access
-            </a>
-
-            <a href="/SAPFI">
-              SAP FICO Server Access
-            </a>
-
-            <a href="/SAPMM">
-              SAP MM Server Access
-            </a>
-
-            <a href="/SAPSD">
-              SAP SD Server Access
-            </a>
-
-            <a href="/SAPHCM">
-              SAP HCM Server Access
-            </a>
-
-            <a href="/SAPBASIS">
-              SAP BASIS Server Access
-            </a>
-
-            <a href="/SAPBW4HANA">
-              SAP BW/4HANA Server Access
-            </a>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section
-        className="sf-section sf-light"
-        id="faq"
-      >
-        <div className="sf-container">
-
-          <h2>
-            SAP SuccessFactors Server Access FAQ
-          </h2>
-
-          <div className="sf-faq">
-
-            <details>
-              <summary>
-                What is SAP SuccessFactors server access?
-              </summary>
-
-              <p>
-                SAP SuccessFactors server access provides a
-                practice environment for learning available
-                SuccessFactors and HXM processes.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Can beginners learn SAP SuccessFactors?
-              </summary>
-
-              <p>
-                Yes. Beginners can start with basic HXM concepts
-                and progressively learn Employee Central and
-                other SuccessFactors solutions.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                What SuccessFactors modules can I practice?
-              </summary>
-
-              <p>
-                Available modules depend on the environment.
-                Common areas include Employee Central,
-                Recruiting, Onboarding, Performance & Goals
-                and Learning.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Is SuccessFactors a cloud solution?
-              </summary>
-
-              <p>
-                SAP SuccessFactors is a cloud-based human
-                experience management solution.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Is SAP SuccessFactors useful for freshers?
-              </summary>
-
-              <p>
-                SuccessFactors can be a useful specialization
-                for learners interested in HR technology,
-                cloud applications and SAP consulting.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                How can I request SuccessFactors access?
-              </summary>
-
-              <p>
-                Contact us through WhatsApp and mention the
-                SuccessFactors module you want to practice.
-                Support can provide information about current
-                availability and access options.
-              </p>
-            </details>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section
-        className="successfactors-contact"
-        id="successfactors-contact"
-      >
-
-        <div className="successfactors-container">
-
-          <span className="successfactors-badge">
-            SAP SuccessFactors PRACTICE ACCESS
-          </span>
-
-          <h2>
-            Need SAP SuccessFactors Server Access?
-          </h2>
-
-          <p>
-            Contact us for SAP SuccessFactors practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
-          </p>
-
-          <div className="successfactors-contact-buttons">
-
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp US : 9494673771
-            </a>
-
+            Email:{" "}
             <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+              erpserveraccess@gmail.com
             </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
-    </main>
+          </p>
+        </section>
+      </main>
+    </div>
   );
 };
 

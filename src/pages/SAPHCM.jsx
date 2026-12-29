@@ -4,637 +4,1015 @@ import "./SAPHCM.css";
 const SAPHCM = () => {
   useEffect(() => {
     document.title =
-      "SAP HCM Server Access | SAP HCM Practice System | SAP HR";
+      "SAP HCM Server Access | SAP HR Practice & Training System";
 
-    const description =
-      "SAP HCM server access for SAP HR practice and training. Learn SAP HCM, Organizational Management, Personnel Administration, Personnel Development, Time Management, Payroll and SAP HCM integration.";
+    const setMeta = (name, content) => {
+      let tag = document.querySelector(`meta[name="${name}"]`);
 
-    // Meta Description
-    let meta = document.querySelector('meta[name="description"]');
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("name", name);
+        document.head.appendChild(tag);
+      }
 
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
-      document.head.appendChild(meta);
-    }
+      tag.setAttribute("content", content);
+    };
 
-    meta.setAttribute("content", description);
+    const setCanonical = (href) => {
+      let link = document.querySelector('link[rel="canonical"]');
 
-    // Robots
-    let robots = document.querySelector('meta[name="robots"]');
+      if (!link) {
+        link = document.createElement("link");
+        link.setAttribute("rel", "canonical");
+        document.head.appendChild(link);
+      }
 
-    if (!robots) {
-      robots = document.createElement("meta");
-      robots.setAttribute("name", "robots");
-      document.head.appendChild(robots);
-    }
+      link.setAttribute("href", href);
+    };
 
-    robots.setAttribute(
-      "content",
-      "index, follow, max-image-preview:large"
+    setMeta(
+      "description",
+      "Get SAP HCM Server Access for hands-on SAP HR practice. Explore Personnel Administration, Organizational Management, Time Management, Payroll, Employee Master Data, PA, OM and SAP HCM functional consultant training."
     );
 
-    // Canonical
-    const canonicalUrl =
-      "https://www.sapserveraccess.site/SAPHCM";
+    setMeta(
+      "robots",
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    );
 
-    let canonical = document.querySelector('link[rel="canonical"]');
+    setMeta(
+      "keywords",
+      "SAP HCM server access, SAP HR server access, SAP HCM practice server, SAP HR practice system, SAP HCM training server, SAP HCM online practice, SAP HCM SAP GUI access, SAP HCM PA OM, SAP HCM payroll practice, SAP HCM time management, SAP HR functional consultant practice, SAP HCM training system, SAP HCM server for students"
+    );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-
-    canonical.setAttribute("href", canonicalUrl);
-
-    // Breadcrumb Schema
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.sapserveraccess.site/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "SAP HCM",
-          item: canonicalUrl,
-        },
-      ],
-    };
-
-    // WebPage Schema
-    const webpageSchema = {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "SAP HCM Server Access",
-      description: description,
-      url: canonicalUrl,
-      inLanguage: "en",
-      isPartOf: {
-        "@type": "WebSite",
-        name: "SAP Server Access",
-        url: "https://www.sapserveraccess.site/",
-      },
-    };
-
-    const breadcrumbScript = document.createElement("script");
-    breadcrumbScript.type = "application/ld+json";
-    breadcrumbScript.textContent =
-      JSON.stringify(breadcrumbSchema);
-
-    const webpageScript = document.createElement("script");
-    webpageScript.type = "application/ld+json";
-    webpageScript.textContent =
-      JSON.stringify(webpageSchema);
-
-    document.head.appendChild(breadcrumbScript);
-    document.head.appendChild(webpageScript);
+    setCanonical(
+      "https://www.sapserveraccess.site/SAPHCM"
+    );
 
     return () => {
-      if (breadcrumbScript.parentNode) {
-        breadcrumbScript.parentNode.removeChild(
-          breadcrumbScript
-        );
-      }
-
-      if (webpageScript.parentNode) {
-        webpageScript.parentNode.removeChild(
-          webpageScript
-        );
-      }
+      document.title = "SAP SERVER ACCESS";
     };
   }, []);
 
+  const whatsappMessage =
+    "Hi, I need SAP HCM Server Access. Please share the available SAP HR practice plans and access details.";
+
+  const whatsappUrl =
+    `https://wa.me/919494673771?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+  /* =========================================================
+     BREADCRUMB SCHEMA
+  ========================================================= */
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.sapserveraccess.site/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "SAP HCM Server Access",
+        item: "https://www.sapserveraccess.site/SAPHCM",
+      },
+    ],
+  };
+
+  /* =========================================================
+     WEBPAGE SCHEMA
+  ========================================================= */
+
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "SAP HCM Server Access | SAP HR Practice & Training System",
+    url: "https://www.sapserveraccess.site/SAPHCM",
+    description:
+      "SAP HCM server access for SAP HR practice, Personnel Administration, Organizational Management, Time Management, Payroll and HR functional consultant learning.",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "SAP SERVER ACCESS",
+      url: "https://www.sapserveraccess.site/",
+    },
+    about: [
+      {
+        "@type": "Thing",
+        name: "SAP Human Capital Management",
+      },
+      {
+        "@type": "Thing",
+        name: "SAP HCM",
+      },
+      {
+        "@type": "Thing",
+        name: "SAP HR",
+      },
+      {
+        "@type": "Thing",
+        name: "Personnel Administration",
+      },
+      {
+        "@type": "Thing",
+        name: "Organizational Management",
+      },
+    ],
+  };
+
+  /* =========================================================
+     FAQ SCHEMA
+  ========================================================= */
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is SAP HCM?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SAP Human Capital Management is an SAP solution used to support HR processes such as employee administration, organizational management, time management and payroll.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What can I practice with SAP HCM server access?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Depending on system configuration, SAP HCM practice can include Personnel Administration, Organizational Management, employee master data, Time Management, payroll concepts and HR business processes.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is SAP HCM also called SAP HR?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SAP HCM is commonly referred to as SAP HR and supports human resources and workforce management processes.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can beginners practice SAP HCM?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Beginners can learn SAP HCM by starting with SAP navigation, HR fundamentals, Personnel Administration, Organizational Management and employee master data concepts.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does SAP HCM include payroll and time management?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SAP HCM includes payroll and time management capabilities depending on the SAP solution, installed components and system configuration.",
+        },
+      },
+    ],
+  };
+
   return (
-    <main className="hcm-page">
+    <main className="abap-page">
 
-      {/* Breadcrumb */}
-      <div className="hcm-breadcrumb">
-        <div className="hcm-container">
-          <a href="/">Home</a>
-          <span>›</span>
-          <span>SAP HCM</span>
+      {/* STRUCTURED DATA */}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(webPageSchema),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+
+      {/* BREADCRUMB */}
+
+      <nav
+        className="abap-breadcrumb"
+        aria-label="Breadcrumb"
+      >
+        <div className="abap-container">
+
+          <a href="/">
+            Home
+          </a>
+
+          <span aria-hidden="true">
+            /
+          </span>
+
+          <span>
+            SAP HCM Server Access
+          </span>
+
         </div>
-      </div>
+      </nav>
 
-      {/* Hero */}
-      <section className="hcm-hero">
-        <div className="hcm-container">
+      {/* HERO SECTION */}
 
-          <span className="hcm-badge">
-            SAP HCM | SAP HR | SERVER ACCESS
+      <section className="abap-hero">
+
+        <div className="abap-container">
+
+          <span className="abap-badge">
+            SAP HCM • SAP HR • HUMAN CAPITAL MANAGEMENT
           </span>
 
           <h1>
-            SAP HCM Server Access for SAP HR Practice and Training
+            SAP HCM Server Access for SAP HR Practice & Training
           </h1>
 
-          <p className="hcm-lead">
-            Practice SAP Human Capital Management with SAP HCM
-            server access. Learn Personnel Administration,
-            Organizational Management, Time Management,
-            Payroll, Personnel Development and other SAP HR
-            processes through practical system experience.
+          <p className="abap-lead">
+            Get SAP HCM server access for hands-on SAP HR practice.
+            Learn Personnel Administration, Organizational Management,
+            Employee Master Data, Time Management, Payroll and core
+            Human Capital Management business processes.
           </p>
 
-          <div className="hcm-buttons">
+          <p>
+            SAP HCM helps organizations manage employee information,
+            organizational structures, workforce administration and
+            important human resource processes.
+          </p>
+
+          <p>
+            Practice SAP HR concepts in an SAP environment and improve
+            your understanding of HR transactions, employee records,
+            organizational structures and functional workflows.
+          </p>
+
+          <p>
+            SAP HCM practice access can be useful for students,
+            beginners, HR professionals and aspiring SAP HCM
+            functional consultants who want to understand SAP
+            Human Resources beyond theoretical learning.
+          </p>
+
+          <div className="abap-buttons">
 
             <a
-              className="hcm-primary-btn"
-              href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20HCM%20Server%20Access"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="abap-primary-btn"
             >
               Get SAP HCM Server Access
             </a>
 
             <a
-              className="hcm-secondary-btn"
-              href="#contact"
+              href="#hcm-topics"
+              className="abap-secondary-btn"
             >
-              Contact Support
+              Explore SAP HCM Topics
             </a>
 
           </div>
 
-          <div className="hcm-hero-points">
-            <span>✓ SAP HCM Practice</span>
-            <span>✓ SAP HR Processes</span>
-            <span>✓ Practical System Access</span>
-            <span>✓ Training Environment</span>
+          <div className="abap-hero-points">
+
+            <span>
+              ✓ SAP HR Practice
+            </span>
+
+            <span>
+              ✓ SAP HCM System
+            </span>
+
+            <span>
+              ✓ PA & OM Concepts
+            </span>
+
+            <span>
+              ✓ HR Functional Learning
+            </span>
+
           </div>
 
         </div>
+
       </section>
 
-      {/* Quick Navigation */}
-      <section className="hcm-section hcm-toc">
-        <div className="hcm-container">
+      {/* QUICK NAVIGATION */}
+
+      <section className="abap-section abap-toc">
+
+        <div className="abap-container">
 
           <h2>
-            SAP HCM Server Access – Quick Navigation
+            Explore SAP HCM Server Access
           </h2>
 
-          <div className="hcm-toc-grid">
+          <div className="abap-toc-grid">
 
             <a href="#what-is-hcm">
               What is SAP HCM?
             </a>
 
-            <a href="#why-practice">
+            <a href="#hcm-practice">
               Why Practice SAP HCM?
             </a>
 
-            <a href="#pa">
+            <a href="#hcm-topics">
+              SAP HCM Practice Topics
+            </a>
+
+            <a href="#hcm-pa">
               Personnel Administration
             </a>
 
-            <a href="#om">
+            <a href="#hcm-om">
               Organizational Management
             </a>
 
-            <a href="#tm">
+            <a href="#hcm-time">
               Time Management
             </a>
 
-            <a href="#payroll">
-              SAP Payroll
+            <a href="#hcm-payroll">
+              SAP HCM Payroll
             </a>
 
-            <a href="#integration">
-              SAP HCM Integration
+            <a href="#hcm-access">
+              SAP HCM Server Access
             </a>
 
-            <a href="#server-access">
-              Server Access
+            <a href="#hcm-learning">
+              SAP HCM Learning Path
             </a>
 
-            <a href="#learning-path">
-              Learning Path
+            <a href="#hcm-career">
+              SAP HCM Career Skills
             </a>
 
-            <a href="#faq">
-              FAQ
+            <a href="#related-sap">
+              Related SAP Modules
+            </a>
+
+            <a href="#hcm-faq">
+              Frequently Asked Questions
             </a>
 
           </div>
 
         </div>
+
       </section>
 
-      {/* What is SAP HCM */}
+      {/* WHAT IS SAP HCM */}
+
       <section
-        className="hcm-section"
+        className="abap-section"
         id="what-is-hcm"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            What is SAP HCM?
+            What Is SAP Human Capital Management (SAP HCM)?
           </h2>
 
           <p>
-            SAP HCM, or SAP Human Capital Management,
-            is an SAP solution used to manage important
-            human resources and employee-related processes.
+            SAP Human Capital Management, commonly known as SAP HCM
+            or SAP HR, is an SAP solution used to support human
+            resource management and employee administration.
           </p>
 
           <p>
-            SAP HCM covers areas such as employee master
-            data, organizational structures, personnel
-            administration, time management, payroll and
-            personnel development.
+            Organizations use HR systems to maintain employee
+            information, manage organizational structures, administer
+            workforce activities and support important HR operations.
           </p>
 
           <p>
-            Practicing these processes in an SAP system
-            helps learners understand how HR information
-            is maintained and processed inside SAP.
+            SAP HCM provides functionality for Personnel Administration,
+            Organizational Management, Time Management and Payroll,
+            depending on the solution configuration.
           </p>
 
-          <div className="hcm-grid">
+          <p>
+            SAP HCM functional consultants work with HR business
+            requirements, system configuration, employee data,
+            organizational structures and HR process implementation.
+          </p>
 
-            <article className="hcm-card">
-              <h3>Personnel Administration</h3>
+          <p>
+            Learning SAP HCM can help students and professionals
+            understand how enterprise software supports human
+            resources and workforce administration.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* WHY PRACTICE */}
+
+      <section
+        className="abap-section abap-light"
+        id="hcm-practice"
+      >
+
+        <div className="abap-container">
+
+          <h2>
+            Why Practice SAP HCM in an SAP System?
+          </h2>
+
+          <p>
+            Learning SAP HCM through videos and theoretical
+            explanations provides a foundation, but practical
+            system exposure helps learners understand how HR
+            transactions and employee processes work.
+          </p>
+
+          <p>
+            A practice environment allows learners to explore
+            SAP navigation, HR data structures, employee
+            administration and organizational management
+            workflows.
+          </p>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+
+              <h3>
+                SAP HR Transaction Practice
+              </h3>
+
               <p>
-                Manage employee-related information,
-                personnel actions and HR master data.
+                Become familiar with SAP HR transactions,
+                navigation and common employee administration
+                activities.
               </p>
+
             </article>
 
-            <article className="hcm-card">
-              <h3>Organizational Management</h3>
+            <article className="abap-card">
+
+              <h3>
+                Employee Master Data
+              </h3>
+
               <p>
-                Understand organizational structures,
-                positions, jobs, departments and relationships.
+                Understand employee information, personnel
+                records, infotypes and HR data maintenance
+                concepts.
               </p>
+
             </article>
 
-            <article className="hcm-card">
-              <h3>Time Management</h3>
+            <article className="abap-card">
+
+              <h3>
+                Organizational Structure
+              </h3>
+
               <p>
-                Learn concepts related to employee attendance,
-                working time and absence management.
+                Learn organizational units, positions,
+                jobs and relationships within an enterprise
+                HR structure.
               </p>
+
             </article>
 
-            <article className="hcm-card">
-              <h3>Payroll</h3>
+            <article className="abap-card">
+
+              <h3>
+                Functional Consultant Practice
+              </h3>
+
               <p>
-                Understand fundamental SAP payroll processes
-                and employee payroll-related information.
+                Explore HR business processes and develop
+                practical familiarity with SAP HCM
+                functional concepts.
               </p>
+
             </article>
 
           </div>
 
         </div>
+
       </section>
 
-      {/* Why Practice */}
+      {/* SAP HCM TOPICS */}
+
       <section
-        className="hcm-section hcm-light"
-        id="why-practice"
+        className="abap-section"
+        id="hcm-topics"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            Why Practice SAP HCM on an SAP System?
+            SAP HCM Topics You Can Practice
           </h2>
 
           <p>
-            SAP HCM is a process-oriented module. Practical
-            system experience can help learners understand
-            how employee and organizational information is
-            maintained and processed.
+            SAP HCM covers several important HR business
+            processes. A suitable practice environment
+            helps learners understand the relationship
+            between employee data, organizational structures
+            and HR operations.
           </p>
 
-          <ul className="hcm-feature-list">
+          <div className="abap-grid">
 
-            <li>
-              Practice SAP HCM transactions in an SAP environment.
-            </li>
+            <article className="abap-card">
+              <h3>SAP HCM Fundamentals</h3>
+              <p>
+                Learn SAP HR terminology, application
+                navigation, enterprise HR processes
+                and system fundamentals.
+              </p>
+            </article>
 
-            <li>
-              Understand employee master data and personnel actions.
-            </li>
+            <article className="abap-card">
+              <h3>Personnel Administration (PA)</h3>
+              <p>
+                Understand employee administration,
+                personnel records, employee hiring,
+                organizational assignment and HR data.
+              </p>
+            </article>
 
-            <li>
-              Learn organizational structures and relationships.
-            </li>
+            <article className="abap-card">
+              <h3>Organizational Management (OM)</h3>
+              <p>
+                Explore organizational units, positions,
+                jobs, reporting relationships and
+                enterprise organizational structures.
+              </p>
+            </article>
 
-            <li>
-              Explore time management concepts.
-            </li>
-
-            <li>
-              Understand basic SAP payroll processes.
-            </li>
-
-            <li>
-              Learn integration between SAP HCM and other modules.
-            </li>
-
-            <li>
-              Build practical confidence for SAP HR interviews.
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-      {/* Personnel Administration */}
-      <section
-        className="hcm-section"
-        id="pa"
-      >
-        <div className="hcm-container">
-
-          <h2>
-            SAP HCM Personnel Administration
-          </h2>
-
-          <p>
-            Personnel Administration is an important area
-            of SAP HCM that deals with employee-related
-            information and personnel processes.
-          </p>
-
-          <div className="hcm-grid">
-
-            <article className="hcm-card">
+            <article className="abap-card">
               <h3>Employee Master Data</h3>
               <p>
-                Understand how employee-related information
-                is maintained within SAP HCM.
+                Learn the fundamentals of employee
+                master records, HR infotypes and
+                employee data maintenance.
               </p>
             </article>
 
-            <article className="hcm-card">
+            <article className="abap-card">
+              <h3>SAP HCM Time Management</h3>
+              <p>
+                Understand working time, attendance,
+                absence management, time evaluation
+                and HR time-related processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP HCM Payroll</h3>
+              <p>
+                Learn payroll concepts, employee
+                remuneration, payroll processing
+                and payroll-related HR activities.
+              </p>
+            </article>
+
+            <article className="abap-card">
               <h3>Personnel Actions</h3>
               <p>
-                Learn concepts related to employee hiring,
-                organizational changes and other personnel actions.
+                Explore employee hiring, transfers,
+                promotions, organizational changes
+                and other personnel actions.
               </p>
             </article>
 
-            <article className="hcm-card">
-              <h3>Infotypes</h3>
+            <article className="abap-card">
+              <h3>HR Infotypes</h3>
               <p>
-                Understand the role of infotypes in storing
-                employee-related information.
+                Understand the role of infotypes
+                in storing and maintaining employee
+                and organizational HR information.
               </p>
             </article>
 
-            <article className="hcm-card">
-              <h3>Employee Administration</h3>
+            <article className="abap-card">
+              <h3>Recruitment Concepts</h3>
               <p>
-                Practice fundamental employee administration
-                processes in the SAP HCM environment.
+                Learn traditional SAP HCM recruitment
+                concepts and their relationship to
+                enterprise HR processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Compensation Management</h3>
+              <p>
+                Explore compensation administration,
+                remuneration concepts and employee
+                compensation processes.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>HR Reporting</h3>
+              <p>
+                Understand employee reporting,
+                HR information analysis and
+                organizational data reporting.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>SAP HCM Integration</h3>
+              <p>
+                Learn integration concepts connecting
+                SAP HCM with other enterprise
+                applications and business processes.
               </p>
             </article>
 
           </div>
 
         </div>
+
       </section>
 
-      {/* Organizational Management */}
+      {/* PERSONNEL ADMINISTRATION */}
+
       <section
-        className="hcm-section hcm-light"
-        id="om"
+        className="abap-section abap-light"
+        id="hcm-pa"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            SAP HCM Organizational Management
+            SAP HCM Personnel Administration (PA)
           </h2>
 
           <p>
-            Organizational Management helps represent the
-            organizational structure of an enterprise in SAP.
-          </p>
-
-          <div className="hcm-grid">
-
-            <article className="hcm-card">
-              <h3>Organizational Units</h3>
-              <p>
-                Learn how departments and organizational
-                units can be represented in SAP.
-              </p>
-            </article>
-
-            <article className="hcm-card">
-              <h3>Positions</h3>
-              <p>
-                Understand positions and their relationships
-                within an organizational structure.
-              </p>
-            </article>
-
-            <article className="hcm-card">
-              <h3>Jobs</h3>
-              <p>
-                Learn the concept of jobs and their relationship
-                with organizational positions.
-              </p>
-            </article>
-
-            <article className="hcm-card">
-              <h3>Reporting Relationships</h3>
-              <p>
-                Understand organizational relationships and
-                reporting structures.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Time Management */}
-      <section
-        className="hcm-section"
-        id="tm"
-      >
-        <div className="hcm-container">
-
-          <h2>
-            SAP HCM Time Management
-          </h2>
-
-          <p>
-            SAP HCM Time Management deals with employee
-            working-time information, attendance and absence
+            Personnel Administration is a core component
+            of SAP HCM that supports employee information
+            management and personnel-related business
             processes.
           </p>
 
-          <ul className="hcm-feature-list">
+          <p>
+            PA helps organizations maintain employee
+            master data, employment details, personnel
+            actions and organizational assignments.
+          </p>
 
-            <li>Employee working time</li>
-            <li>Attendance concepts</li>
-            <li>Absence management</li>
-            <li>Time-related employee information</li>
-            <li>Integration with payroll</li>
+          <p>
+            SAP HCM learners should understand employee
+            records, infotypes, personnel administration
+            processes and how employee information
+            is maintained in the SAP system.
+          </p>
+
+          <h3>
+            Important SAP HCM PA Learning Areas
+          </h3>
+
+          <ul className="abap-feature-list">
+
+            <li>
+              Employee master data
+            </li>
+
+            <li>
+              Personnel number concepts
+            </li>
+
+            <li>
+              Employee hiring process
+            </li>
+
+            <li>
+              Personnel actions
+            </li>
+
+            <li>
+              Employee organizational assignment
+            </li>
+
+            <li>
+              HR infotypes
+            </li>
+
+            <li>
+              Employee data maintenance
+            </li>
+
+            <li>
+              Personnel administration workflows
+            </li>
 
           </ul>
 
         </div>
+
       </section>
 
-      {/* Payroll */}
+      {/* ORGANIZATIONAL MANAGEMENT */}
+
       <section
-        className="hcm-section hcm-light"
-        id="payroll"
+        className="abap-section"
+        id="hcm-om"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            SAP HCM Payroll
+            SAP HCM Organizational Management (OM)
           </h2>
 
           <p>
-            SAP HCM Payroll supports payroll-related
-            processing and calculations based on employee
-            and organizational information.
+            SAP HCM Organizational Management supports
+            the creation and maintenance of enterprise
+            organizational structures.
           </p>
 
-          <div className="hcm-grid">
+          <p>
+            Organizational structures help businesses
+            represent departments, reporting relationships,
+            jobs and employee positions within the
+            organization.
+          </p>
 
-            <article className="hcm-card">
-              <h3>Payroll Processing</h3>
+          <p>
+            Understanding OM is important for SAP HCM
+            consultants because organizational structures
+            are closely connected with employee
+            administration and HR business processes.
+          </p>
+
+          <h3>
+            SAP HCM OM Practice Concepts
+          </h3>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+              <h3>Organizational Units</h3>
               <p>
-                Understand the basic concepts involved in
-                employee payroll processing.
+                Understand departments, divisions
+                and the hierarchical structure
+                of an enterprise.
               </p>
             </article>
 
-            <article className="hcm-card">
+            <article className="abap-card">
+              <h3>Positions</h3>
+              <p>
+                Learn how positions represent
+                roles and assignments within
+                an organizational structure.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Jobs</h3>
+              <p>
+                Explore job concepts, job
+                classifications and their
+                relationship with positions.
+              </p>
+            </article>
+
+            <article className="abap-card">
+              <h3>Reporting Relationships</h3>
+              <p>
+                Understand organizational
+                hierarchies and relationships
+                between employees and departments.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* TIME MANAGEMENT */}
+
+      <section
+        className="abap-section abap-light"
+        id="hcm-time"
+      >
+
+        <div className="abap-container">
+
+          <h2>
+            SAP HCM Time Management Practice
+          </h2>
+
+          <p>
+            SAP HCM Time Management supports employee
+            working time and attendance-related
+            processes.
+          </p>
+
+          <p>
+            Organizations use time management processes
+            to maintain working schedules, employee
+            attendance, absences and time-related
+            information used by HR and payroll operations.
+          </p>
+
+          <h3>
+            Time Management Learning Areas
+          </h3>
+
+          <ul className="abap-feature-list">
+
+            <li>
+              Employee working time concepts
+            </li>
+
+            <li>
+              Work schedules
+            </li>
+
+            <li>
+              Attendance management
+            </li>
+
+            <li>
+              Absence management
+            </li>
+
+            <li>
+              Time recording concepts
+            </li>
+
+            <li>
+              Time evaluation fundamentals
+            </li>
+
+            <li>
+              Time-related employee data
+            </li>
+
+            <li>
+              Payroll integration concepts
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+      {/* PAYROLL */}
+
+      <section
+        className="abap-section"
+        id="hcm-payroll"
+      >
+
+        <div className="abap-container">
+
+          <h2>
+            SAP HCM Payroll Practice & Learning
+          </h2>
+
+          <p>
+            SAP HCM Payroll supports employee payroll
+            and remuneration-related business processes.
+            Payroll processing uses employee information,
+            working time data and configured payroll
+            rules to calculate employee payments.
+          </p>
+
+          <p>
+            SAP payroll learning involves understanding
+            payroll concepts, employee remuneration,
+            payroll processing steps and the relationship
+            between payroll and HR master data.
+          </p>
+
+          <h3>
+            SAP HCM Payroll Concepts
+          </h3>
+
+          <div className="abap-grid">
+
+            <article className="abap-card">
+              <h3>Payroll Fundamentals</h3>
+              <p>
+                Understand payroll processing,
+                employee remuneration and
+                payroll-related HR concepts.
+              </p>
+            </article>
+
+            <article className="abap-card">
               <h3>Payroll Data</h3>
               <p>
-                Learn how employee and time-related data can
+                Learn how employee master data
+                and time-related information
                 contribute to payroll processing.
               </p>
             </article>
 
-            <article className="hcm-card">
-              <h3>Payroll Results</h3>
+            <article className="abap-card">
+              <h3>Payroll Processing</h3>
               <p>
-                Understand the concept of payroll results
-                and payroll-related information.
+                Explore payroll run concepts,
+                processing steps and payroll
+                status monitoring.
               </p>
             </article>
 
-            <article className="hcm-card">
-              <h3>Integration</h3>
+            <article className="abap-card">
+              <h3>Payroll Integration</h3>
               <p>
-                Explore the relationship between payroll,
-                time management and financial accounting.
-              </p>
-            </article>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* HCM Integration */}
-      <section
-        className="hcm-section"
-        id="integration"
-      >
-        <div className="hcm-container">
-
-          <h2>
-            SAP HCM Integration with Other SAP Modules
-          </h2>
-
-          <p>
-            SAP HCM can integrate with other SAP applications
-            to support complete business processes.
-          </p>
-
-          <div className="hcm-grid">
-
-            <article className="hcm-card">
-              <h3>HCM + SAP FI</h3>
-              <p>
-                Payroll-related financial information can
-                integrate with SAP Financial Accounting.
-              </p>
-            </article>
-
-            <article className="hcm-card">
-              <h3>HCM + SAP CO</h3>
-              <p>
-                Employee and payroll-related costs can
-                interact with controlling processes.
-              </p>
-            </article>
-
-            <article className="hcm-card">
-              <h3>HCM + SAP ABAP</h3>
-              <p>
-                ABAP developers can create reports,
-                enhancements and integrations for HR processes.
-              </p>
-            </article>
-
-            <article className="hcm-card">
-              <h3>HCM + SAP BASIS</h3>
-              <p>
-                SAP Basis supports the technical environment
-                in which SAP HCM systems operate.
+                Understand the relationship
+                between HR administration,
+                time management and payroll.
               </p>
             </article>
 
           </div>
 
         </div>
+
       </section>
 
-      {/* Server Access */}
+      {/* SERVER ACCESS */}
+
       <section
-        className="hcm-section hcm-light"
-        id="server-access"
+        className="abap-section abap-light"
+        id="hcm-access"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            SAP HCM Server Access
+            SAP HCM Server Access for Hands-On SAP HR Practice
           </h2>
 
           <p>
-            SAP HCM server access can provide learners with
-            an opportunity to practice HR processes directly
-            in an SAP environment.
+            SAP HCM server access provides an opportunity
+            to explore SAP HR functionality and practice
+            human resource management concepts in an
+            SAP environment.
           </p>
 
-          <div className="hcm-access-grid">
+          <p>
+            SAP HCM practice can help learners understand
+            employee administration, HR transactions,
+            organizational structures and system workflows.
+          </p>
+
+          <div className="abap-access-grid">
 
             <div>
 
               <h3>
-                Suitable For
+                SAP HCM Practice Environment
               </h3>
 
-              <ul className="hcm-feature-list">
+              <ul>
 
-                <li>SAP HCM beginners</li>
-                <li>SAP HR students</li>
-                <li>Fresh graduates</li>
-                <li>SAP HR consultants</li>
-                <li>Interview preparation</li>
-                <li>Practical SAP training</li>
+                <li>
+                  SAP HCM system access
+                </li>
+
+                <li>
+                  SAP HR navigation
+                </li>
+
+                <li>
+                  Personnel Administration practice
+                </li>
+
+                <li>
+                  Organizational Management concepts
+                </li>
+
+                <li>
+                  Employee master data exploration
+                </li>
+
+                <li>
+                  HR transaction practice
+                </li>
 
               </ul>
 
@@ -643,356 +1021,579 @@ const SAPHCM = () => {
             <div>
 
               <h3>
-                Practice Environment
+                SAP HR Learning Areas
               </h3>
 
-              <p>
-                Contact support to learn about currently
-                available SAP HCM systems, access duration,
-                connection requirements and practice options.
-              </p>
+              <ul>
 
-              <div className="hcm-note">
-                <strong>Important:</strong>{" "}
-                Available SAP systems, access duration and
-                specific functionality may vary. Confirm
-                current availability before requesting access.
-              </div>
+                <li>
+                  PA and OM concepts
+                </li>
+
+                <li>
+                  Employee data management
+                </li>
+
+                <li>
+                  Time Management
+                </li>
+
+                <li>
+                  Payroll fundamentals
+                </li>
+
+                <li>
+                  HR reporting concepts
+                </li>
+
+                <li>
+                  SAP HCM functional processes
+                </li>
+
+              </ul>
 
             </div>
 
           </div>
 
+          <div className="abap-note">
+
+            <strong>
+              Important:
+            </strong>{" "}
+            The availability of specific SAP HCM components,
+            payroll functionality, transactions and configuration
+            activities depends on the SAP system version,
+            configuration and access permissions.
+
+          </div>
+
         </div>
+
       </section>
 
-      {/* Connection Guide */}
+      {/* CONNECTION GUIDE */}
+
       <section
-        className="hcm-section"
-        id="connection-guide"
+        className="abap-section"
+        id="hcm-connection"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            How to Connect to SAP HCM Server
+            How to Connect to an SAP HCM Practice System
           </h2>
 
-          <div className="hcm-steps">
+          <p>
+            After receiving SAP HCM connection information
+            and login credentials, a typical SAP GUI
+            connection process includes the following steps.
+          </p>
 
-            <div>
-              <span>1</span>
+          <ol className="abap-steps">
 
-              <h3>
-                Request Access
-              </h3>
+            <li>
+              Install a compatible SAP GUI client.
+            </li>
 
-              <p>
-                Contact support and mention that you need
-                SAP HCM server access.
-              </p>
-            </div>
+            <li>
+              Open SAP Logon.
+            </li>
 
-            <div>
-              <span>2</span>
+            <li>
+              Create a new SAP system connection.
+            </li>
 
-              <h3>
-                Receive Details
-              </h3>
+            <li>
+              Enter the supplied SAP application server details.
+            </li>
 
-              <p>
-                Receive the required SAP system connection
-                information and access instructions.
-              </p>
-            </div>
+            <li>
+              Enter the SAP system number.
+            </li>
 
-            <div>
-              <span>3</span>
+            <li>
+              Save the connection configuration.
+            </li>
 
-              <h3>
-                Configure SAP GUI
-              </h3>
+            <li>
+              Open the SAP system connection.
+            </li>
 
-              <p>
-                Configure your SAP GUI according to the
-                provided connection instructions.
-              </p>
-            </div>
+            <li>
+              Enter your assigned client, username and password.
+            </li>
 
-            <div>
-              <span>4</span>
+            <li>
+              Start exploring SAP HCM functionality.
+            </li>
 
-              <h3>
-                Start Practicing
-              </h3>
+          </ol>
 
-              <p>
-                Log in to the SAP system and begin practicing
-                your HCM learning topics.
-              </p>
-            </div>
-
-          </div>
+          <p>
+            Connection parameters vary by SAP system.
+            Use the server address, system number,
+            client and credentials supplied for
+            your particular environment.
+          </p>
 
         </div>
+
       </section>
 
-      {/* Learning Path */}
+      {/* LEARNING PATH */}
+
       <section
-        className="hcm-section hcm-light"
-        id="learning-path"
+        className="abap-section abap-light"
+        id="hcm-learning"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
             SAP HCM Learning Path for Beginners
           </h2>
 
-          <div className="hcm-learning-path">
+          <p>
+            Beginners should learn SAP HR fundamentals
+            and employee administration before progressing
+            to advanced configuration and implementation.
+          </p>
+
+          <div className="abap-learning-path">
 
             <div>
-              <strong>Step 1</strong>
+
+              <span>
+                01
+              </span>
+
+              <h3>
+                SAP Fundamentals
+              </h3>
+
               <p>
-                Learn basic SAP navigation and ERP concepts.
+                Learn SAP navigation, enterprise
+                software basics and HR business
+                process terminology.
               </p>
+
             </div>
 
             <div>
-              <strong>Step 2</strong>
+
+              <span>
+                02
+              </span>
+
+              <h3>
+                SAP HCM Overview
+              </h3>
+
               <p>
-                Understand SAP HCM organizational structures.
+                Understand SAP HR architecture,
+                employee administration and
+                core HCM components.
               </p>
+
             </div>
 
             <div>
-              <strong>Step 3</strong>
+
+              <span>
+                03
+              </span>
+
+              <h3>
+                Personnel Administration
+              </h3>
+
               <p>
-                Study Personnel Administration.
+                Learn employee master data,
+                personnel actions and
+                HR infotype concepts.
               </p>
+
             </div>
 
             <div>
-              <strong>Step 4</strong>
+
+              <span>
+                04
+              </span>
+
+              <h3>
+                Organizational Management
+              </h3>
+
               <p>
-                Learn Organizational Management.
+                Explore organizational units,
+                positions, jobs and
+                reporting relationships.
               </p>
+
             </div>
 
             <div>
-              <strong>Step 5</strong>
+
+              <span>
+                05
+              </span>
+
+              <h3>
+                Time Management & Payroll
+              </h3>
+
               <p>
-                Study Time Management.
+                Understand working time,
+                attendance, payroll
+                and HR operations.
               </p>
+
             </div>
 
             <div>
-              <strong>Step 6</strong>
-              <p>
-                Learn SAP HCM Payroll concepts.
-              </p>
-            </div>
 
-            <div>
-              <strong>Step 7</strong>
-              <p>
-                Practice HCM processes in an SAP system.
-              </p>
-            </div>
+              <span>
+                06
+              </span>
 
-            <div>
-              <strong>Step 8</strong>
+              <h3>
+                SAP HCM Functional Practice
+              </h3>
+
               <p>
-                Prepare practical scenarios and interview questions.
+                Progress to HR configuration
+                concepts, business scenarios
+                and functional consultant skills.
               </p>
+
             </div>
 
           </div>
 
         </div>
+
       </section>
 
-      {/* Who Can Use */}
-      <section className="hcm-section">
+      {/* CAREER */}
 
-        <div className="hcm-container">
+      <section
+        className="abap-section"
+        id="hcm-career"
+      >
+
+        <div className="abap-container">
 
           <h2>
-            Who Can Use SAP HCM Server Access?
+            SAP HCM Skills for Functional Consultant Careers
           </h2>
 
           <p>
-            SAP HCM server access can be useful for students,
-            freshers, HR professionals, SAP HCM learners and
-            consultants who want practical system experience.
+            SAP HCM knowledge can be useful for professionals
+            working in enterprise HR, employee administration,
+            payroll operations and SAP implementation projects.
           </p>
 
-          <ul className="hcm-feature-list">
+          <div className="abap-grid">
 
-            <li>SAP HCM students</li>
-            <li>SAP HR beginners</li>
-            <li>Fresh graduates</li>
-            <li>HR professionals learning SAP</li>
-            <li>SAP HCM consultants</li>
-            <li>Interview preparation</li>
+            <article className="abap-card">
 
-          </ul>
+              <h3>
+                SAP HCM Functional Consultant
+              </h3>
+
+              <p>
+                Learn HR business requirements,
+                SAP HCM functionality and
+                configuration concepts.
+              </p>
+
+            </article>
+
+            <article className="abap-card">
+
+              <h3>
+                SAP HR Support Consultant
+              </h3>
+
+              <p>
+                Understand employee administration,
+                HR transactions and
+                SAP HR support processes.
+              </p>
+
+            </article>
+
+            <article className="abap-card">
+
+              <h3>
+                SAP HCM Payroll Consultant
+              </h3>
+
+              <p>
+                Develop knowledge of payroll,
+                employee remuneration and
+                HR payroll processes.
+              </p>
+
+            </article>
+
+            <article className="abap-card">
+
+              <h3>
+                HR Systems Analyst
+              </h3>
+
+              <p>
+                Understand HR data, organizational
+                structures, enterprise systems
+                and employee management workflows.
+              </p>
+
+            </article>
+
+          </div>
 
         </div>
 
       </section>
 
-      {/* Internal Links */}
+      {/* RELATED MODULES */}
+
       <section
-        className="hcm-section hcm-light"
-        id="other-modules"
+        className="abap-section abap-light"
+        id="related-sap"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            Explore Other SAP Server Access Options
+            Explore Other SAP Server Access Modules
           </h2>
 
           <p>
-            Explore other SAP functional and technical modules
-            available for learning and practical system access.
+            SAP HCM is connected with several enterprise
+            business processes. Explore additional SAP
+            modules to develop broader functional and
+            technical SAP knowledge.
           </p>
 
-          <div className="hcm-links">
+          <div className="abap-links">
 
             <a href="/SAPABAP">
               SAP ABAP Server Access
             </a>
 
-            <a href="/SAPFI">
-              SAP FICO Server Access
+            <a href="/SAPGTS">
+              SAP GTS Server Access
             </a>
 
             <a href="/SAPMM">
               SAP MM Server Access
             </a>
 
+            <a href="/SAPPP">
+              SAP PP Server Access
+            </a>
+
+            <a href="/SAPPM">
+              SAP PM Server Access
+            </a>
+
+            <a href="/SAPQM">
+              SAP QM Server Access
+            </a>
+
             <a href="/SAPSD">
               SAP SD Server Access
             </a>
 
-            <a href="/SAPBASIS">
-              SAP BASIS Server Access
+            <a href="/SAPPS">
+              SAP PS Server Access
             </a>
 
-            <a href="/SAPBW4HANA">
-              SAP BW/4HANA Server Access
-            </a>
-
-            <a href="/SAPSUCCESSFACTORS">
+            <a href="/SAPSuccessFactors">
               SAP SuccessFactors Server Access
             </a>
 
+            <a href="/SAPTM">
+              SAP TM Server Access
+            </a>
+
           </div>
 
         </div>
+
       </section>
 
       {/* FAQ */}
+
       <section
-        className="hcm-section"
-        id="faq"
+        className="abap-section abap-light"
+        id="hcm-faq"
       >
-        <div className="hcm-container">
+
+        <div className="abap-container">
 
           <h2>
-            SAP HCM Server Access FAQ
+            Frequently Asked Questions About SAP HCM Server Access
           </h2>
 
-          <div className="hcm-faq">
+          <div className="abap-faq">
 
-            <details>
-              <summary>
-                What is SAP HCM server access?
-              </summary>
+            <article>
 
-              <p>
-                SAP HCM server access provides an SAP
-                environment where learners can practice
-                SAP Human Capital Management processes.
-              </p>
-            </details>
-
-            <details>
-              <summary>
-                Can beginners practice SAP HCM?
-              </summary>
+              <h3>
+                What is SAP HCM?
+              </h3>
 
               <p>
-                Yes. Beginners can practice SAP HCM while
-                learning the underlying HR concepts and
-                SAP navigation.
+                SAP Human Capital Management is an SAP solution
+                used to manage employee administration,
+                organizational structures, workforce
+                management and HR business processes.
               </p>
-            </details>
 
-            <details>
-              <summary>
-                What SAP HCM topics can I practice?
-              </summary>
+            </article>
+
+            <article>
+
+              <h3>
+                Is SAP HCM also called SAP HR?
+              </h3>
 
               <p>
-                Topics may include Personnel Administration,
-                Organizational Management, Time Management,
-                Payroll and related HR processes depending
-                on the available system.
+                Yes. SAP HCM is commonly referred to as SAP HR
+                and supports human resource management
+                and employee administration processes.
               </p>
-            </details>
 
-            <details>
-              <summary>
-                Is SAP HCM useful for freshers?
-              </summary>
+            </article>
+
+            <article>
+
+              <h3>
+                What can I practice with SAP HCM server access?
+              </h3>
 
               <p>
-                SAP HCM can be a useful specialization for
-                learners interested in HR processes, enterprise
-                software and SAP consulting.
+                Depending on system configuration, learners
+                can explore Personnel Administration,
+                Organizational Management, employee master
+                data, Time Management and payroll concepts.
               </p>
-            </details>
 
-            <details>
-              <summary>
-                Can I practice SAP Payroll?
-              </summary>
+            </article>
+
+            <article>
+
+              <h3>
+                What are PA and OM in SAP HCM?
+              </h3>
 
               <p>
-                Payroll practice depends on the functionality
-                available in the particular SAP HCM system.
-                Contact support to confirm current availability.
+                PA stands for Personnel Administration
+                and supports employee information management.
+                OM stands for Organizational Management
+                and supports organizational structures,
+                positions, jobs and relationships.
               </p>
-            </details>
 
-            <details>
-              <summary>
-                How can I request SAP HCM server access?
-              </summary>
+            </article>
+
+            <article>
+
+              <h3>
+                Can beginners learn SAP HCM?
+              </h3>
 
               <p>
-                Contact us through WhatsApp and mention that
-                you need SAP HCM server access. Support can
-                provide information about available systems
-                and access options.
+                Yes. Beginners can start with SAP navigation,
+                HR fundamentals, employee master data,
+                Personnel Administration and
+                Organizational Management.
               </p>
-            </details>
+
+            </article>
+
+            <article>
+
+              <h3>
+                Does SAP HCM include Payroll?
+              </h3>
+
+              <p>
+                SAP HCM includes payroll-related
+                capabilities depending on the SAP
+                solution and system configuration.
+              </p>
+
+            </article>
+
+            <article>
+
+              <h3>
+                Does SAP HCM include Time Management?
+              </h3>
+
+              <p>
+                SAP HCM supports time management
+                processes such as working time,
+                attendance and absence management,
+                depending on system configuration.
+              </p>
+
+            </article>
+
+            <article>
+
+              <h3>
+                Who can use SAP HCM practice access?
+              </h3>
+
+              <p>
+                SAP HR students, functional consultants,
+                HR professionals and learners who want
+                practical SAP HCM system exposure
+                can benefit from practice access.
+              </p>
+
+            </article>
+
+            <article>
+
+              <h3>
+                How do I get SAP HCM server access?
+              </h3>
+
+              <p>
+                Contact our team through WhatsApp
+                to enquire about SAP HCM practice
+                access, system availability and
+                available access plans.
+              </p>
+
+            </article>
 
           </div>
 
         </div>
+
       </section>
 
-      {/* Contact */}
+      {/* FINAL CTA */}
+
       <section
-        className="hcm-contact"
+        className="abap-contact"
         id="hcm-contact"
       >
 
-        <div className="hcm-container">
+        <div className="abap-container">
 
-          <span className="hcm-badge">
-            SAP HCM PRACTICE ACCESS
+          <span className="abap-badge">
+            SAP HCM • SAP HR • PRACTICE ACCESS
           </span>
 
           <h2>
@@ -1000,23 +1601,24 @@ const SAPHCM = () => {
           </h2>
 
           <p>
-            Contact us for SAP HCM practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Contact us for SAP HCM practice access,
+            SAP HR system information, employee
+            administration practice and available
+            access plans.
           </p>
 
-          <div className="hcm-contact-buttons">
+          <div className="abap-contact-buttons">
 
             <a
-              href={whatsapplink}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp US : 9494673771
+              WhatsApp Us: 9494673771
             </a>
 
             <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+              Mail Us: erpserveraccess@gmail.com
             </a>
 
           </div>

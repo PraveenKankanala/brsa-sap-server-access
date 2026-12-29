@@ -4,10 +4,10 @@ import "./SAPCO.css";
 const SAPCO = () => {
   useEffect(() => {
     document.title =
-      "SAP CO Server Access | SAP Controlling Practice System";
+      "SAP CO Server Access | Controlling & Management Accounting Practice System";
 
     const metaDescription =
-      "SAP CO server access for hands-on practice and training. Learn SAP Controlling, cost center accounting, profit center accounting, internal orders, product costing, CO-PA, allocations, planning and FI integration.";
+      "SAP CO server access for hands-on practice and training. Learn SAP Controlling, cost center accounting, profit center accounting, internal orders, product costing, profitability analysis, cost elements and SAP S/4HANA integration.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -29,7 +29,12 @@ const SAPCO = () => {
 
     robots.setAttribute("content", "index, follow");
 
-    let canonical = document.querySelector('link[rel="canonical"]');
+    const canonicalUrl =
+      "https://www.sapserveraccess.site/SAPCO";
+
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
 
     if (!canonical) {
       canonical = document.createElement("link");
@@ -37,52 +42,62 @@ const SAPCO = () => {
       document.head.appendChild(canonical);
     }
 
-    canonical.href = "https://www.sapserveraccess.site/SAPCO";
+    canonical.href = canonicalUrl;
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.sapserveraccess.site/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "SAP CO",
+          item: canonicalUrl,
+        },
+      ],
+    };
+
+    const webpageSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "SAP CO Server Access",
+      description: metaDescription,
+      url: canonicalUrl,
+    };
+
+    const addSchema = (id, data) => {
+      let script = document.getElementById(id);
+
+      if (!script) {
+        script = document.createElement("script");
+        script.id = id;
+        script.type = "application/ld+json";
+        document.head.appendChild(script);
+      }
+
+      script.textContent = JSON.stringify(data);
+    };
+
+    addSchema("sapco-breadcrumb-schema", breadcrumbSchema);
+    addSchema("sapco-webpage-schema", webpageSchema);
+
+    return () => {
+      document.getElementById("sapco-breadcrumb-schema")?.remove();
+      document.getElementById("sapco-webpage-schema")?.remove();
+    };
   }, []);
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://www.sapserveraccess.site/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "SAP CO",
-        item: "https://www.sapserveraccess.site/SAPCO",
-      },
-    ],
-  };
-
-  const webPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "SAP CO Server Access",
-    url: "https://www.sapserveraccess.site/SAPCO",
-    description:
-      "SAP Controlling server access and practice system for cost accounting, management accounting and profitability analysis.",
-  };
+  const whatsappLink =
+    "https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20Ariba%20Server%20Access";
 
   return (
     <div className="co-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(webPageSchema),
-        }}
-      />
 
       {/* Breadcrumb */}
       <div className="co-breadcrumb">
@@ -93,710 +108,823 @@ const SAPCO = () => {
 
       {/* Hero */}
       <section className="co-hero">
+
         <div className="co-badge">
-          SAP CO | CONTROLLING | MANAGEMENT ACCOUNTING | SERVER ACCESS
+          SAP CO | CONTROLLING | COST ACCOUNTING | SERVER ACCESS
         </div>
 
         <h1>
-          SAP CO Server Access, Controlling & Management Accounting
-          Practice System
+          SAP CO Server Access, Controlling, Development & Practice System
         </h1>
 
         <p>
-          Practice SAP Controlling with hands-on server access. Learn cost
-          center accounting, profit center accounting, internal orders,
-          product costing, profitability analysis, allocations, planning and
-          integration between SAP CO and SAP FI.
+          Get SAP CO server access for hands-on practice
+          and professional training. Learn SAP Controlling,
+          cost center accounting, profit center accounting,
+          internal orders, product costing, profitability
+          analysis and SAP S/4HANA integration.
         </p>
 
         <div className="co-buttons">
+
           <a
-            href="https://wa.me/919494673771?text=Hi%20I%20need%20SAP%20CO%20Server%20Access"
+            href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="co-whatsapp"
+            className="co-primary-btn"
           >
             Get SAP CO Server Access
           </a>
 
-          <a href="#support" className="co-support">
-            Contact Support
+          <a
+            href="#server-access"
+            className="co-secondary-btn"
+          >
+            View Practice Details
           </a>
+
         </div>
+
       </section>
 
       {/* Quick Navigation */}
-      <section className="co-section">
-        <h2>Explore SAP Controlling</h2>
+      <section className="co-quick-nav">
 
-        <div className="co-nav">
+        <h2>Explore SAP CO</h2>
+
+        <div className="co-nav-grid">
           <a href="#what-is-co">What is SAP CO?</a>
-          <a href="#integration">FI & CO Integration</a>
+          <a href="#organization">Organizational Structure</a>
+          <a href="#cost-elements">Cost Element Accounting</a>
           <a href="#cost-center">Cost Center Accounting</a>
           <a href="#profit-center">Profit Center Accounting</a>
           <a href="#internal-orders">Internal Orders</a>
           <a href="#product-costing">Product Costing</a>
-          <a href="#copa">CO-PA</a>
-          <a href="#allocations">Allocations</a>
-          <a href="#planning">Planning</a>
+          <a href="#copa">Profitability Analysis</a>
+          <a href="#planning">Cost Planning</a>
+          <a href="#integration">FI Integration</a>
           <a href="#server-access">Server Access</a>
-          <a href="#learning">Learning Path</a>
-          <a href="#faq">FAQ</a>
+          <a href="#learning-path">Learning Path</a>
         </div>
+
       </section>
 
-      {/* What is CO */}
+      {/* What is SAP CO */}
       <section id="what-is-co" className="co-section">
-        <h2>What is SAP CO?</h2>
+
+        <h2>What is SAP CO (Controlling)?</h2>
 
         <p>
-          SAP Controlling, commonly known as SAP CO, supports management
-          accounting and internal cost and profitability analysis. It helps
-          organizations understand where costs are incurred, how they are
-          allocated and how different organizational units contribute to
-          financial performance.
+          SAP CO stands for SAP Controlling. It is a core
+          SAP ERP and SAP S/4HANA component that supports
+          internal management accounting, cost monitoring,
+          profitability analysis and financial planning.
         </p>
 
         <p>
-          SAP CO works closely with SAP Financial Accounting (FI). Financial
-          transactions can provide information that is relevant to management
-          accounting, while CO provides additional internal reporting and
-          analysis capabilities.
+          SAP CO helps organizations understand where
+          costs occur, how resources are consumed and
+          how different business areas contribute to
+          organizational profitability.
         </p>
 
         <p>
-          Learning SAP CO is therefore useful for professionals who want to
-          understand the relationship between financial accounting,
-          management accounting and business performance.
+          SAP CO works closely with SAP Financial
+          Accounting and supports management reporting
+          and business decision-making.
         </p>
+
       </section>
 
-      {/* Core Areas */}
+      {/* Why Practice */}
       <section className="co-section">
-        <h2>Core Areas of SAP CO</h2>
 
-        <div className="co-grid">
+        <h2>Why Practice SAP CO?</h2>
+
+        <div className="co-card-grid">
+
           <div className="co-card">
-            <h3>Cost Center Accounting</h3>
+            <h3>Cost Management</h3>
             <p>
-              Analyze and manage costs incurred by organizational cost centers.
+              Understand cost collection, allocation,
+              assessment and cost monitoring.
             </p>
           </div>
 
           <div className="co-card">
-            <h3>Profit Center Accounting</h3>
+            <h3>Management Accounting</h3>
             <p>
-              Analyze revenues, costs and results associated with profit
-              centers.
-            </p>
-          </div>
-
-          <div className="co-card">
-            <h3>Internal Orders</h3>
-            <p>
-              Track costs and activities for specific internal jobs,
-              projects or initiatives.
-            </p>
-          </div>
-
-          <div className="co-card">
-            <h3>Product Costing</h3>
-            <p>
-              Analyze and plan costs associated with manufacturing products.
+              Learn internal accounting and
+              organizational cost analysis.
             </p>
           </div>
 
           <div className="co-card">
             <h3>Profitability Analysis</h3>
             <p>
-              Analyze profitability by relevant business characteristics.
+              Understand profitability reporting
+              and business segment performance.
             </p>
           </div>
 
           <div className="co-card">
-            <h3>Planning & Allocations</h3>
+            <h3>Enterprise Integration</h3>
             <p>
-              Practice planning, distribution and assessment concepts used in
-              management accounting.
+              Learn how SAP CO integrates with
+              FI, MM, SD and other SAP modules.
             </p>
           </div>
+
         </div>
+
       </section>
 
-      {/* FI Integration */}
-      <section id="integration" className="co-section">
-        <h2>SAP FI and CO Integration</h2>
+      {/* Organization */}
+      <section id="organization" className="co-section">
+
+        <h2>SAP CO Organizational Structure</h2>
 
         <p>
-          SAP FI and CO are closely connected. Financial accounting records
-          financial transactions, while controlling supports internal
-          analysis of costs, revenues and profitability.
+          Organizational structure defines how
+          controlling activities are organized
+          within an SAP enterprise environment.
         </p>
 
-        <div className="co-flow">
-          <div>
-            <span>01</span>
-            <h3>Business Transaction</h3>
-            <p>
-              A financial or operational business event occurs.
-            </p>
-          </div>
+        <ul>
+          <li>Client</li>
+          <li>Controlling Area</li>
+          <li>Company Code</li>
+          <li>Operating Concern</li>
+          <li>Profit Center</li>
+          <li>Cost Center</li>
+          <li>Business Area concepts</li>
+          <li>Plant and organizational assignments</li>
+          <li>Controlling area configuration</li>
+          <li>Organizational integration</li>
+        </ul>
 
-          <div className="co-arrow">→</div>
+      </section>
 
-          <div>
-            <span>02</span>
-            <h3>FI Posting</h3>
-            <p>
-              Relevant financial accounting information is recorded.
-            </p>
-          </div>
+      {/* Cost Elements */}
+      <section id="cost-elements" className="co-section">
 
-          <div className="co-arrow">→</div>
+        <h2>SAP CO Cost Element Accounting</h2>
 
-          <div>
-            <span>03</span>
-            <h3>CO Information</h3>
-            <p>
-              Appropriate controlling information can support internal
-              analysis.
-            </p>
-          </div>
+        <p>
+          Cost element accounting helps organizations
+          classify and monitor costs and revenues
+          for management accounting purposes.
+        </p>
 
-          <div className="co-arrow">→</div>
+        <ul>
+          <li>Primary cost elements</li>
+          <li>Secondary cost elements</li>
+          <li>Cost element categories</li>
+          <li>Cost element groups</li>
+          <li>Cost allocation</li>
+          <li>Cost element planning</li>
+          <li>Cost element reporting</li>
+          <li>Integration with General Ledger</li>
+        </ul>
 
-          <div>
-            <span>04</span>
-            <h3>Management Analysis</h3>
-            <p>
-              Costs and profitability can be analyzed for decision-making.
-            </p>
-          </div>
-        </div>
-
-        <div className="co-note">
-          <strong>Important:</strong> Exact FI-CO integration behavior
-          depends on the SAP version, configuration, master data and business
-          process.
-        </div>
       </section>
 
       {/* Cost Center */}
       <section id="cost-center" className="co-section">
-        <h2>SAP Cost Center Accounting</h2>
+
+        <h2>SAP CO Cost Center Accounting (CCA)</h2>
 
         <p>
-          Cost Center Accounting is used to monitor and analyze costs
-          associated with organizational cost centers.
+          Cost Center Accounting tracks expenses
+          associated with different departments,
+          business units and organizational areas.
         </p>
-
-        <p>
-          For example, an organization may have separate cost centers for
-          administration, IT, production support or other internal functions.
-        </p>
-
-        <h3>Practice Topics</h3>
 
         <ul>
-          <li>Cost center master data</li>
-          <li>Cost elements and cost information</li>
-          <li>Actual postings</li>
-          <li>Plan costs</li>
-          <li>Cost allocations</li>
-          <li>Distribution</li>
-          <li>Assessment</li>
+          <li>Cost center creation</li>
+          <li>Cost center hierarchy</li>
+          <li>Cost center groups</li>
+          <li>Activity types</li>
+          <li>Statistical key figures</li>
+          <li>Cost center planning</li>
+          <li>Actual cost postings</li>
+          <li>Distribution cycles</li>
+          <li>Assessment cycles</li>
           <li>Cost center reporting</li>
         </ul>
+
       </section>
 
       {/* Profit Center */}
       <section id="profit-center" className="co-section">
-        <h2>SAP Profit Center Accounting</h2>
+
+        <h2>SAP CO Profit Center Accounting (PCA)</h2>
 
         <p>
-          Profit Center Accounting supports analysis of revenues and costs by
-          organizational units responsible for generating business results.
+          Profit Center Accounting helps organizations
+          evaluate the financial performance and
+          profitability of individual business units.
         </p>
-
-        <p>
-          Profit center information can help management evaluate the
-          performance of different areas of an organization.
-        </p>
-
-        <h3>Important Concepts</h3>
 
         <ul>
-          <li>Profit center master data</li>
-          <li>Revenue assignment</li>
-          <li>Cost assignment</li>
-          <li>Profit center reporting</li>
-          <li>Actual and plan analysis</li>
-          <li>Organizational responsibility</li>
+          <li>Profit center creation</li>
+          <li>Profit center hierarchy</li>
+          <li>Profit center groups</li>
+          <li>Profit center assignments</li>
+          <li>Revenue reporting</li>
+          <li>Expense reporting</li>
+          <li>Profitability analysis</li>
+          <li>Profit center planning</li>
+          <li>Profit center reports</li>
         </ul>
+
       </section>
 
       {/* Internal Orders */}
       <section id="internal-orders" className="co-section">
-        <h2>SAP Internal Orders</h2>
+
+        <h2>SAP CO Internal Orders</h2>
 
         <p>
-          Internal orders can be used to collect and monitor costs for
-          specific internal activities, jobs or initiatives.
+          Internal Orders help organizations collect
+          and monitor costs associated with specific
+          projects, activities, events and temporary
+          business requirements.
         </p>
-
-        <p>
-          They can provide a temporary or focused view of costs before those
-          costs are settled or allocated according to the organization's
-          process.
-        </p>
-
-        <h3>Practice Areas</h3>
 
         <ul>
           <li>Internal order creation</li>
+          <li>Order types</li>
           <li>Order master data</li>
           <li>Actual cost postings</li>
-          <li>Planning</li>
-          <li>Order monitoring</li>
-          <li>Settlement concepts</li>
+          <li>Budget management</li>
+          <li>Order planning</li>
+          <li>Settlement rules</li>
+          <li>Internal order settlement</li>
+          <li>Order status management</li>
           <li>Internal order reporting</li>
         </ul>
+
       </section>
 
       {/* Product Costing */}
       <section id="product-costing" className="co-section">
-        <h2>SAP Product Costing</h2>
+
+        <h2>SAP CO Product Costing (CO-PC)</h2>
 
         <p>
-          Product Costing helps organizations determine and analyze the costs
-          associated with manufacturing products.
+          Product Costing helps manufacturers and
+          organizations calculate and analyze the
+          costs associated with producing products.
         </p>
-
-        <p>
-          It can bring together information such as materials, activities and
-          production-related costs to support product cost analysis and
-          planning.
-        </p>
-
-        <h3>Learning Topics</h3>
 
         <ul>
-          <li>Costing concepts</li>
-          <li>Material costs</li>
-          <li>Activity costs</li>
-          <li>Cost components</li>
+          <li>Product cost planning</li>
           <li>Cost estimates</li>
-          <li>Standard cost concepts</li>
-          <li>Production cost analysis</li>
+          <li>Costing variants</li>
+          <li>Costing sheets</li>
+          <li>Bill of Materials integration</li>
+          <li>Routing integration</li>
+          <li>Material cost estimates</li>
+          <li>Standard cost estimates</li>
+          <li>Cost component structure</li>
+          <li>Production order costing</li>
+          <li>Variance analysis</li>
+          <li>Actual costing concepts</li>
         </ul>
+
       </section>
 
-      {/* CO-PA */}
+      {/* COPA */}
       <section id="copa" className="co-section">
-        <h2>SAP CO-PA – Profitability Analysis</h2>
+
+        <h2>SAP CO Profitability Analysis (CO-PA)</h2>
 
         <p>
-          SAP CO-PA, or Profitability Analysis, supports analysis of
-          profitability based on selected business characteristics.
+          Profitability Analysis supports the evaluation
+          of business profitability across different
+          market segments, products, customers and
+          organizational dimensions.
         </p>
-
-        <p>
-          Organizations can use profitability analysis to understand how
-          different combinations of products, customers, markets or other
-          dimensions contribute to financial results.
-        </p>
-
-        <h3>Practice Concepts</h3>
 
         <ul>
-          <li>Profitability segments</li>
-          <li>Characteristics</li>
-          <li>Value fields and account-based concepts</li>
+          <li>Account-based CO-PA</li>
+          <li>Margin analysis</li>
+          <li>Profitability characteristics</li>
+          <li>Value fields concepts</li>
           <li>Revenue analysis</li>
-          <li>Cost analysis</li>
-          <li>Profitability reporting</li>
+          <li>Cost of sales analysis</li>
+          <li>Customer profitability</li>
+          <li>Product profitability</li>
+          <li>Profitability reports</li>
+          <li>CO-PA integration</li>
         </ul>
-      </section>
 
-      {/* Allocations */}
-      <section id="allocations" className="co-section">
-        <h2>SAP CO Allocations</h2>
-
-        <p>
-          Allocation processes help move or distribute costs between
-          controlling objects according to defined business rules.
-        </p>
-
-        <div className="co-grid">
-          <div className="co-card">
-            <h3>Distribution</h3>
-            <p>
-              Understand how costs can be distributed between controlling
-              objects.
-            </p>
-          </div>
-
-          <div className="co-card">
-            <h3>Assessment</h3>
-            <p>
-              Learn allocation concepts where sender costs are allocated to
-              receivers using defined rules.
-            </p>
-          </div>
-
-          <div className="co-card">
-            <h3>Periodic Processing</h3>
-            <p>
-              Understand recurring allocation activities used during
-              period-end processing.
-            </p>
-          </div>
-
-          <div className="co-card">
-            <h3>Settlement</h3>
-            <p>
-              Study how collected costs can be settled to appropriate
-              receivers.
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* Planning */}
       <section id="planning" className="co-section">
-        <h2>SAP CO Planning</h2>
+
+        <h2>SAP CO Cost Planning & Allocation</h2>
 
         <p>
-          Planning allows organizations to establish expected costs, revenues
-          and other management-accounting values for comparison with actual
-          results.
+          Cost planning and allocation help organizations
+          estimate future expenses and distribute
+          costs across departments and business areas.
         </p>
 
         <ul>
           <li>Cost center planning</li>
-          <li>Profit center planning</li>
-          <li>Internal order planning</li>
           <li>Activity planning</li>
-          <li>Plan-versus-actual analysis</li>
-          <li>Variance analysis concepts</li>
+          <li>Plan and actual comparison</li>
+          <li>Cost distribution</li>
+          <li>Cost assessment</li>
+          <li>Allocation cycles</li>
+          <li>Periodic reposting</li>
+          <li>Plan data analysis</li>
+          <li>Variance analysis</li>
+          <li>Management reporting</li>
         </ul>
+
       </section>
 
-      {/* Period End */}
-      <section className="co-section">
-        <h2>SAP CO Period-End Activities</h2>
+      {/* FI Integration */}
+      <section id="integration" className="co-section">
+
+        <h2>SAP CO Integration with SAP FI</h2>
 
         <p>
-          Period-end processing is an important part of controlling. It helps
-          organizations complete recurring accounting and management
-          reporting activities.
+          SAP CO and SAP FI work together to provide
+          financial accounting and internal management
+          accounting information.
         </p>
 
         <ul>
-          <li>Actual cost review</li>
-          <li>Allocations</li>
-          <li>Assessments</li>
-          <li>Settlement</li>
-          <li>Variance analysis</li>
-          <li>Period-end reporting</li>
+          <li>FI and CO integration</li>
+          <li>General Ledger integration</li>
+          <li>Cost and revenue postings</li>
+          <li>Cost center assignments</li>
+          <li>Profit center assignments</li>
+          <li>Universal Journal concepts</li>
+          <li>Financial document integration</li>
+          <li>Management accounting reports</li>
         </ul>
 
-        <div className="co-note">
-          Period-end procedures vary between organizations and depend on the
-          SAP configuration and business process.
-        </div>
       </section>
 
-      {/* S4 */}
+      {/* Other Integrations */}
       <section className="co-section">
-        <h2>SAP CO in S/4HANA</h2>
+
+        <h2>SAP CO Integration with Other SAP Modules</h2>
 
         <p>
-          SAP S/4HANA combines modern financial and management accounting
-          capabilities with a simplified data model and integrated business
-          processes.
+          SAP CO connects with different SAP business
+          modules to support enterprise-wide cost
+          management and financial analysis.
         </p>
 
+        <ul>
+          <li>SAP FI - Financial Accounting</li>
+          <li>SAP MM - Materials Management</li>
+          <li>SAP SD - Sales and Distribution</li>
+          <li>SAP PP - Production Planning</li>
+          <li>SAP PM - Plant Maintenance</li>
+          <li>SAP PS - Project System</li>
+          <li>SAP HCM - Human Capital Management</li>
+          <li>SAP S/4HANA Finance</li>
+        </ul>
+
+      </section>
+
+      {/* S4HANA */}
+      <section className="co-section">
+
+        <h2>SAP CO in SAP S/4HANA</h2>
+
         <p>
-          Learners working with SAP S/4HANA should understand how controlling
-          processes connect with finance and operational business activities.
+          SAP S/4HANA provides integrated financial
+          and management accounting capabilities.
+          The Universal Journal is an important
+          foundation for financial and controlling
+          information in S/4HANA.
         </p>
+
+        <ul>
+          <li>Universal Journal (ACDOCA)</li>
+          <li>Integrated financial accounting</li>
+          <li>Management accounting</li>
+          <li>Profit center reporting</li>
+          <li>Cost center reporting</li>
+          <li>Margin Analysis</li>
+          <li>Real-time financial reporting</li>
+          <li>SAP Fiori applications</li>
+        </ul>
+
+      </section>
+
+      {/* Practical Examples */}
+      <section className="co-section">
+
+        <h2>SAP CO Real-Time Project Scenarios</h2>
+
+        <div className="co-card-grid">
+
+          <div className="co-card">
+            <h3>Manufacturing Cost Analysis</h3>
+            <p>
+              Understand product costing,
+              production expenses and cost variances.
+            </p>
+          </div>
+
+          <div className="co-card">
+            <h3>Department Cost Management</h3>
+            <p>
+              Practice cost center accounting
+              and departmental expense allocation.
+            </p>
+          </div>
+
+          <div className="co-card">
+            <h3>Project Cost Monitoring</h3>
+            <p>
+              Learn internal order planning,
+              cost collection and settlement.
+            </p>
+          </div>
+
+          <div className="co-card">
+            <h3>Business Profitability</h3>
+            <p>
+              Understand customer, product and
+              market-segment profitability analysis.
+            </p>
+          </div>
+
+        </div>
+
       </section>
 
       {/* Server Access */}
-      <section id="server-access" className="co-section">
-        <h2>SAP CO Server Access for Practice</h2>
+      <section
+        id="server-access"
+        className="co-section co-highlight"
+      >
+
+        <h2>SAP CO Server Access for Hands-On Practice</h2>
 
         <p>
-          Hands-on SAP CO access can help learners understand management
-          accounting processes by working through practical business
-          scenarios.
+          Looking for SAP CO server access for practical
+          learning? Get information about available SAP
+          Controlling environments for cost accounting,
+          profitability analysis and management accounting.
         </p>
 
-        <h3>Recommended Practice Areas</h3>
-
         <ul>
-          <li>Controlling organizational structures</li>
-          <li>Cost center accounting</li>
-          <li>Profit center accounting</li>
-          <li>Internal orders</li>
-          <li>Product costing concepts</li>
-          <li>Profitability analysis</li>
-          <li>Planning</li>
-          <li>Allocations</li>
-          <li>Settlement</li>
-          <li>Period-end activities</li>
-          <li>FI-CO integration</li>
-          <li>S/4HANA controlling concepts</li>
+          <li>SAP CO practice environment</li>
+          <li>Cost Center Accounting</li>
+          <li>Profit Center Accounting</li>
+          <li>Internal Orders</li>
+          <li>Product Costing</li>
+          <li>Profitability Analysis</li>
+          <li>Cost planning and allocation</li>
+          <li>FI and CO integration</li>
+          <li>SAP S/4HANA Controlling</li>
+          <li>Financial reporting concepts</li>
         </ul>
 
-        <div className="co-note">
-          <strong>Environment note:</strong> Available transactions,
-          applications and configuration depend on the SAP version,
-          authorizations and practice environment provided.
-        </div>
-
         <a
-          href="https://wa.me/918309820381?text=Hi%20I%20need%20SAP%20CO%20Server%20Access"
+          href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="co-access-button"
+          className="co-primary-btn"
         >
-          Request SAP CO Access
+          Contact for SAP CO Access
         </a>
+
+        <p className="co-note">
+          Available functionality depends on the SAP
+          system version, configuration, user permissions
+          and installed components.
+        </p>
+
       </section>
 
       {/* Connection */}
       <section className="co-section">
-        <h2>How to Connect to an SAP CO Practice System</h2>
 
-        <ol>
-          <li>Contact the SAP Server Access support team.</li>
-          <li>Confirm the required SAP CO practice environment.</li>
-          <li>Receive the available access and connection details.</li>
-          <li>Follow the provided login instructions.</li>
-          <li>Open the assigned SAP system.</li>
-          <li>Practice the available SAP CO processes.</li>
-        </ol>
+        <h2>How to Connect to SAP CO Practice Environment</h2>
 
         <p>
-          The connection method and available functionality depend on the
-          SAP environment provided.
+          SAP CO is generally accessed through the
+          relevant SAP ERP or SAP S/4HANA environment.
+          Access depends on the assigned system and
+          user authorization.
         </p>
+
+        <ol>
+          <li>Request SAP CO practice access.</li>
+          <li>Receive the SAP system connection details.</li>
+          <li>Open SAP GUI or the assigned SAP interface.</li>
+          <li>Enter the provided system credentials.</li>
+          <li>Navigate to the available CO functions.</li>
+          <li>Start practicing the configured processes.</li>
+        </ol>
+
       </section>
 
       {/* Learning Path */}
-      <section id="learning" className="co-section">
+      <section id="learning-path" className="co-section">
+
         <h2>SAP CO Learning Path</h2>
 
-        <div className="co-learning">
+        <div className="co-learning-path">
+
           <div>
-            <span>01</span>
-            <h3>CO Fundamentals</h3>
+            <span>1</span>
+            <h3>SAP Fundamentals</h3>
             <p>
-              Understand management accounting, organizational structures and
-              the relationship between FI and CO.
+              Understand SAP architecture,
+              organizational structures and navigation.
             </p>
           </div>
 
           <div>
-            <span>02</span>
+            <span>2</span>
+            <h3>Controlling Fundamentals</h3>
+            <p>
+              Learn controlling areas,
+              cost elements and accounting concepts.
+            </p>
+          </div>
+
+          <div>
+            <span>3</span>
             <h3>Cost Center Accounting</h3>
             <p>
-              Learn cost centers, actual postings, planning and allocation
-              concepts.
+              Practice cost centers,
+              planning and allocation.
             </p>
           </div>
 
           <div>
-            <span>03</span>
-            <h3>Profit Center Accounting</h3>
+            <span>4</span>
+            <h3>Profit Center & Internal Orders</h3>
             <p>
-              Understand revenue, cost and profitability analysis by profit
-              center.
+              Understand business profitability
+              and internal cost monitoring.
             </p>
           </div>
 
           <div>
-            <span>04</span>
-            <h3>Internal Orders</h3>
-            <p>
-              Practice internal cost tracking, planning and settlement
-              concepts.
-            </p>
-          </div>
-
-          <div>
-            <span>05</span>
+            <span>5</span>
             <h3>Product Costing & CO-PA</h3>
             <p>
-              Learn product cost analysis and profitability analysis.
+              Learn manufacturing cost analysis
+              and profitability reporting.
             </p>
           </div>
 
           <div>
-            <span>06</span>
-            <h3>Advanced CO</h3>
+            <span>6</span>
+            <h3>Real-Time Project Practice</h3>
             <p>
-              Continue with allocations, planning, period-end activities and
-              S/4HANA controlling.
+              Apply controlling knowledge
+              to enterprise business scenarios.
             </p>
           </div>
+
         </div>
+
       </section>
 
-      {/* Who Can Use */}
+      {/* Who Can Learn */}
       <section className="co-section">
-        <h2>Who Can Practice SAP CO?</h2>
+
+        <h2>Who Can Learn SAP CO?</h2>
 
         <ul>
           <li>SAP CO beginners</li>
-          <li>SAP FICO learners</li>
-          <li>Finance professionals</li>
-          <li>Management accounting professionals</li>
           <li>SAP FICO consultants</li>
-          <li>SAP S/4HANA learners</li>
-          <li>Commerce and finance graduates</li>
-          <li>Students preparing for SAP careers</li>
+          <li>Finance and accounting professionals</li>
+          <li>Management accounting professionals</li>
+          <li>Cost accountants</li>
+          <li>SAP FI consultants</li>
+          <li>SAP S/4HANA consultants</li>
+          <li>Business analysts</li>
+          <li>IT professionals</li>
+          <li>Students interested in SAP consulting</li>
         </ul>
+
+      </section>
+
+      {/* Career */}
+      <section className="co-section">
+
+        <h2>SAP CO Career Opportunities</h2>
+
+        <p>
+          SAP CO knowledge can support career
+          opportunities in management accounting,
+          enterprise finance, SAP consulting,
+          cost management and financial transformation.
+        </p>
+
+        <div className="co-card-grid">
+
+          <div className="co-card">
+            <h3>SAP CO Consultant</h3>
+            <p>
+              Work with SAP Controlling
+              configuration and business processes.
+            </p>
+          </div>
+
+          <div className="co-card">
+            <h3>SAP FICO Consultant</h3>
+            <p>
+              Support financial accounting
+              and management accounting solutions.
+            </p>
+          </div>
+
+          <div className="co-card">
+            <h3>SAP S/4HANA Finance Consultant</h3>
+            <p>
+              Work with integrated finance
+              and controlling solutions.
+            </p>
+          </div>
+
+          <div className="co-card">
+            <h3>Management Accounting Analyst</h3>
+            <p>
+              Support cost analysis,
+              planning and profitability reporting.
+            </p>
+          </div>
+
+        </div>
+
       </section>
 
       {/* Skills */}
       <section className="co-section">
-        <h2>Important SAP CO Skills for a Career</h2>
 
-        <div className="co-grid">
-          <div className="co-card">
-            <h3>Functional Knowledge</h3>
-            <p>
-              Understand controlling processes and how they support business
-              decision-making.
-            </p>
-          </div>
+        <h2>Important SAP CO Skills to Learn</h2>
 
-          <div className="co-card">
-            <h3>Configuration Concepts</h3>
-            <p>
-              Learn the purpose of important CO configuration areas and
-              organizational structures.
-            </p>
-          </div>
+        <div className="co-skills">
 
-          <div className="co-card">
-            <h3>Integration</h3>
-            <p>
-              Understand FI-CO integration and connections with logistics
-              processes.
-            </p>
-          </div>
+          <div>SAP Controlling</div>
+          <div>Cost Element Accounting</div>
+          <div>Cost Center Accounting</div>
+          <div>Profit Center Accounting</div>
+          <div>Internal Orders</div>
+          <div>Product Costing</div>
+          <div>Profitability Analysis</div>
+          <div>Cost Planning</div>
+          <div>Cost Allocation</div>
+          <div>Variance Analysis</div>
+          <div>FI Integration</div>
+          <div>SAP S/4HANA Finance</div>
+          <div>Universal Journal</div>
+          <div>Management Reporting</div>
 
-          <div className="co-card">
-            <h3>Practical Troubleshooting</h3>
-            <p>
-              Develop the ability to analyze postings, allocations, master
-              data and period-end issues.
-            </p>
-          </div>
         </div>
+
       </section>
 
-      {/* Other Modules */}
+      {/* Other SAP Modules */}
       <section className="co-section">
-        <h2>Explore Other SAP Modules</h2>
 
-        <div className="co-links">
+        <h2>Practice Other SAP Modules</h2>
+
+        <div className="co-module-links">
+
           <a href="/SAPABAP">SAP ABAP</a>
-          <a href="/SAPAriba">SAP Ariba</a>
           <a href="/SAPBASIS">SAP BASIS</a>
           <a href="/SAPBTP">SAP BTP</a>
           <a href="/SAPBW4HANA">SAP BW/4HANA</a>
+          <a href="/SAPAriba">SAP Ariba</a>
           <a href="/SAPEWM">SAP EWM</a>
           <a href="/SAPFI">SAP FI</a>
           <a href="/SAPGRC">SAP GRC</a>
           <a href="/SAPGTS">SAP GTS</a>
           <a href="/SAPHCM">SAP HCM</a>
           <a href="/SAPMM">SAP MM</a>
+          <a href="/SAPPM">SAP PM</a>
+          <a href="/SAPPP">SAP PP</a>
           <a href="/SAPSD">SAP SD</a>
           <a href="/SAPSUCCESSFACTORS">SAP SuccessFactors</a>
+
         </div>
+
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="co-section">
-        <h2>Frequently Asked Questions</h2>
+      <section className="co-section">
+
+        <h2>Frequently Asked Questions About SAP CO</h2>
 
         <div className="co-faq">
+
           <details>
             <summary>What is SAP CO?</summary>
             <p>
-              SAP CO, or Controlling, supports management accounting,
-              internal cost analysis and profitability analysis within SAP.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can I practice SAP CO online?</summary>
-            <p>
-              Yes, if a suitable SAP practice environment is available.
-              Hands-on practice can help learners understand controlling
-              processes and integration.
+              SAP CO is the Controlling component
+              used for internal management accounting,
+              cost monitoring and profitability analysis.
             </p>
           </details>
 
           <details>
             <summary>What is Cost Center Accounting?</summary>
             <p>
-              Cost Center Accounting is used to monitor and analyze costs
-              associated with organizational cost centers.
+              Cost Center Accounting helps organizations
+              collect and monitor expenses associated
+              with departments and organizational units.
+            </p>
+          </details>
+
+          <details>
+            <summary>What is Profit Center Accounting?</summary>
+            <p>
+              Profit Center Accounting helps analyze
+              the financial performance of individual
+              business units.
             </p>
           </details>
 
           <details>
             <summary>What are Internal Orders in SAP CO?</summary>
             <p>
-              Internal orders can be used to collect and monitor costs for
-              specific internal activities, jobs or initiatives.
+              Internal Orders are used to collect
+              and monitor costs associated with
+              specific activities and projects.
+            </p>
+          </details>
+
+          <details>
+            <summary>What is Product Costing?</summary>
+            <p>
+              Product Costing calculates and analyzes
+              the costs associated with manufacturing
+              products and delivering business outputs.
             </p>
           </details>
 
           <details>
             <summary>What is CO-PA?</summary>
             <p>
-              CO-PA stands for Profitability Analysis. It supports analysis of
-              profitability according to relevant business characteristics.
+              Profitability Analysis helps organizations
+              analyze revenues, costs and profitability
+              across different market segments.
             </p>
           </details>
 
           <details>
             <summary>Is SAP CO related to SAP FI?</summary>
             <p>
-              Yes. SAP FI and CO are closely integrated and together support
-              financial and management accounting processes.
+              Yes. SAP FI and SAP CO are integrated
+              components supporting financial and
+              management accounting processes.
             </p>
           </details>
 
           <details>
-            <summary>Is SAP CO useful in S/4HANA?</summary>
+            <summary>Can beginners learn SAP CO?</summary>
             <p>
-              Yes. Controlling capabilities are an important part of SAP
-              S/4HANA finance and management accounting.
+              Yes. Beginners can start with SAP
+              fundamentals, accounting concepts,
+              cost centers and controlling basics.
             </p>
           </details>
 
           <details>
-            <summary>Who should learn SAP CO?</summary>
+            <summary>Is SAP CO used in SAP S/4HANA?</summary>
             <p>
-              SAP FICO learners, finance professionals, accounting graduates,
-              consultants and students interested in management accounting can
-              benefit from learning SAP CO.
+              Yes. SAP S/4HANA supports integrated
+              financial and management accounting
+              capabilities.
             </p>
           </details>
+
+          <details>
+            <summary>How can I request SAP CO server access?</summary>
+            <p>
+              Contact us through WhatsApp to enquire
+              about available SAP CO practice
+              environments and access options.
+            </p>
+          </details>
+
         </div>
+
       </section>
 
       {/* Contact */}
       <section
-        className="SAP CO-contact"
+        className="co-contact"
         id="co-contact"
       >
 
@@ -811,15 +939,16 @@ const SAPCO = () => {
           </h2>
 
           <p>
-            Contact us for SAP CO practice access, SAP S/4HANA development
-            environments, technical guidance and information about available
-            access options.
+            Contact us for SAP CO practice access,
+            SAP Controlling environments, cost
+            accounting practice and information
+            about available access options.
           </p>
 
           <div className="co-contact-buttons">
 
             <a
-              href={whatsappurl}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -827,7 +956,7 @@ const SAPCO = () => {
             </a>
 
             <a href="mailto:erpserveraccess@gmail.com">
-              Mail Us:erpserveraccess@gmail.com
+              Mail Us: erpserveraccess@gmail.com
             </a>
 
           </div>
