@@ -1118,7 +1118,7 @@ const SAPBASIS = () => {
           <div className="basis-contact-buttons">
 
             <a
-              href={whatsappUrl}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >

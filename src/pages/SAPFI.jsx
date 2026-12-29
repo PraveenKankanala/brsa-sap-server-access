@@ -759,7 +759,7 @@ const SAPFI = () => {
           <div className="fi-contact-buttons">
 
             <a
-              href={whatsapplink}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
             >
