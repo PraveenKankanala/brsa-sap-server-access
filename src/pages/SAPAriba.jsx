@@ -867,7 +867,7 @@ const SAPAriba = () => {
           <div className="ariba-contact-buttons">
 
             <a
-              href={whatsapplink}
+              href={whatsappurl}
               target="_blank"
               rel="noopener noreferrer"
             >
