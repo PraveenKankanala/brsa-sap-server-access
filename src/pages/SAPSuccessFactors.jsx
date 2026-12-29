@@ -592,7 +592,7 @@ const SAPSuccessFactors = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Contact on WhatsApp
+            whatsapp us : +91 9494673771
           </a>
 
           <p>
